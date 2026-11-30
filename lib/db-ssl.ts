@@ -39,7 +39,17 @@ export function poolConnection(databaseUrl: string): {
   connectionString: string;
   ssl?: { ca: string; rejectUnauthorized: true };
 } {
-  const url = new URL(databaseUrl);
+  let url: URL;
+  try {
+    url = new URL(databaseUrl);
+    if (!url.hostname) throw new Error('missing host');
+  } catch {
+    // Never rethrow the parser's error: it carries the full URL, password included,
+    // and request errors are logged.
+    throw new Error(
+      'DATABASE_URL is not a valid connection URL. If the password contains symbols such as # @ / ? % &, percent-encode them or use a letters-and-numbers password.',
+    );
+  }
   const isSupabase = /\.supabase\.(com|co)$/.test(url.hostname);
   const ca =
     process.env.DATABASE_CA_CERT?.replace(/\\n/g, '\n') || (isSupabase ? SUPABASE_ROOT_CA : '');

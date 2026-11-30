@@ -3,6 +3,7 @@ import { Pool } from 'pg';
 import type { Account, AuditEvent, LessonContent, MemberState, Settings, Tier } from './types';
 import { allLessons, courses, creditLessons } from './catalog';
 import { seededContent, placeholderContent } from './content';
+import { poolConnection } from './db-ssl';
 export function demoMode() {
   return (
     process.env.DEMO_MODE === 'true' ||
@@ -132,7 +133,7 @@ export function pool(): Pool {
       'Database is not configured. Set DATABASE_URL for real accounts, or DEMO_MODE=true for a design preview.',
     );
   globalStore.pulsePool ??= new Pool({
-    connectionString: process.env.DATABASE_URL,
+    ...poolConnection(process.env.DATABASE_URL),
     max: 3,
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 10000,

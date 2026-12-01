@@ -3825,6 +3825,30 @@ body[data-large-text='true'] .reader-glossary dd {
   }
 }
 
+/* Joint-debt share calculator (jointshare block). Reuses the conversion calculator's frame, result and chips. */
+.joint-frame .joint-fields {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.joint-frame .joint-fields .score-number-label {
+  min-height: 2.4em;
+  display: flex;
+  align-items: flex-end;
+}
+.joint-frame .conv-split strong {
+  font-size: 0.98rem;
+}
+@media (max-width: 760px) {
+  .joint-frame .joint-fields {
+    grid-template-columns: 1fr;
+  }
+  .joint-frame .joint-fields .score-number-label {
+    min-height: 0;
+  }
+}
+
 /* Baseline plan calculator (baselineplan block). Reuses the conversion calculator's frame, result and chips. */
 .baseline-frame .baseline-fields {
   grid-column: 1/-1;

@@ -29,6 +29,7 @@ import {
 import { post } from '@/lib/client';
 import { carCeiling, stretch } from '@/lib/car-ceiling';
 import { fileCycles } from '@/lib/file-cycles';
+import { jointShare } from '@/lib/joint-share';
 const bands = [
   {
     range: '300–659',
@@ -1699,6 +1700,140 @@ export function FileCyclesCalculator({
           <p className="conv-note" role="note">
             FCAC suggests using less than 30% of your available credit. Pay part of the balance
             before the statement date, or keep charges smaller.
+          </p>
+        )}
+        {items.length > 0 && (
+          <div className="conv-examples">
+            <span>TRY AN EXAMPLE</span>
+            <div>
+              {items.map((item) => {
+                const p = parse(item.detail);
+                const active = vals.every((v, k) => v === p[k]);
+                return (
+                  <button
+                    type="button"
+                    key={item.title}
+                    aria-pressed={active}
+                    onClick={() => setVals(p)}
+                  >
+                    {item.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+/** Joint debt after separation: agreed share vs what the lender can still ask (item.detail = "payment,share,months"). */
+export function JointShareCalculator({
+  heading,
+  intro,
+  label,
+  items,
+}: {
+  heading?: string;
+  intro?: string;
+  label?: string;
+  items: { title: string; amount?: string; detail?: string }[];
+}) {
+  const keys = ['payment', 'share', 'months'] as const;
+  const labels = [
+    'REQUIRED MONTHLY PAYMENT ($)',
+    'YOUR AGREED SHARE (%)',
+    'MONTHS UNTIL THE LENDER APPROVES A CHANGE',
+  ];
+  const parse = (d?: string) => {
+    const parts = (d ?? '').split(',');
+    return keys.map((_, k) => parts[k] ?? '');
+  };
+  const [vals, setVals] = useState(parse(items[0]?.detail ?? '600,50,6'));
+  const id = useId();
+  const filled = vals.every((v) => v.trim() !== '' && Number.isFinite(Number(v)));
+  const [payment, share, months] = vals.map(Number);
+  const res = jointShare({ payment, share, months });
+  const ok = filled && res.valid;
+  const money = (n: number) =>
+    n.toLocaleString('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+  return (
+    <div
+      className="score-frame util-frame conv-frame joint-frame"
+      role="group"
+      aria-labelledby={`${id}-title`}
+    >
+      <div className="score-explorer util-calculator">
+        <div className="score-explorer-head">
+          <div>
+            <Landmark aria-hidden="true" />
+            <div className="conv-title">
+              {label && <span>{label}</span>}
+              <h3 id={`${id}-title`}>{heading}</h3>
+            </div>
+          </div>
+          <strong>LIVE</strong>
+        </div>
+        {intro && <p className="util-intro">{intro}</p>}
+        <div className="joint-fields">
+          {keys.map((k, j) => (
+            <div className="util-field" key={k}>
+              <label className="score-number-label" htmlFor={`${id}-${k}`}>
+                {labels[j]}
+              </label>
+              <input
+                id={`${id}-${k}`}
+                className="score-number-input"
+                type="number"
+                inputMode="numeric"
+                min="0"
+                max={k === 'share' ? '100' : undefined}
+                step="1"
+                value={vals[j]}
+                onChange={(ev) =>
+                  setVals((prev) => prev.map((p, n) => (n === j ? ev.target.value : p)))
+                }
+              />
+            </div>
+          ))}
+        </div>
+        <div className="score-live-result conv-result" aria-live="polite">
+          <CheckCircle2 aria-hidden="true" />
+          <div>
+            <strong>
+              {!ok
+                ? 'Enter a payment above $0, a share from 0 to 100 and at least 1 month.'
+                : `The lender can ask you for ${money(payment)} a month`}
+            </strong>
+            {ok && (
+              <p>
+                Your agreement says {money(res.yours)} ({share}%). The contract still covers the
+                full {money(payment)}.
+              </p>
+            )}
+          </div>
+        </div>
+        {ok && (
+          <div className="conv-split">
+            <div>
+              <span>Your agreed share</span>
+              <strong>{money(res.yours)}/month</strong>
+            </div>
+            <div className={res.gap > 0 ? 'is-flag' : undefined}>
+              <span>If the other payment is missed</span>
+              <strong>{money(res.gap)} more</strong>
+            </div>
+            <div>
+              <span>Exposure for {months} months</span>
+              <strong>{money(res.exposure)}</strong>
+            </div>
+          </div>
+        )}
+        {ok && (
+          <p className="conv-note" role="note">
+            {res.gap > 0
+              ? 'Your agreement decides who should pay. The lender’s contract decides who can be asked. Keep the payment current on a written interim plan until the lender confirms the change.'
+              : 'You are covering the full payment. Ask the lender what it takes to release the other name, and get the final change in writing.'}
           </p>
         )}
         {items.length > 0 && (

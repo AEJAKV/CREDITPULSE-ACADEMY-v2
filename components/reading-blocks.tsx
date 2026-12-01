@@ -52,6 +52,7 @@ import {
   ChallengeReviewCalculator,
   CarCeilingCalculator,
   FileCyclesCalculator,
+  JointShareCalculator,
   BaselinePlanCalculator,
   PaydayCalculator,
   LoanCostCalculator,
@@ -247,6 +248,16 @@ export function ReadingBlocks({
           case 'challengereview':
             return (
               <ChallengeReviewCalculator
+                key={i}
+                heading={block.text}
+                label={block.detail}
+                intro={block.extra}
+                items={items}
+              />
+            );
+          case 'jointshare':
+            return (
+              <JointShareCalculator
                 key={i}
                 heading={block.text}
                 label={block.detail}

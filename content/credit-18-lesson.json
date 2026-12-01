@@ -185,19 +185,19 @@
               "title": "Lucas’s first quote",
               "text": "",
               "amount": "84",
-              "detail": "986,210,190,70,0,7.49,0,-4000"
+              "detail": "950,210,190,70,0,7.49,0,-4000"
             },
             {
               "title": "Lucas, three months later",
               "text": "",
               "amount": "60",
-              "detail": "986,170,160,80,0,7.49,0,-1500"
+              "detail": "950,170,160,80,0,7.49,0,-1500"
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "Try Lucas’s first quote. His $119 a week works out to about $516 a month of loan room. Over 84 months, that carries a loan of about $33,652, but $4,000 of it is his old hatchback. Then try him three months later, with a smaller shortfall, lower running costs on a used crossover and a five-year loan. The ceiling is lower, and so is the interest: about $5,808 instead of about $9,692."
+          "text": "Try Lucas’s first quote. His $119 a week is about $516 a month. But his whole budget for the car is $950, and insurance, fuel and maintenance on the SUV take $470 of it. That leaves $480 of loan room, $36 a month short of the payment before a single repair. Then try him three months later, with a smaller shortfall, cheaper running costs on a used crossover and a five-year loan. His loan room rises to $540 a month, about $125 a week, and the interest drops from about $9,692 on the quoted loan to about $5,445."
         },
         {
           "type": "paragraph",
@@ -370,7 +370,7 @@
           "items": [
             {
               "title": "Amount financed",
-              "text": "It should equal the agreed price, plus taxes and fees, minus your cash down and trade, plus any old-loan gap. If you cannot rebuild the number, question it.",
+              "text": "It should equal the agreed price, plus taxes and fees, minus your cash down and your trade value, plus whatever you still owe on the old loan. If you cannot rebuild the number, question it.",
               "detail": "1"
             },
             {
@@ -444,7 +444,7 @@
               "text": ""
             },
             {
-              "title": "With $450 a month of loan room at 7.49%, what does stretching from 60 to 84 months do?",
+              "title": "With $450 a month of loan room at 7.49% and $2,000 down, what does stretching from 60 to 84 months do?",
               "detail": "It raises the price ceiling by about $6,885, from about $24,463 to about $31,348, and adds about $3,915 of interest.",
               "text": ""
             },

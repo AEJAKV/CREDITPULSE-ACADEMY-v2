@@ -361,6 +361,11 @@
           ]
         },
         {
+          "type": "takeaway",
+          "text": "A retirement plan is a paycheque you build in layers and switch on in order.",
+          "detail": "List each income source, decide CPP or QPP and OAS timing separately, and keep a yearly decision calendar with a named backup person."
+        },
+        {
           "type": "source",
           "text": "Service Canada: CPP retirement pension starting age",
           "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-benefit/pension-decide.html"

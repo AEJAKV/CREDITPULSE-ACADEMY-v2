@@ -405,6 +405,11 @@
           ]
         },
         {
+          "type": "takeaway",
+          "text": "Sales tax is the government’s money passing through your hands.",
+          "detail": "Track your total taxable sales against the $30,000 limit, label each product’s tax category, and match sales, tax charged and ITCs before you file."
+        },
+        {
           "type": "source",
           "text": "CRA: GST/HST for businesses",
           "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses.html"

@@ -420,6 +420,11 @@
           ]
         },
         {
+          "type": "takeaway",
+          "text": "Run your business taxes as a monthly system, not an April rescue.",
+          "detail": "Close each month: confirm sales, sort expenses, update mileage, move money to the tax reserve and keep instalment and GST/HST dates separate."
+        },
+        {
           "type": "source",
           "text": "CRA: Self-employed individuals",
           "url": "https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/self-employed-individuals.html"

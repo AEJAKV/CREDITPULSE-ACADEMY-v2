@@ -386,6 +386,11 @@
           ]
         },
         {
+          "type": "takeaway",
+          "text": "Good records are a trail anyone can follow from the return back to the receipt.",
+          "detail": "Give every transaction one reference number, photograph, label and file receipts as they arrive, and build a proof package after each return."
+        },
+        {
           "type": "source",
           "text": "CRA: Keeping records",
           "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/keeping-records.html"

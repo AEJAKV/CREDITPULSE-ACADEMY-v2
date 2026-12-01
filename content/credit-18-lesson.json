@@ -282,6 +282,11 @@
           ]
         },
         {
+          "type": "takeaway",
+          "text": "Judge the whole loan, not the weekly payment.",
+          "detail": "Fix the cash price, separate the trade-in, list every add-on, then compare the APR, term and total cost before you sign."
+        },
+        {
           "type": "source",
           "text": "FCAC: Protection when buying a car",
           "url": "https://www.canada.ca/en/financial-consumer-agency/services/loans/financing-car/how-are-you-protected.html"

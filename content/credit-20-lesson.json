@@ -2,7 +2,7 @@
   "title": "Credit Building After Divorce",
   "summary": "Inventory → Stabilize → Separate → Verify → Rebuild",
   "subtitle": "Separate access, responsibility and reporting before rebuilding alone",
-  "minutes": 55,
+  "minutes": 60,
   "published": true,
   "sections": [
     {
@@ -50,6 +50,10 @@
           "type": "source",
           "text": "Justice Canada: Divorce and separation",
           "url": "https://www.justice.gc.ca/eng/fl-df/divorce/index.html"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is the twist: the lender was not at your family meetings. A separation agreement decides who should pay a joint debt. The lender’s contract decides who can be asked to pay it. Until the lender approves a change in writing, a co-borrower can be asked for all of it."
         },
         {
           "type": "transition",
@@ -135,6 +139,75 @@
       ]
     },
     {
+      "id": "contract",
+      "title": "The Contract Outlives the Agreement",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A separation agreement is a deal between two former partners. A lending contract is a deal between the borrowers and the lender. Changing the first does not change the second. FCAC says co-borrowers are equally responsible for a joint card balance, and many joint loans work the same way, so read your own contract to be sure."
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is a worked example. A joint loan needs $600 a month. Your agreement says you pay half, so your share is $300. But if the other $300 is not paid, the lender can still ask you for it. Over the six months it takes to refinance, the lender can look to you for the whole $3,600."
+        },
+        {
+          "type": "paragraph",
+          "text": "That is not a reason to pay everything forever. It is a reason to put an interim plan in writing: who pays which amount, from which account, on which date, and how each of you will confirm that the payment cleared."
+        },
+        {
+          "type": "jointshare",
+          "text": "What the lender can ask",
+          "detail": "INTERACTIVE CONTRACT LAB",
+          "extra": "Compare your agreed share with what the lender’s contract still lets it ask of you.",
+          "items": [
+            {
+              "title": "Worked example",
+              "text": "",
+              "amount": "",
+              "detail": "600,50,6"
+            },
+            {
+              "title": "Melanie’s line",
+              "text": "",
+              "amount": "",
+              "detail": "420,0,8"
+            },
+            {
+              "title": "A 70/30 split",
+              "text": "",
+              "amount": "",
+              "detail": "600,30,12"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Try Melanie’s line. The draft agreement gives the whole $420 payment to Daniel, so her share is $0. Over eight months, the lender can still look to her for $3,360. Then try a 70/30 split: your $180 share does not change the $420 the lender can ask of you if the other payment is missed."
+        },
+        {
+          "type": "heading",
+          "text": "What a good interim plan includes"
+        },
+        {
+          "type": "paragraph",
+          "text": "Name the account each payment comes from, and set the payment date a few days before the due date. Agree how each of you will show proof, such as the payment confirmation. Set your own alert for the due date, so a missed payment is caught in days, not at the next statement. Ask your lawyer how the plan fits your agreement, and keep a copy with your inventory."
+        },
+        {
+          "type": "paragraph",
+          "text": "If talking directly with your former partner is not safe, do not build the plan alone. Let a lawyer or another qualified person handle the contact, and keep paying what you can to protect your own file."
+        },
+        {
+          "type": "heading",
+          "text": "If you cannot cover your share"
+        },
+        {
+          "type": "paragraph",
+          "text": "Call the lender before the due date, not after it. Explain that the borrowers are separating, ask what options exist and write down the name, date and reference number. A short, early call is easier to fix than a missed payment that has already reached two credit files."
+        }
+      ]
+    },
+    {
       "id": "story",
       "title": "Melanie and the Account That Missed the Memo",
       "paragraphs": [],
@@ -155,6 +228,21 @@
             "Then comes the twist. The line lender will not release either borrower, so they keep it current until the property settlement can pay it out.",
             "Months later, the joint line is paid and closed in writing, and Melanie has an individual account that reports.",
             "Every account has an owner, a payment, a document and a review date. The account that missed the memo finally got it."
+          ],
+          "at": 6,
+          "items": [
+            {
+              "title": "MONTH 1",
+              "text": "Two late notices"
+            },
+            {
+              "title": "INTERIM PLAN",
+              "text": "Payments in writing"
+            },
+            {
+              "title": "PAID AND CLOSED",
+              "text": "Confirmed in writing"
+            }
           ]
         },
         {
@@ -174,6 +262,69 @@
           "text": "You can finish a separation with a credit file that is yours alone.",
           "detail": "You will move through five steps in order, so a shared account never decides your next loan.",
           "extra": "Next, the plan walks you from safety to rebuilding."
+        }
+      ]
+    },
+    {
+      "id": "dollars",
+      "title": "Melanie’s Inventory, in Dollars",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here is Melanie’s inventory after her first round of calls, with every shared balance in one place. Most of the risk sits on one line, and that is the line she protects first."
+        },
+        {
+          "type": "ledger",
+          "detail": "INVENTORY RESULT",
+          "text": "$20,550 of shared debt, and one line holds almost 90% of it.",
+          "extra": "Melanie protects the joint line first with a written interim plan, then works through the rest account by account.",
+          "items": [
+            {
+              "title": "Total on shared accounts",
+              "amount": "$20,550",
+              "detail": "Total",
+              "text": "Which of these can reach both credit files?"
+            },
+            {
+              "title": "Joint line of credit",
+              "amount": "$18,400",
+              "detail": "Co-borrowers",
+              "text": "Who pays it until the lender approves a release?"
+            },
+            {
+              "title": "Melanie’s card, Daniel as user",
+              "amount": "$2,150",
+              "detail": "Primary: Melanie",
+              "text": "Has the user been removed and the card number replaced?"
+            },
+            {
+              "title": "Joint chequing overdraft",
+              "amount": "$0",
+              "detail": "Joint account",
+              "text": "Could an overdraft or right of offset reach your deposits?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice the $0 row. Melanie lists the joint chequing account even with nothing owing, because an overdraft can appear next month, and all holders may be responsible for it. A $0 balance today is not the same as no exposure."
+        },
+        {
+          "type": "paragraph",
+          "text": "The card is in Melanie’s name, so the $2,150 is hers to repay, even though Daniel also had a card. The line is shared, so the $18,400 can reach both files until it is paid out and closed in writing."
+        },
+        {
+          "type": "paragraph",
+          "text": "An inventory in dollars also shows where a small step has a large effect. Removing one user or replacing one card number takes a phone call. Protecting the biggest shared line takes a written plan and some patience."
+        },
+        {
+          "type": "heading",
+          "text": "When a change is confirmed"
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the lender’s letter that confirms the release, payout or closing. Then check both credit reports after the next few monthly updates. The account should show the right owner and status, such as paid or closed. If it does not, dispute it with the bureau and attach the letter."
         }
       ]
     },
@@ -269,6 +420,16 @@
               "title": "What comes first when economic abuse or coercive control may be present?",
               "detail": "Your personal safety, private support and qualified legal or community help. Not confrontation, and not score tuning.",
               "text": ""
+            },
+            {
+              "title": "A joint loan needs $600 a month and your agreement says you pay 50%. What can the lender ask of you if the other half is missed?",
+              "detail": "The full $600. Your agreed share is $300, but the contract lets the lender ask you for the other $300 too, until it approves a change.",
+              "text": ""
+            },
+            {
+              "title": "Melanie’s agreement gives her 0% of a $420 line for eight months. How much can the lender still look to her for?",
+              "detail": "$3,360, which is $420 a month for eight months. That is why she keeps the line current on a written interim plan.",
+              "text": ""
             }
           ]
         },
@@ -337,6 +498,14 @@
             {
               "title": "Economic abuse",
               "text": "Using money or resources to control, exploit or harm another person."
+            },
+            {
+              "title": "Interim payment plan",
+              "text": "A written agreement about who pays each shared bill, from which account and by when, while the formal changes are worked out."
+            },
+            {
+              "title": "Release",
+              "text": "A lender’s written approval that removes a borrower from a loan or credit contract."
             }
           ]
         }

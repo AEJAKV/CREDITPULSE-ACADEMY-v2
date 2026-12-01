@@ -83,7 +83,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Noah’s incident log tied together every organization, date, case number and next step."
         },
         {
@@ -258,7 +258,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "The two bureaus may hold different information. Fixing one file does not prove the other is accurate."
         },
         {
@@ -326,7 +326,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A complete incident file means fewer repeated explanations, and every follow-up has an owner, a date and a reference."
         },
         {

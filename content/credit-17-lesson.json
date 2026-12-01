@@ -159,7 +159,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Rina used the preapproval as a boundary, not a target."
         },
         {
@@ -297,7 +297,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A complete file does not guarantee approval. It cuts avoidable surprises and makes your affordability decision easier to defend."
         }
       ]

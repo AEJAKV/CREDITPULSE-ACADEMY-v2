@@ -375,7 +375,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "The best secured card is not the one with the biggest limit or the lowest-looking fee. It is the one whose full cost, reporting, payment rules and exit path you can understand and manage."
         },
         {
@@ -441,7 +441,7 @@
           "detail": "Add up the total cost, confirm the reporting, protect the payment deadline, and understand how your deposit comes back, all before you apply."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A buyer rule worth keeping: if you cannot explain the product in plain language before you apply, it is too confusing to trust with your deposit today."
         }
       ]

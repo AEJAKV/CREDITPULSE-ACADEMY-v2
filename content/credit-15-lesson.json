@@ -82,7 +82,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Jordan’s strongest move was the pause between the pressure and the payment. It turned an old account into a dated case file that someone could review."
         },
         {
@@ -244,7 +244,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "In Quebec, this is usually called prescription. It is a different word with the same need for dates, papers and local advice."
         }
       ]
@@ -364,7 +364,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A clean timeline lets an adviser spend less time rebuilding the account and more time on the legal question."
         },
         {

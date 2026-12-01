@@ -371,7 +371,7 @@
           "detail": "You are building evidence over time. There is no need to sprint, collect accounts, or pay interest you could have avoided just to make the file look busy."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Your first account does not need to be impressive. It needs to be affordable, understandable, reported and boring enough that paying it on time becomes routine."
         }
       ]

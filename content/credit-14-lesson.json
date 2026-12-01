@@ -86,7 +86,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Tessa kept three questions apart: Is the caller real? Is the account mine? Is the amount correct? Each one needed different proof."
         },
         {
@@ -339,7 +339,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A useful call log shows who called, when, what was said, what was promised and the next deadline. Memory rarely produces a case number six weeks later."
         },
         {

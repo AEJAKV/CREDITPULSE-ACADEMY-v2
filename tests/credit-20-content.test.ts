@@ -49,3 +49,22 @@ test('the inventory ledger total equals the sum of its rows', () => {
   const [total, ...rows] = ledger.items;
   assert.equal(amt(total), rows.reduce((s: number, r: Item) => s + amt(r), 0));
 });
+
+test('review fixes: whole-balance exposure, sole card, history after closing, hedges, safety', () => {
+  const all = strings(lesson).join(' ');
+  // Critical: payments due are not the whole exposure.
+  assert.ok(!all.includes('the lender can look to you for the whole $3,600'));
+  assert.ok(all.includes('whole balance'));
+  const acc = section('quick-check').blocks.find((b: Block) => b.type === 'accordions');
+  assert.ok(acc.items[6].detail.includes('whole balance'));
+  // Melanie's sole card is not shared debt.
+  assert.ok(!all.includes('of shared debt') && !all.includes('Total on shared accounts'));
+  // Closing does not erase history.
+  assert.ok(!all.includes('until it is paid out and closed in writing'));
+  assert.ok(all.includes('payment history stays'));
+  // Twist is hedged.
+  assert.ok(all.includes('can usually be asked for all of it'));
+  const component = fs.readFileSync('components/lesson-interactives.tsx', 'utf8');
+  assert.ok(component.includes('Payments due before the change'));
+  assert.ok(component.includes('If it is safe'));
+});

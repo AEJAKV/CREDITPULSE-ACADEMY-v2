@@ -53,7 +53,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Here is the twist: the lender was not at your family meetings. A separation agreement decides who should pay a joint debt. The lender’s contract decides who can be asked to pay it. Until the lender approves a change in writing, a co-borrower can be asked for all of it."
+          "text": "Here is the twist: the lender was not at your family meetings. A separation agreement decides who should pay a joint debt. The lender’s contract decides who can be asked to pay it. Until the lender approves a change in writing, a co-borrower can usually be asked for all of it."
         },
         {
           "type": "transition",
@@ -149,7 +149,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Here is a worked example. A joint loan needs $600 a month. Your agreement says you pay half, so your share is $300. But if the other $300 is not paid, the lender can still ask you for it. Over the six months it takes to refinance, the lender can look to you for the whole $3,600."
+          "text": "Here is a worked example. A joint loan needs $600 a month. Your agreement says you pay half, so your share is $300. But if the other $300 is not paid, the lender can still ask you for it. Over the six months it takes to refinance, $3,600 in payments falls due, and the lender can look to you for all of it. That is only the payments. If the loan goes into default, each borrower may be asked to repay the whole balance."
         },
         {
           "type": "paragraph",
@@ -183,7 +183,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Try Melanie’s line. The draft agreement gives the whole $420 payment to Daniel, so her share is $0. Over eight months, the lender can still look to her for $3,360. Then try a 70/30 split: your $180 share does not change the $420 the lender can ask of you if the other payment is missed."
+          "text": "Try Melanie’s line. The draft agreement gives the whole $420 payment to Daniel, so her share is $0. Over eight months, $3,360 in payments falls due, and the lender can still look to her for every one of them. If the line went into default, it could ask her for the whole balance. Then try a 70/30 split: your $180 share does not change the $420 the lender can ask of you if the other payment is missed."
         },
         {
           "type": "heading",
@@ -272,16 +272,16 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Here is Melanie’s inventory after her first round of calls, with every shared balance in one place. Most of the risk sits on one line, and that is the line she protects first."
+          "text": "Here is Melanie’s inventory after her first round of calls, with every account tied to both of them in one place. Most of the risk sits on one line, and that is the line she protects first."
         },
         {
           "type": "ledger",
           "detail": "INVENTORY RESULT",
-          "text": "$20,550 of shared debt, and one line holds almost 90% of it.",
+          "text": "$20,550 tied to both of them, and one line holds almost 90% of it.",
           "extra": "Melanie protects the joint line first with a written interim plan, then works through the rest account by account.",
           "items": [
             {
-              "title": "Total on shared accounts",
+              "title": "Total tied to both partners",
               "amount": "$20,550",
               "detail": "Total",
               "text": "Which of these can reach both credit files?"
@@ -312,7 +312,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The card is in Melanie’s name, so the $2,150 is hers to repay, even though Daniel also had a card. The line is shared, so the $18,400 can reach both files until it is paid out and closed in writing."
+          "text": "The card is in Melanie’s name, so the $2,150 is hers to repay, even though Daniel also had a card. The line is shared, so its $18,400 balance stays on both files until it is paid out, and its payment history stays after it is closed, including that late payment in month one."
         },
         {
           "type": "paragraph",
@@ -427,8 +427,8 @@
               "text": ""
             },
             {
-              "title": "Melanie’s agreement gives her 0% of a $420 line for eight months. How much can the lender still look to her for?",
-              "detail": "$3,360, which is $420 a month for eight months. That is why she keeps the line current on a written interim plan.",
+              "title": "Melanie’s agreement gives her 0% of a $420 line for eight months. How much in payments can the lender still look to her for?",
+              "detail": "$3,360, which is $420 a month for eight months. If the line went into default, the lender could ask either borrower for the whole balance. That is why she keeps the line current on a written interim plan.",
               "text": ""
             }
           ]

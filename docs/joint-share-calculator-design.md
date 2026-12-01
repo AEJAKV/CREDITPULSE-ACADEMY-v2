@@ -15,7 +15,7 @@ The maths lives in `lib/joint-share.ts` (`jointShare`), with tests in `tests/joi
 ```
 yours    = payment × share ÷ 100
 gap      = payment − yours          what the lender can still ask of you if the other payment is missed
-exposure = payment × months         total the lender can ask of you before the approved change
+exposure = payment × months         payments that fall due before the approved change (in a default, each borrower may be asked for the whole balance)
 valid    = finite numbers, payment > 0, 0 ≤ share ≤ 100, months ≥ 1
 ```
 

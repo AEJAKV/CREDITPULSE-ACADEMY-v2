@@ -12,7 +12,7 @@ export type JointResult = {
   yours: number;
   /** What the lender can still ask of you if the other payment is missed. */
   gap: number;
-  /** Total the lender can ask of you before the approved change. */
+  /** Payments that fall due before the approved change. In a default, each borrower may be asked for the whole balance. */
   exposure: number;
   valid: boolean;
 };

@@ -1824,15 +1824,17 @@ export function JointShareCalculator({
               <strong>{money(res.gap)} more</strong>
             </div>
             <div>
-              <span>Exposure for {months} months</span>
-              <strong>{money(res.exposure)}</strong>
+              <span>Payments due before the change</span>
+              <strong>
+                {money(res.exposure)} over {months} month{months === 1 ? '' : 's'}
+              </strong>
             </div>
           </div>
         )}
         {ok && (
           <p className="conv-note" role="note">
             {res.gap > 0
-              ? 'Your agreement decides who should pay. The lender’s contract decides who can be asked. Keep the payment current on a written interim plan until the lender confirms the change.'
+              ? 'Your agreement decides who should pay. The lender’s contract decides who can be asked. If it is safe, keep the payment current on a written interim plan until the lender confirms the change. In a default, each borrower may be asked for the whole balance.'
               : 'You are covering the full payment. Ask the lender what it takes to release the other name, and get the final change in writing.'}
           </p>
         )}

@@ -2,7 +2,7 @@
   "title": "Credit Building for Newcomers",
   "summary": "Identify → Open → Use → Verify → Graduate",
   "subtitle": "Turn financial experience into a documented Canadian credit path",
-  "minutes": 50,
+  "minutes": 55,
   "published": true,
   "sections": [
     {
@@ -50,6 +50,10 @@
           "type": "source",
           "text": "FCAC: Credit-report and score basics",
           "url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/credit-report-score-basics.html"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is the twist: a Canadian file grows one monthly report at a time, and nobody can sell you time. A second card does not add months of history. It adds a due date, a fee and another hard inquiry. So this lesson counts cycles, not cards."
         },
         {
           "type": "transition",
@@ -123,6 +127,83 @@
       ]
     },
     {
+      "id": "cycles",
+      "title": "Count Cycles, Not Cards",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Most card issuers report your account to the bureaus about once a month, though each lender sets its own schedule. Every report adds one more line of Canadian evidence. That makes time the main ingredient, and it is the one thing no product can sell you."
+        },
+        {
+          "type": "paragraph",
+          "text": "So start from the date that matters. Maybe your lease ends in a year, or you want a car loan before next winter. Count back to today, then count how many monthly reports one account can build before then."
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is a worked example. Your big application is 12 months away, and your first card opens in month 2. That leaves room for about 10 monthly reports. Your limit is $500 and you usually charge $60 a month, so your reported use is 12%, well under the 30% FCAC suggests. Check both reports in months 5, 8 and 11. That gives you time to fix a mistake before you apply."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now add a second card in month 4. You still get about 10 monthly reports before the application, because the calendar did not move. What you add is a second due date, a second set of fees and another hard inquiry."
+        },
+        {
+          "type": "paragraph",
+          "text": "This is why the stamps above ask for one product. One account reporting cleanly for ten months tells a lender more than three accounts that each opened last spring."
+        },
+        {
+          "type": "filecycles",
+          "text": "Count your reports",
+          "detail": "INTERACTIVE CYCLE LAB",
+          "extra": "Count the monthly reports one card can build before your big application.",
+          "items": [
+            {
+              "title": "Worked example",
+              "text": "",
+              "amount": "",
+              "detail": "12,2,500,60"
+            },
+            {
+              "title": "Amina",
+              "text": "",
+              "amount": "",
+              "detail": "12,1,500,40"
+            },
+            {
+              "title": "Too much on a small limit",
+              "text": "",
+              "amount": "",
+              "detail": "12,3,300,150"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Try Amina’s numbers. Her card opened in month 1, so she gets 11 reports before month 12, and her small transit charges keep use at 8%. Then try too much on a small limit: $150 a month on a $300 limit is 50%. The fix is not another card. It is a smaller charge, or a payment before the statement date."
+        },
+        {
+          "type": "heading",
+          "text": "Keep the count running"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cycles only count while the account is open and in good standing. Use the card lightly for something you already buy, like a transit pass or a phone bill, and let the automatic payment clear it. If you close the card or let a payment slip, the count you were building stops helping you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Resist the urge to switch products every few months for a better welcome offer. Each switch can mean a new application, a new account with no history and a restart on the count you care about."
+        },
+        {
+          "type": "heading",
+          "text": "When the date cannot move"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sometimes the application comes first. A lease renews in two months, and no card can build much history by then. In that case, lead with your passport documents: an international report, an employer letter, pay stubs, a bank reference and your rental history. Ask the landlord or lender what other evidence they accept, and let your one account keep reporting in the background."
+        }
+      ]
+    },
+    {
       "id": "story",
       "title": "Amina’s File Was New; Her Habits Were Not",
       "paragraphs": [],
@@ -144,6 +225,21 @@
             "The twist: one file shows the account. The other has her surname misspelled. She corrects it through the official process and keeps the confirmation.",
             "At year-end there is no big score reveal. There is a steady Canadian file, her international papers kept safe and no pile of beginner products.",
             "Her file was new. Her habits were not."
+          ],
+          "at": 6,
+          "items": [
+            {
+              "title": "MONTH 1",
+              "text": "Credit Passport built"
+            },
+            {
+              "title": "ONE CARD",
+              "text": "Alerts and autopay set"
+            },
+            {
+              "title": "A FEW CYCLES",
+              "text": "Spelling fixed"
+            }
           ]
         },
         {
@@ -163,6 +259,70 @@
           "text": "You can catch a wrong spelling before it costs you a loan.",
           "detail": "You will check both reports on a schedule, so an error is found by you and not by a lender.",
           "extra": "Next, the roadmap turns Amina’s routine into a 12-month calendar."
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Read Both Files Like a Border Officer",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Amina’s twist is common enough to plan for. Equifax and TransUnion keep separate files, and a lender may report to one, the other or both. So check both, and read them like a border officer: patiently, line by line, with your documents beside you."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both bureaus let you see your own report online for free, and looking at your own file does not lower your score. Put the review months from your cycle count in your calendar, the same way you would a due date."
+        },
+        {
+          "type": "lists",
+          "items": [
+            {
+              "title": "Check on both files",
+              "detail": "EVERY REVIEW",
+              "text": "",
+              "list": [
+                "Your name, spelled the way it appears on your ID",
+                "Your date of birth and current address",
+                "Each account you opened, with the right limit and balance",
+                "Payments shown as on time when you paid on time",
+                "Hard inquiries only for applications you made"
+              ]
+            },
+            {
+              "title": "Red flags to dispute",
+              "detail": "ACT ON THESE",
+              "icon": "alert",
+              "text": "",
+              "list": [
+                "A misspelled name or a wrong date of birth",
+                "An address you never lived at",
+                "An account or inquiry you do not recognize",
+                "Your card missing from a bureau it should report to"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Credit bureaus must correct errors free of charge. Use each bureau’s official dispute process, attach proof such as your ID or a statement, and keep the confirmation. If your card is missing from one bureau, ask the issuer which bureaus it reports to before you assume something is wrong."
+        },
+        {
+          "type": "paragraph",
+          "text": "A small error on a new file matters more than it would on an old one. With only a few lines of history, one wrong name or one unknown account can be a large share of what a lender sees."
+        },
+        {
+          "type": "paragraph",
+          "text": "If both files match your records, write the date and “checked” in your passport. A clean review is evidence too. It means the next lender sees exactly what you built."
+        },
+        {
+          "type": "heading",
+          "text": "After a correction"
+        },
+        {
+          "type": "paragraph",
+          "text": "Put the dispute confirmation in your Credit Passport, next to your ID and lease. At the next review month on your calendar, open the same bureau report and check the exact line you disputed. “Investigation completed” and “my file is now correct” are two different checkpoints, so confirm the second one with your own eyes."
         }
       ]
     },
@@ -243,6 +403,16 @@
               "title": "Which records may help a lender assess limited Canadian history?",
               "detail": "International reports, bank references, income, savings, rental records and current ID, depending on the lender’s policy.",
               "text": ""
+            },
+            {
+              "title": "Your application is 12 months away and your first card opens in month 2. About how many monthly reports can it build, and when should you check both files?",
+              "detail": "About 10 monthly reports. Check both files in months 5, 8 and 11, so there is time to fix errors.",
+              "text": ""
+            },
+            {
+              "title": "You charge $150 a month on a $300 limit. What is your reported use, and what helps?",
+              "detail": "It is 50%, over the 30% FCAC suggests. Charge less or pay part of the balance before the statement date. A second card adds due dates, not reports.",
+              "text": ""
             }
           ]
         },
@@ -307,6 +477,14 @@
             {
               "title": "Soft inquiry",
               "text": "A credit check, such as looking at your own report, that does not affect your score."
+            },
+            {
+              "title": "Reporting cycle",
+              "text": "The regular update a lender sends to a credit bureau, usually about once a month. Each one adds a line of history to your file."
+            },
+            {
+              "title": "Statement balance",
+              "text": "The amount you owe when your card statement is issued. It is often the balance that gets reported to the bureaus."
             }
           ]
         }

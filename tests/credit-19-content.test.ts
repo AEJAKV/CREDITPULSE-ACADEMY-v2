@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { execSync } from 'node:child_process';
+import { fileCycles } from '../lib/file-cycles';
+
+const lesson = JSON.parse(fs.readFileSync('content/credit-19-lesson.json', 'utf8'));
+type Block = { type: string; text?: string; items?: { title: string; detail?: string; icon?: string }[] };
+const section = (id: string) => lesson.sections.find((s: { id: string }) => s.id === id);
+const strings = (o: unknown, out: string[] = []): string[] => {
+  if (Array.isArray(o)) o.forEach((x) => strings(x, out));
+  else if (o && typeof o === 'object') Object.values(o).forEach((x) => strings(x, out));
+  else if (typeof o === 'string') out.push(o);
+  return out;
+};
+
+test('every sentence from before the rebuild is still present', () => {
+  // The last commit before the content rebuild that touched this file.
+  const sha = execSync('git log -1 --format=%H 705b998 -- content/credit-19-lesson.json').toString().trim();
+  const before = JSON.parse(execSync(`git show ${sha}:content/credit-19-lesson.json`).toString());
+  const now = new Set(strings(lesson));
+  assert.deepEqual(strings(before).filter((s) => !now.has(s)), []);
+});
+
+test('at most five spotlights and seven quick-check items', () => {
+  assert.ok(JSON.stringify(lesson).split('"type":"spotlight"').length - 1 <= 5);
+  const acc = section('quick-check').blocks.find((b: Block) => b.type === 'accordions');
+  assert.equal(acc.items.length, 7);
+});
+
+test('figures quoted in the cycles section match the calculator', () => {
+  const blocks: Block[] = section('cycles').blocks;
+  const text = blocks.filter((b) => b.type === 'paragraph').map((b) => b.text).join(' ');
+  const calc = blocks.find((b) => b.type === 'filecycles')!;
+  const run = (title: string) => {
+    const [apply, open, limit, charges] = calc.items!.find((i) => i.title === title)!.detail!.split(',').map(Number);
+    return fileCycles({ apply, open, limit, charges });
+  };
+  const w = run('Worked example');
+  assert.ok(text.includes(`${w.reports} monthly reports`));
+  assert.ok(text.includes(`${w.use}%`));
+  assert.ok(text.includes(`months ${w.checks[0]}, ${w.checks[1]} and ${w.checks[2]}`));
+  const a = run('Amina');
+  assert.ok(text.includes(`${a.reports} reports`) && text.includes(`${a.use}%`));
+  const s = run('Too much on a small limit');
+  assert.ok(s.overGuide && text.includes(`${s.use}%`));
+});
+
+test('the report checklist has exactly one alert panel', () => {
+  const lists = section('files').blocks.find((b: Block) => b.type === 'lists');
+  assert.equal(lists.items.filter((i: { icon?: string }) => i.icon === 'alert').length, 1);
+});

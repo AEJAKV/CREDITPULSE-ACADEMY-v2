@@ -2,7 +2,7 @@
   "title": "Preparing for an Auto Loan",
   "summary": "Price → Trade → Fees → APR → Term → Total",
   "subtitle": "Audit the whole loan before the payment puts on a tiny disguise",
-  "minutes": 50,
+  "minutes": 55,
   "published": true,
   "sections": [
     {
@@ -50,6 +50,10 @@
           "type": "source",
           "text": "FCAC: Shopping for auto-financing",
           "url": "https://www.canada.ca/en/financial-consumer-agency/services/loans/financing-car/shop-around.html"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is the twist: you will set your price before anyone shows you a payment. You start with what the whole car can cost each month and count backwards to the most you should spend. A ceiling you set at your kitchen table is much harder for anyone to talk you out of."
         },
         {
           "type": "transition",
@@ -137,6 +141,79 @@
       ]
     },
     {
+      "id": "ceiling",
+      "title": "Count Back From the Driveway",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Most car shopping runs forwards: pick a car, then find out the payment. That order lets the payment decide what you can afford. This lesson runs it backwards."
+        },
+        {
+          "type": "paragraph",
+          "text": "Start with what the whole car can cost each month: the loan payment, insurance, fuel or charging, maintenance and parking, all together. Your budget sets that number. The salesperson does not."
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is a worked example. Say the whole car can cost $850 a month. Insurance is $180, fuel is $160 and maintenance is $60, and parking is free. That leaves $450 a month of loan room, which is the most the loan payment should be."
+        },
+        {
+          "type": "paragraph",
+          "text": "At 7.49% APR over 60 months, $450 a month repays a loan of about $22,463. Add $2,000 of cash down, and the all-in price ceiling is about $24,463. All-in means taxes and fees are inside that number, because the loan and the cash have to pay for them too."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now stretch the same $450 to 84 months. The ceiling jumps to about $31,348. It feels like a raise, but it isn’t one. The interest grows from about $4,537 to about $8,452. Two extra years buy about $6,885 more car and cost about $3,915 more interest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use real numbers for the running costs, not hopeful ones. Get an insurance quote for the exact vehicle and your own driving record. Estimate fuel or charging from the kilometres you actually drive. Set aside a monthly amount for maintenance, tires and repairs, and add parking if you pay for it. A ceiling built on guesses is just a nicer-looking guess."
+        },
+        {
+          "type": "carceiling",
+          "text": "Find your price ceiling",
+          "detail": "INTERACTIVE CEILING LAB",
+          "extra": "Start with what the whole car can cost each month. The panel counts back to the most you should spend.",
+          "items": [
+            {
+              "title": "Worked example",
+              "text": "",
+              "amount": "60",
+              "detail": "850,180,160,60,0,7.49,2000,0"
+            },
+            {
+              "title": "Lucas’s first quote",
+              "text": "",
+              "amount": "84",
+              "detail": "986,210,190,70,0,7.49,0,-4000"
+            },
+            {
+              "title": "Lucas, three months later",
+              "text": "",
+              "amount": "60",
+              "detail": "986,170,160,80,0,7.49,0,-1500"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Try Lucas’s first quote. His $119 a week works out to about $516 a month of loan room. Over 84 months, that carries a loan of about $33,652, but $4,000 of it is his old hatchback. Then try him three months later, with a smaller shortfall, lower running costs on a used crossover and a five-year loan. The ceiling is lower, and so is the interest: about $5,808 instead of about $9,692."
+        },
+        {
+          "type": "paragraph",
+          "text": "Write your ceiling down before you visit a dealer. When someone offers a payment, compare the price behind it with your ceiling, not the payment with your budget."
+        },
+        {
+          "type": "heading",
+          "text": "When the ceiling is lower than the car you want"
+        },
+        {
+          "type": "paragraph",
+          "text": "You have four honest levers: a lower-priced vehicle, more cash down, lower running costs or more time to save and pay down an old loan. A longer term is not one of them. It raises the ceiling by moving the cost into interest, so the car gets more expensive, not more affordable."
+        }
+      ]
+    },
+    {
       "id": "story",
       "title": "Lucas and the $119 Weekly Mirage",
       "paragraphs": [],
@@ -156,6 +233,21 @@
             "Lucas goes back with a price ceiling and a financing ceiling. He removes the extras and refuses to roll the shortfall into a costlier vehicle.",
             "He keeps the hatchback three more months and pays it down, then buys a lower-priced used crossover on a five-year loan. The payment is higher than $119 a week, but the total borrowing cost and the negative-equity risk are both lower.",
             "No one applauds when he signs. The hatchback is finally gone, and the one stubborn wheel went with it."
+          ],
+          "at": 5,
+          "items": [
+            {
+              "title": "$119 A WEEK",
+              "text": "84 months, $4,000 rolled in"
+            },
+            {
+              "title": "THREE MONTHS",
+              "text": "Pays down the hatchback"
+            },
+            {
+              "title": "5-YEAR LOAN",
+              "text": "Lower total cost"
+            }
           ]
         },
         {
@@ -212,6 +304,22 @@
         },
         {
           "type": "heading",
+          "text": "What $4,000 of negative equity costs"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lucas’s trade-in was worth $4,000 less than he owed on it. Rolled into a new 84-month loan at 7.49%, that gap adds about $61.33 to every monthly payment."
+        },
+        {
+          "type": "paragraph",
+          "text": "Over the full term, those extra payments total about $5,152. That is $4,000 for a car he no longer drives, plus about $1,152 of interest on it."
+        },
+        {
+          "type": "paragraph",
+          "text": "On a 60-month loan, the same $4,000 adds about $80.13 a month but only about $808 of interest. The cheapest option of all is the one Lucas chose: pay the gap down before you buy."
+        },
+        {
+          "type": "heading",
           "text": "Before signing"
         },
         {
@@ -247,6 +355,62 @@
       ]
     },
     {
+      "id": "disclosure",
+      "title": "Read the Disclosure Like a Receipt",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The disclosure statement is the receipt for the loan, and you should get it before the agreement is final. Read it the way you would check a long grocery receipt: line by line, with a pen in your hand."
+        },
+        {
+          "type": "filecards",
+          "text": "Six lines to check on the disclosure",
+          "image": "/images/credit-mastery/06-elite/credit-18/credit18-image-9.webp",
+          "items": [
+            {
+              "title": "Amount financed",
+              "text": "It should equal the agreed price, plus taxes and fees, minus your cash down and trade, plus any old-loan gap. If you cannot rebuild the number, question it.",
+              "detail": "1"
+            },
+            {
+              "title": "APR",
+              "text": "The yearly cost of borrowing, including some fees. Compare APRs only on the same amount and the same term.",
+              "detail": "2"
+            },
+            {
+              "title": "Term and number of payments",
+              "text": "Count the payments, not just their size. Eighty-four monthly payments is seven years of the same bill.",
+              "detail": "3"
+            },
+            {
+              "title": "Total cost of borrowing",
+              "text": "Everything you pay beyond the amount financed. This is the number a small weekly payment hides.",
+              "detail": "4"
+            },
+            {
+              "title": "Optional products",
+              "text": "Warranties, protection packages and creditor insurance are usually optional. Ask each one’s price, whether it is financed and how cancelling changes the loan.",
+              "detail": "5"
+            },
+            {
+              "title": "Trade value and payout",
+              "text": "Find them as two separate lines. If the payout is higher, the difference is negative equity riding inside the new loan.",
+              "detail": "6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "When you have two offers, put the two disclosure statements side by side and check the same six lines on each. Match the price, cash down and term first. If those differ, the comparison is not fair yet, so ask for a quote that matches. Then the total cost of borrowing tells you which loan is cheaper."
+        },
+        {
+          "type": "paragraph",
+          "text": "If one line does not match what you agreed to, stop there and ask for a corrected copy before you sign anything else. A precise question is not rude. It is the job."
+        }
+      ]
+    },
+    {
       "id": "quick-check",
       "title": "Quick Check: Choose the Best Next Move",
       "paragraphs": [],
@@ -277,6 +441,16 @@
             {
               "title": "What should you check before you assume you can cancel?",
               "detail": "The signed contract and your province’s or territory’s dealer and consumer law. There is no national next-day cancellation right.",
+              "text": ""
+            },
+            {
+              "title": "With $450 a month of loan room at 7.49%, what does stretching from 60 to 84 months do?",
+              "detail": "It raises the price ceiling by about $6,885, from about $24,463 to about $31,348, and adds about $3,915 of interest.",
+              "text": ""
+            },
+            {
+              "title": "How much does rolling $4,000 of negative equity into an 84-month loan at 7.49% add?",
+              "detail": "About $61.33 a month, or about $5,152 in total, including about $1,152 of interest.",
               "text": ""
             }
           ]
@@ -342,6 +516,18 @@
             {
               "title": "Disclosure statement",
               "text": "The document before the contract that explains the cost of borrowing and the key credit terms."
+            },
+            {
+              "title": "Loan room",
+              "text": "What is left of your monthly car budget after insurance, fuel or charging, maintenance and parking. It is the most your loan payment should be."
+            },
+            {
+              "title": "Price ceiling",
+              "text": "The most you should spend on a vehicle, all in, worked out from your loan room, the term, the APR, your cash down and your trade equity."
+            },
+            {
+              "title": "Optional product",
+              "text": "An add-on such as an extended warranty, a protection package or creditor insurance that you can usually decline. Ask its price and whether it is financed."
             }
           ]
         }

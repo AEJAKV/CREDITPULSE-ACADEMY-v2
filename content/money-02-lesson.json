@@ -526,7 +526,7 @@
           "detail": "It assigns every dated bill and daily essential, protects a floor balance, then uses the lowest projected balance to decide if the cycle is safe, thin or showing a gap."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "The bridge is done when each deposit can carry its assigned jobs to the next reliable deposit without borrowing from rent, essentials or tomorrow’s pay."
         }
       ]

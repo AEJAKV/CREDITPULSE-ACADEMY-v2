@@ -345,7 +345,7 @@
           "text": "Strong records form a chain: capture the transaction, keep the source, record it accurately, check the account and link the checked total to the return. Keep electronic records readable and restorable, keep them for the right length of time and show your corrections instead of hiding them. The best record system isn’t the one with the most folders. It’s the one that can answer the next reasonable question."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "After every return, create a yearly “proof package”: the final return, the filing confirmation, working papers, an income and expense summary, major elections, tax payments, the assessment, a list of source folders, software exports and any open follow-up items. The details stay in their usual folders. The proof package is just the map."
         }
       ]
@@ -410,7 +410,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Leave passwords, full account numbers, employee details, customer personal information and tax documents out of this form. This is a map of where your records live, not the records themselves."
         }
       ]

@@ -312,7 +312,7 @@
           "text": "Add practical notes too: pets, personal items, funeral wishes, gifts to charity and who should be told. These aren’t legally binding on their own, but they help your representative guess less. Keep them consistent with the will."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Tell your executor where the actual will is stored. Taping the only clue to the back of the will itself is a filing system designed by a mystery novelist."
         }
       ]
@@ -384,7 +384,7 @@
           "text": "A basic estate plan is a set of papers that agree with each other: the will, the people you’ve named, the account forms, the health and money papers, the tax plan and the estate file. Clear documents matter, but organized information is what makes them usable."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Run a one-page check: write the names on your will, then on every insurance policy, registered account, pension and incapacity document. Flag anything that doesn’t match. Leave account values off this page."
         }
       ]
@@ -449,7 +449,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "This is a fact-finding pass, not a legal filing. Leave passwords, full account numbers, your SIN and copies of legal documents out of this form."
         }
       ]

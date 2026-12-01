@@ -85,7 +85,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "You can keep adding money until the end of the year the beneficiary turns 59, as long as they still qualify and the $200,000 lifetime limit has not been reached."
         },
         {
@@ -211,7 +211,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A family gift should start with permission, clear roles and the beneficiary’s long-term needs. More money today is not always better than a plan that runs over several years."
         },
         {
@@ -235,7 +235,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Before you choose an investment, compare fees, access, risk and how long the money will stay in. “Registered” describes the account’s tax rules. It does not make every investment inside it a good one."
         }
       ]

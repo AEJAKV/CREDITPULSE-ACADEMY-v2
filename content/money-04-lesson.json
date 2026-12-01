@@ -499,7 +499,7 @@
           "detail": "Work out the real yearly cost, test every condition and write down the change before you move money or automatic payments."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A fee audit is not finished when an account looks cheaper. It is finished when the first real statement shows the account behaves as expected, and you have set a new review date before any promotion ends."
         }
       ]

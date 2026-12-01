@@ -446,7 +446,7 @@
           "detail": "Keep every required payment current, compare both routes under identical assumptions, choose by failure risk and roll each paid-off payment into the next target."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Don’t pick the strategy that wins an argument online. Pick the one whose trade-off you understand, whose payments are protected and whose roll-forward rule reaches the final balance."
         }
       ]

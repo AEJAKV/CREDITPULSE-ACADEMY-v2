@@ -320,7 +320,7 @@
           "text": "Retirement planning is about coordinating income, not reaching one impressive number. Start with realistic spending, map every income layer, compare starting dates, give each account a job and test the plan against a longer life and higher costs. The strongest plan isn’t the one with the flashiest projection. It’s the one you can explain, check and adjust."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Insider tip: build a retirement decision calendar. Note when a workplace pension estimate expires, when you’ll review CPP or QPP and OAS timing, the year your RRSP must end, insurance deadlines, mortgage renewal dates and a yearly beneficiary review. A calendar turns distant rules into appointments you can keep."
         }
       ]
@@ -385,7 +385,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Keep it an estimate, not a number carved in stone. Write down the source and date, so future you can trace where it came from."
         }
       ]

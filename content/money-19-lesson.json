@@ -236,7 +236,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A home inventory helps you choose coverage and prove a claim. Keep the photos, receipts, serial numbers and policy somewhere you can reach even if your home or phone can’t be."
         },
         {
@@ -401,7 +401,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Agents and brokers must be licensed where they work. Regulators can confirm a licence and explain complaint routes, but they won’t rewrite a policy after a loss."
         }
       ]
@@ -419,7 +419,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Review coverage after a move, a renovation or a big purchase. Review it again after a new driver, business use, a relationship change or an income change. A policy can stay active while going out of date with remarkable professionalism."
         },
         {

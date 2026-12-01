@@ -193,7 +193,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A short diary can show a pattern that memory squeezes flat. Note your usual days, the help you use and how long things take. Do not exaggerate, play things down or steer a practitioner toward an answer you have already picked."
         },
         {
@@ -254,7 +254,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Keep copies of your application, reference number, practitioner’s form and CRA notice. A tidy file cannot decide who qualifies, but it can head off paperwork mix-ups you could avoid."
         }
       ]

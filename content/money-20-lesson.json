@@ -127,7 +127,7 @@
       "paragraphs": [],
       "blocks": [
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Run five checks on any request for money, a code or a password. Source: did you start the contact? Time: are you being rushed? Offer: does the claim hold up to an independent check? Payment: does the method remove your usual protections? Credentials: are you being asked for a password, code or remote access? One red flag doesn’t prove fraud, but it earns a pause."
         },
         {
@@ -330,7 +330,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Reporting an attempted scam still matters. It can connect patterns, warn others and support investigations even when no money left your account."
         }
       ]
@@ -370,7 +370,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Talk about scams with older relatives the way you’d talk about the weather: often and without judgement. People who feel ashamed hide losses, and hidden losses keep growing."
         },
         {
@@ -430,7 +430,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Preserve facts, not shame: what contact arrived, what was shared, what moved, when it happened and what protection followed."
         }
       ]
@@ -448,7 +448,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A household code word can confirm a real family emergency. Confirm it through another known contact too, and don’t let an urgent voice message appoint itself chief financial officer."
         },
         {

@@ -364,7 +364,7 @@
           "text": "GST/HST works best as a set of steps: track the $30,000 line before you invoice, sort each sale, apply the right place-of-supply rule, collect and record the tax separately, claim only ITCs you can support and file every return on time. The best protection isn’t memorizing every rate. It’s knowing which fact to check before the sale."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Build a one-page GST/HST control sheet: registration date, reporting period, filing and payment deadlines, sales-tax codes, the account for collected tax, invoice template version, ITC paperwork checklist and who reviews it. Update it whenever the business adds a new product, province, platform or large contract."
         }
       ]
@@ -429,7 +429,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "This is fact-finding, not a filing. The goal is to stop an invoice going out on an untested tax guess. Leave account numbers and filed returns out of this form."
         }
       ]

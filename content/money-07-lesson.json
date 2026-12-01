@@ -465,7 +465,7 @@
           "detail": "Count every payment and charge, stress-test the contract and choose the lowest-cost option your household can reliably afford."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A good borrowing comparison asks “Smallest what: rate, payment, timeline or total cost?” and then answers all four."
         }
       ]

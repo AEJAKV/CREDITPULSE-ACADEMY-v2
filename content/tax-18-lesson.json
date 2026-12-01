@@ -379,7 +379,7 @@
           "text": "Self-employment tax becomes manageable once your money and records each have a job. Record gross income, claim only the supported business share of expenses, set aside money for income tax and CPP or QPP, watch for instalments and GST/HST, and close your records every month. Good organization doesn’t remove tax. It removes the surprises you could have avoided."
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Close each month before starting the next: confirm sales, sort expenses, review unpaid invoices, update mileage, move money to the tax reserve and note one question to follow up. A twelve-minute checklist used often beats a beautiful yearly one used never."
         }
       ]
@@ -444,7 +444,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "This exercise isn’t about landing on a final tax bill. It’s about building records the bill can be worked out from. Leave SINs, full account numbers and tax documents out of this form."
         }
       ]

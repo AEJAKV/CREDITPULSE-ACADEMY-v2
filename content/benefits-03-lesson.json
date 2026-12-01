@@ -162,7 +162,7 @@
           ]
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "A changing work schedule does not make planning impossible. Keep your pay records, update a rounded income estimate and set aside part of any unexpected advance until the yearly calculation is clear."
         },
         {
@@ -223,7 +223,7 @@
           "type": "checkin"
         },
         {
-          "type": "spotlight",
+          "type": "paragraph",
           "text": "Treat online estimates as planning ranges. A change in income, marital status or DTC status, or a reassessment, can move the final number."
         }
       ]

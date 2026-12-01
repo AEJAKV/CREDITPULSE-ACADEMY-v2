@@ -24,6 +24,7 @@ export type ReadingBlock = {
     | 'loadcheck'
     | 'challengereview'
     | 'carceiling'
+    | 'filecycles'
     | 'baselineplan'
     | 'paydays'
     | 'loancost'

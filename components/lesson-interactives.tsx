@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { post } from '@/lib/client';
 import { carCeiling, stretch } from '@/lib/car-ceiling';
+import { fileCycles } from '@/lib/file-cycles';
 const bands = [
   {
     range: '300–659',
@@ -1570,6 +1571,149 @@ export function CarCeilingCalculator({
                       setTerm(item.amount ?? '60');
                       setVals(p);
                     }}
+                  >
+                    {item.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+/** Reporting cycles: months until the big application minus months until the first card opens = monthly reports, plus reported use and check months (item.detail = "apply,open,limit,charges"). */
+export function FileCyclesCalculator({
+  heading,
+  intro,
+  label,
+  items,
+}: {
+  heading?: string;
+  intro?: string;
+  label?: string;
+  items: { title: string; amount?: string; detail?: string }[];
+}) {
+  const keys = ['apply', 'open', 'limit', 'charges'] as const;
+  const labels = [
+    'MONTHS UNTIL YOUR BIG APPLICATION',
+    'MONTHS UNTIL YOUR FIRST CARD OPENS',
+    'CARD LIMIT ($)',
+    'USUAL MONTHLY CHARGES ($)',
+  ];
+  const parse = (d?: string) => {
+    const parts = (d ?? '').split(',');
+    return keys.map((_, k) => parts[k] ?? '');
+  };
+  const [vals, setVals] = useState(parse(items[0]?.detail ?? '12,2,500,60'));
+  const id = useId();
+  const filled = vals.every((v) => v.trim() !== '' && Number.isFinite(Number(v)));
+  const [apply, open, limit, charges] = vals.map(Number);
+  const res = fileCycles({ apply, open, limit, charges });
+  const ok = filled && res.valid;
+  const months = (list: number[]) =>
+    list.length === 1
+      ? `Month ${list[0]}`
+      : `Months ${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+  return (
+    <div
+      className="score-frame util-frame conv-frame cycles-frame"
+      role="group"
+      aria-labelledby={`${id}-title`}
+    >
+      <div className="score-explorer util-calculator">
+        <div className="score-explorer-head">
+          <div>
+            <CalendarDays aria-hidden="true" />
+            <div className="conv-title">
+              {label && <span>{label}</span>}
+              <h3 id={`${id}-title`}>{heading}</h3>
+            </div>
+          </div>
+          <strong>LIVE</strong>
+        </div>
+        {intro && <p className="util-intro">{intro}</p>}
+        <div className="cycles-fields">
+          {keys.map((k, j) => (
+            <div className="util-field" key={k}>
+              <label className="score-number-label" htmlFor={`${id}-${k}`}>
+                {labels[j]}
+              </label>
+              <input
+                id={`${id}-${k}`}
+                className="score-number-input"
+                type="number"
+                inputMode="numeric"
+                min="0"
+                step="1"
+                value={vals[j]}
+                onChange={(ev) =>
+                  setVals((prev) => prev.map((p, n) => (n === j ? ev.target.value : p)))
+                }
+              />
+            </div>
+          ))}
+        </div>
+        <div className="score-live-result conv-result" aria-live="polite">
+          <CheckCircle2 aria-hidden="true" />
+          <div>
+            <strong>
+              {!ok
+                ? 'Enter whole numbers, with a card limit above $0.'
+                : `${res.reports} monthly report${res.reports === 1 ? '' : 's'} before you apply`}
+            </strong>
+            {ok && (
+              <p>
+                Month {apply} − month {open} = {res.reports}. One card, one report a month.
+              </p>
+            )}
+          </div>
+        </div>
+        {ok && (
+          <div className="conv-split">
+            <div className={res.overGuide ? 'is-flag' : undefined}>
+              <span>Reported use</span>
+              <strong>
+                {res.use}% of your limit {res.overGuide ? '(over 30%)' : '(under 30%)'}
+              </strong>
+            </div>
+            <div>
+              <span>Check both reports</span>
+              <strong>{res.checks.length ? months(res.checks) : 'Before you apply'}</strong>
+            </div>
+          </div>
+        )}
+        {ok && res.reports > 0 && (
+          <p className="conv-note" role="note">
+            Opening a second card adds due dates, not reports.
+          </p>
+        )}
+        {ok && res.reports === 0 && (
+          <p className="conv-note" role="note">
+            Your first report won’t arrive before the application. Bring your passport documents
+            instead: international report, employer letter, pay stubs, lease and bank reference.
+          </p>
+        )}
+        {ok && res.overGuide && (
+          <p className="conv-note" role="note">
+            FCAC suggests using less than 30% of your available credit. Pay part of the balance
+            before the statement date, or keep charges smaller.
+          </p>
+        )}
+        {items.length > 0 && (
+          <div className="conv-examples">
+            <span>TRY AN EXAMPLE</span>
+            <div>
+              {items.map((item) => {
+                const p = parse(item.detail);
+                const active = vals.every((v, k) => v === p[k]);
+                return (
+                  <button
+                    type="button"
+                    key={item.title}
+                    aria-pressed={active}
+                    onClick={() => setVals(p)}
                   >
                     {item.title}
                   </button>

@@ -51,6 +51,7 @@ import {
   LoadCheckCalculator,
   ChallengeReviewCalculator,
   CarCeilingCalculator,
+  FileCyclesCalculator,
   BaselinePlanCalculator,
   PaydayCalculator,
   LoanCostCalculator,
@@ -246,6 +247,16 @@ export function ReadingBlocks({
           case 'challengereview':
             return (
               <ChallengeReviewCalculator
+                key={i}
+                heading={block.text}
+                label={block.detail}
+                intro={block.extra}
+                items={items}
+              />
+            );
+          case 'filecycles':
+            return (
+              <FileCyclesCalculator
                 key={i}
                 heading={block.text}
                 label={block.detail}

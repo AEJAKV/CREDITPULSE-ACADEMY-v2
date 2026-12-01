@@ -24,6 +24,7 @@ const blockTypes: ReadingBlock['type'][] = [
   'loadcheck',
   'challengereview',
   'carceiling',
+  'filecycles',
   'baselineplan',
   'paydays',
   'loancost',

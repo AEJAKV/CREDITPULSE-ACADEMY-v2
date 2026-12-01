@@ -3804,6 +3804,27 @@ body[data-large-text='true'] .reader-glossary dd {
   }
 }
 
+/* Reporting-cycle calculator (filecycles block). Reuses the conversion calculator's frame, result and chips. */
+.cycles-frame .cycles-fields {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.cycles-frame .cycles-fields .score-number-label {
+  min-height: 2.4em;
+  display: flex;
+  align-items: flex-end;
+}
+.cycles-frame .conv-split strong {
+  font-size: 0.98rem;
+}
+@media (max-width: 760px) {
+  .cycles-frame .cycles-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Baseline plan calculator (baselineplan block). Reuses the conversion calculator's frame, result and chips. */
 .baseline-frame .baseline-fields {
   grid-column: 1/-1;

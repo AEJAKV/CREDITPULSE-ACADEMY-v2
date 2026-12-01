@@ -73,32 +73,37 @@
           "text": "A bank account keeps your everyday records, but it does not build a score on its own. A file starts when a reporting company sends in eligible account information."
         },
         {
-          "type": "cards",
+          "type": "carousel",
           "items": [
             {
-              "title": "STAMP 1 · PRESERVE EVIDENCE",
+              "title": "PRESERVE EVIDENCE",
               "text": "Keep an international credit report if you can get one. Also keep bank reference letters, proof of income, rental records, savings history and current ID. Each lender decides what it accepts.",
-              "detail": "01"
+              "detail": "NUMBER 1",
+              "icon": "files"
             },
             {
-              "title": "STAMP 2 · CHOOSE ONE PRODUCT",
+              "title": "ONE PRODUCT",
               "text": "Ask whether it reports to Equifax, TransUnion or both. Compare the annual fee, interest, deposit, upgrade and cancellation terms before you apply.",
-              "detail": "02"
+              "detail": "NUMBER 2",
+              "icon": "bank"
             },
             {
-              "title": "STAMP 3 · PROTECT THE DUE DATE",
+              "title": "DUE DATE",
               "text": "Set alerts and an automatic minimum payment. Pay the full statement balance when you can afford it. A secured-card deposit is collateral, not a payment.",
-              "detail": "03"
+              "detail": "NUMBER 3",
+              "icon": "calendar"
             },
             {
-              "title": "STAMP 4 · KEEP USE MODEST",
+              "title": "MODEST USE",
               "text": "FCAC suggests using less than 30% of your total available credit. Lower reported use may help, especially with a small limit.",
-              "detail": "04"
+              "detail": "NUMBER 4",
+              "icon": "lock"
             },
             {
-              "title": "STAMP 5 · VERIFY REPORTING",
+              "title": "VERIFY REPORTING",
               "text": "After a few update cycles, get both reports. Checking your own file is a soft inquiry and does not lower your score.",
-              "detail": "05"
+              "detail": "NUMBER 5",
+              "icon": "filecheck"
             }
           ]
         },
@@ -332,11 +337,9 @@
       "paragraphs": [],
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Move forward on evidence, not on score chasing."
-        },
-        {
-          "type": "cards",
+          "type": "glasspanel",
+          "text": "Move forward on evidence, not on score chasing.",
+          "detail": "FIRST 12 MONTHS",
           "items": [
             {
               "title": "DAYS 1–30 · SET THE BASE",

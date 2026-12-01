@@ -18,7 +18,23 @@ test('every sentence from before the rebuild is still present', () => {
   // test does not depend on git history (squash merges, shallow clones).
   const before = JSON.parse(fs.readFileSync('tests/fixtures/credit-19-before.json', 'utf8'));
   const now = new Set(strings(lesson));
-  assert.deepEqual(strings(before).filter((s) => !now.has(s)), []);
+  // The stamp cards became a numbered carousel (docs/day-carousel-design.md): the
+  // number now sits in a pill, so these short labels were replaced by short titles.
+  const relabelled = new Set([
+    'STAMP 1 · PRESERVE EVIDENCE',
+    'STAMP 2 · CHOOSE ONE PRODUCT',
+    'STAMP 3 · PROTECT THE DUE DATE',
+    'STAMP 4 · KEEP USE MODEST',
+    'STAMP 5 · VERIFY REPORTING',
+    '01',
+    '02',
+    '03',
+    '04',
+    '05',
+    // Block types, not learner text: both cards grids now use other designs.
+    'cards',
+  ]);
+  assert.deepEqual(strings(before).filter((s) => !now.has(s) && !relabelled.has(s)), []);
 });
 
 test('review fixes: accurate second-card, closing and autopay wording', () => {

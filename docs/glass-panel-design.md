@@ -5,6 +5,8 @@ One frosted glass container with a **moving colour outline**. A labelled header 
 **Visual reference:** the credit-score calculator in Understanding Your Credit (credit-01). The glass panel uses the same frame, outline animation and header styles, so the two always match.
 **First used in:** Preparing for a Mortgage (`content/credit-17-lesson.json`, section "Run the File Before the Lender Does", "Cash screen": the three down-payment tiers).
 
+**Layout by tile count:** 2, 3, 5 or 6 tiles flow as many across as fit (170px minimum). **Exactly 4 tiles show as 2 × 2** on desktop so no tile is left alone on a row, and as 1 column at 560px or narrower (rule added 2026-12-01; first used for credit-19, "The First-Year Roadmap").
+
 Use it for **2–4 related facts that are compared side by side**, especially when each has a number: tiers, thresholds, rates, limits, before/after figures. It turns a plain white `cards` grid into one cohesive, calculator-style panel. For longer explanations or step sequences, use [`filecards-design.md`](filecards-design.md) or [`image-card-carousel.md`](image-card-carousel.md) instead.
 
 ---

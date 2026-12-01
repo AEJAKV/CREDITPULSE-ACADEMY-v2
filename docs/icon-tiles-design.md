@@ -2,7 +2,7 @@
 
 A white `cards` grid where each card shows a small icon tile instead of the "01, 02…" number. Use it for **short region, category, question or step notes (2–5 tiles)** where a picture cue helps scanning (for example, one tile per province group).
 
-**References:** Building a Canadian Household Budget (`content/money-01-lesson.json`, "Province Lens") and Managing Money Between Paydays (`content/money-02-lesson.json`: the four-question opener, the three-part separation method and the province guardrails) and Emergency Funds (`content/money-03-lesson.json`: the four triage questions, the emergency and sinking-fund examples, the essential-cost categories and the deposit-insurance provinces) and Canadian Bank Accounts and Fees (`content/money-04-lesson.json`: account jobs, the four mystery-shop questions, the three monthly statements and five regulator tiles).
+**References:** Building a Canadian Household Budget (`content/money-01-lesson.json`, "Province Lens") and Managing Money Between Paydays (`content/money-02-lesson.json`: the four-question opener, the three-part separation method and the province guardrails) and Emergency Funds (`content/money-03-lesson.json`: the four triage questions, the emergency and sinking-fund examples, the essential-cost categories and the deposit-insurance provinces) and Canadian Bank Accounts and Fees (`content/money-04-lesson.json`: account jobs, the four mystery-shop questions, the three monthly statements and five regulator tiles) and Credit Building After Divorce (`content/credit-20-lesson.json`: the four account roles, using `wallet`, `alert`, `receipt`, `bank`).
 
 ## How to apply it
 

@@ -106,19 +106,23 @@
           "items": [
             {
               "title": "SOLE BORROWER",
-              "text": "Who may owe: the named borrower. Who may transact: the named borrower and permitted users. First action: secure access and keep required payments current."
+              "text": "Who may owe: the named borrower. Who may transact: the named borrower and permitted users. First action: secure access and keep required payments current.",
+              "icon": "wallet"
             },
             {
               "title": "CO-BORROWER",
-              "text": "Who may owe: each borrower may be fully responsible. Who may transact: as the agreement says. First action: request statements and ask the lender about approved options."
+              "text": "Who may owe: each borrower may be fully responsible. Who may transact: as the agreement says. First action: request statements and ask the lender about approved options.",
+              "icon": "alert"
             },
             {
               "title": "AUTHORIZED USER",
-              "text": "Who may owe: the primary cardholder. Who may transact: the user, until removed. First action: remove access through the issuer and replace the card if needed."
+              "text": "Who may owe: the primary cardholder. Who may transact: the user, until removed. First action: remove access through the issuer and replace the card if needed.",
+              "icon": "receipt"
             },
             {
               "title": "JOINT BANK ACCOUNT",
-              "text": "Who may owe: all holders may share overdraft debt. Who may transact: each holder, under the account rules. First action: review transactions, overdraft and bank restrictions."
+              "text": "Who may owe: all holders may share overdraft debt. Who may transact: each holder, under the account rules. First action: review transactions, overdraft and bank restrictions.",
+              "icon": "bank"
             }
           ]
         },

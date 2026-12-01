@@ -2,7 +2,7 @@
 
 A coverflow carousel for **day-by-day plans**. The active day is a dark green card in the centre, and the days either side peek in blurred. It is for reading and moving through the plan; there is no "mark done" or progress tracking. Use it for a plan the learner works through **one day (or a short run of days) at a time**, for example a 30-day reset split into weekly carousels of 4–7 days. It also fits a **short numbered list of 5–7 items read one at a time**, labelled `NUMBER n` (see below).
 
-**References:** The 30-Day Financial Reset (`content/money-15-lesson.json`): Week 1 (Days 1–7), Week 2 (Days 8–14), Week 3 (Days 15–21) and Week 4 (Days 22–30). Buying Versus Leasing (`content/money-16-lesson.json`): "The seven-number demand" (`NUMBER 1` to `NUMBER 7`). Twelve-Week Transformations (`content/health-30-lesson.json`): "Twelve weeks, four jobs" (`WEEKS 1–3` to `WEEKS 10–12`).
+**References:** The 30-Day Financial Reset (`content/money-15-lesson.json`): Week 1 (Days 1–7), Week 2 (Days 8–14), Week 3 (Days 15–21) and Week 4 (Days 22–30). Buying Versus Leasing (`content/money-16-lesson.json`): "The seven-number demand" (`NUMBER 1` to `NUMBER 7`). Credit Building for Newcomers (`content/credit-19-lesson.json`): "Your First Passport Stamps" (`NUMBER 1` to `NUMBER 5`). Twelve-Week Transformations (`content/health-30-lesson.json`): "Twelve weeks, four jobs" (`WEEKS 1–3` to `WEEKS 10–12`).
 
 ## How to apply it
 

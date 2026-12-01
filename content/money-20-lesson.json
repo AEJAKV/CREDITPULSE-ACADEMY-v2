@@ -321,10 +321,6 @@
           "text": "Got a scam text? Don’t tap the link or reply STOP. Forward it to 7726 (SPAM) so your carrier can block the sender, then delete it."
         },
         {
-          "type": "spotlight",
-          "text": "Reporting an attempted scam still matters. It can connect patterns, warn others and support investigations even when no money left your account."
-        },
-        {
           "type": "myths",
           "items": [
             {
@@ -332,6 +328,10 @@
               "text": "Recovery is not guaranteed, but acting fast may improve the chance of stopping or tracing a payment. Reporting also creates records that help investigators. Act quickly, and beware anyone promising recovery for an upfront fee."
             }
           ]
+        },
+        {
+          "type": "spotlight",
+          "text": "Reporting an attempted scam still matters. It can connect patterns, warn others and support investigations even when no money left your account."
         }
       ]
     },

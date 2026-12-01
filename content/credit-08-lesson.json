@@ -50,16 +50,21 @@
       "paragraphs": [],
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "It is Wednesday night and Priya has opened her credit-card statement, which is rarely how anyone hopes a Wednesday ends. The balance is $1,200. The minimum payment is $40. The due date is Friday, and payday is Monday. After rent, groceries and transit, she has nowhere near $1,200."
-        },
-        {
-          "type": "paragraph",
-          "text": "Here is the thought that does the real damage: if I cannot pay all of it, why bother paying any of it? That single thought turns a cash-flow problem into a payment-history problem, and the second one stays on your file for years."
-        },
-        {
-          "type": "paragraph",
-          "text": "Priya pays the $40 on Thursday and lets the rest wait for Monday. Her month is still tight. Her payment record is not. The rescue is always the same move: separate what is required now from what would be ideal later."
+          "type": "story",
+          "text": "Priya and the Circled Friday",
+          "detail": "PRIYA MEETS THE $40 RESCUE",
+          "image": "/images/credit-mastery/02-silver/credit-08/credit08-image-7.webp",
+          "focus": 31,
+          "paragraphs": [
+            "It is Wednesday night and Priya has opened her credit-card statement, which is rarely how anyone hopes a Wednesday ends. The balance is $1,200. The minimum payment is $40. The due date is Friday, and payday is Monday. After rent, groceries and transit, she has nowhere near $1,200.",
+            "She circles Friday on the kitchen calendar in red, as if the date might feel outnumbered and back off. It does not.",
+            "Here is the thought that does the real damage: if I cannot pay all of it, why bother paying any of it? That single thought turns a cash-flow problem into a payment-history problem, and the second one stays on your file for years.",
+            "For about ten minutes, the plan is to close the app and deal with all of it on Monday. Then Priya counts the days. Monday comes after Friday. The calendar was right there the whole time.",
+            "Priya pays the $40 on Thursday and lets the rest wait for Monday. Her month is still tight. Her payment record is not.",
+            "On Monday her pay lands. She covers rent and groceries first, sends what she can safely spare toward the balance, and sets a reminder three days before the next due date, so the next Wednesday is quieter.",
+            "The rescue is always the same move: separate what is required now from what would be ideal later.",
+            "The calendar still has a red circle on it. Now it is just a Friday."
+          ]
         },
         {
           "type": "cards",

@@ -103,10 +103,6 @@
           "text": "A secured card builds history only if the issuer reports it and you manage it well. The deposit does not erase interest, fees or missed payments."
         },
         {
-          "type": "spotlight",
-          "text": "An authorized user may spend on the card, but FCAC says those purchases do not build the user’s own credit history."
-        },
-        {
           "type": "myths",
           "items": [
             {
@@ -114,6 +110,10 @@
               "text": "Several applications can mean several hard inquiries, fees and due dates. One affordable account that reports can build useful history."
             }
           ]
+        },
+        {
+          "type": "spotlight",
+          "text": "An authorized user may spend on the card, but FCAC says those purchases do not build the user’s own credit history."
         },
         {
           "type": "source",

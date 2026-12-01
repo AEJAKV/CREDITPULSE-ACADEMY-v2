@@ -134,6 +134,10 @@
           ]
         },
         {
+          "type": "spotlight",
+          "text": "No 60-day window here. Unlike an RRSP, an FHSA contribution counts only for the calendar year you make it. To use this year’s $8,000 of room, put the money in by December 31."
+        },
+        {
           "type": "heading",
           "text": "CREDIT PULSE SPOTLIGHT: OPEN IT BEFORE YOU’RE READY TO FILL IT"
         },
@@ -148,10 +152,6 @@
         {
           "type": "spotlight",
           "text": "Opening early only makes sense if it’s safe, so here’s what makes it safe. If your plans change and you never buy, the money isn’t lost. Before the account’s deadline, you can move the balance into your RRSP or RRIF tax-free. It doesn’t use up any of your RRSP room, because it moves over on top of the room you already have. You don’t get a second deduction for it, since you already claimed one, but nothing is taxed on the way over. That’s why opening an FHSA as soon as you qualify carries almost no downside."
-        },
-        {
-          "type": "spotlight",
-          "text": "No 60-day window here. Unlike an RRSP, an FHSA contribution counts only for the calendar year you make it. To use this year’s $8,000 of room, put the money in by December 31."
         }
       ]
     },

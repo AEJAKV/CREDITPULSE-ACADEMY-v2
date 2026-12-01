@@ -250,31 +250,36 @@
               "title": "DAYS 0–30 · STABILIZE",
               "text": "File your completion papers, protect rent and essential bills, build a small cash buffer and list every due date you have.",
               "detail": "STAGE 1",
-              "icon": "files"
+              "icon": "files",
+              "image": "/images/credit-mastery/04-platinum/credit-13/credit13-image-4.webp"
             },
             {
               "title": "DAYS 31–90 · VERIFY",
               "text": "Review both reports, send focused disputes and confirm that no proposal-related collection calls are still unresolved.",
               "detail": "STAGE 2",
-              "icon": "filesearch"
+              "icon": "filesearch",
+              "image": "/images/credit-mastery/04-platinum/credit-13/credit13-image-5.webp"
             },
             {
               "title": "MONTHS 4–6 · TEST ONE TOOL",
               "text": "If your budget is steady, compare one secured card or other low-cost account. Check the deposit protection, fees, interest, grace period, limit and reporting.",
               "detail": "STAGE 3",
-              "icon": "bank"
+              "icon": "bank",
+              "image": "/images/credit-mastery/04-platinum/credit-13/credit13-image-6.webp"
             },
             {
               "title": "MONTHS 7–12 · REPEAT",
               "text": "Pay every required amount on time and keep balances low. Skip unneeded applications and check statements for errors.",
               "detail": "STAGE 4",
-              "icon": "calendar"
+              "icon": "calendar",
+              "image": "/images/credit-mastery/04-platinum/credit-13/credit13-image-7.webp"
             },
             {
               "title": "BEFORE A MAJOR LOAN · COMPARE",
               "text": "Compare the annual percentage rate, term, total cost of borrowing, add-ons and early-payment rules. Ask whether the payment still fits after a bad month.",
               "detail": "STAGE 5",
-              "icon": "dollar"
+              "icon": "dollar",
+              "image": "/images/credit-mastery/04-platinum/credit-13/credit13-image-8.webp"
             }
           ]
         },

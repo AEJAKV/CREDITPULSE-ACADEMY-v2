@@ -224,27 +224,32 @@
             {
               "title": "Confirm the starting point and next deposit.",
               "text": "Use cleared cash. Note the next reliable date and a careful take-home estimate, and keep pending or uncertain money separate.",
-              "detail": "STEP 01 · INCOME LANDING"
+              "detail": "STEP 01 · INCOME LANDING",
+              "image": "/images/money-budgeting/01-starter/money-02/money02-image-13.webp"
             },
             {
               "title": "Reserve required payments first.",
               "text": "Protect housing, utilities, insurance, minimum debt payments and other dated bills.",
-              "detail": "STEP 02 · BILLS RESERVED"
+              "detail": "STEP 02 · BILLS RESERVED",
+              "image": "/images/money-budgeting/01-starter/money-02/money02-image-14.webp"
             },
             {
               "title": "Fund the crossing.",
               "text": "Set aside real grocery, fuel, medication, child-related and other essential costs needed before payday.",
-              "detail": "STEP 03 · ESSENTIALS FUNDED"
+              "detail": "STEP 03 · ESSENTIALS FUNDED",
+              "image": "/images/money-budgeting/01-starter/money-02/money02-image-15.webp"
             },
             {
               "title": "Protect the floor.",
               "text": "Treat your small cash-flow buffer as spoken-for money, not a late-night snack budget.",
-              "detail": "STEP 04 · FLOOR PROTECTED"
+              "detail": "STEP 04 · FLOOR PROTECTED",
+              "image": "/images/money-budgeting/01-starter/money-02/money02-image-16.webp"
             },
             {
               "title": "Release only the remainder.",
               "text": "Flexible spending starts once the bridge is safe, not before the map matches the calendar.",
-              "detail": "STEP 05 · SAFE TO RELEASE"
+              "detail": "STEP 05 · SAFE TO RELEASE",
+              "image": "/images/money-budgeting/01-starter/money-02/money02-image-17.webp"
             }
           ]
         }

@@ -187,10 +187,6 @@
           "text": "A down payment below 20% typically requires mortgage loan insurance. The insurance protects the lender, not the borrower, and its premium can increase the mortgage cost."
         },
         {
-          "type": "spotlight",
-          "text": "Provincial and city land-transfer taxes, registration charges, rebates and programs can change your closing cash a lot. Check the property’s location and the current rules before making an offer."
-        },
-        {
           "type": "myths",
           "items": [
             {
@@ -198,6 +194,10 @@
               "text": "Approval only checks the lender’s rules. Affordability also includes repairs, utilities, property taxes, insurance, goals and the cash left after closing."
             }
           ]
+        },
+        {
+          "type": "spotlight",
+          "text": "Provincial and city land-transfer taxes, registration charges, rebates and programs can change your closing cash a lot. Check the property’s location and the current rules before making an offer."
         }
       ]
     },

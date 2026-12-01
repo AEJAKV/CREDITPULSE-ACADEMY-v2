@@ -156,6 +156,10 @@
           "text": "There’s no single right answer. It depends on where you sit now and where you expect to sit later."
         },
         {
+          "type": "spotlight",
+          "text": "Your RRSP has an end date. By December 31 of the year you turn 71, you must turn it into a RRIF or an annuity, or cash it out, which is taxed all at once. The RRIF Basics lesson covers what happens next."
+        },
+        {
           "type": "myths",
           "items": [
             {
@@ -171,10 +175,6 @@
         {
           "type": "spotlight",
           "text": "The shelf idea doesn’t stop at one person. If you have a spouse or common-law partner, you can pay into a spousal RRSP: a plan in their name, funded from your own room. You get the deduction. They own the account and pay the tax when the money comes out, years from now. For a couple with a big income gap, this evens out retirement income, so both partners draw at lower rates instead of one person paying a high rate on it all. One catch: if the money comes out within about three calendar years of your last spousal contribution, it is usually taxed in your hands instead. Planned around that timing, it’s one of the most overlooked ways a couple can lower their lifetime tax bill."
-        },
-        {
-          "type": "spotlight",
-          "text": "Your RRSP has an end date. By December 31 of the year you turn 71, you must turn it into a RRIF or an annuity, or cash it out, which is taxed all at once. The RRIF Basics lesson covers what happens next."
         }
       ]
     },

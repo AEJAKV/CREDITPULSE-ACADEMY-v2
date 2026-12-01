@@ -189,31 +189,36 @@
               "title": "SAFETY AND ACCESS",
               "text": "If economic abuse, coercion or identity misuse may be happening, safety comes first. Get legal advice and use secure, private communication.",
               "detail": "STEP 1",
-              "icon": "lock"
+              "icon": "lock",
+              "image": "/images/credit-mastery/06-elite/credit-20/credit20-image-4.webp"
             },
             {
               "title": "PAYMENT CONTINUITY",
               "text": "Keep required payments current when you can, and contact creditors early. Record who paid, when, and from which account.",
               "detail": "STEP 2",
-              "icon": "calendar"
+              "icon": "calendar",
+              "image": "/images/credit-mastery/06-elite/credit-20/credit20-image-5.webp"
             },
             {
               "title": "LENDER-APPROVED SEPARATION",
               "text": "Ask what it takes to release a name, refinance, assume, pay out, sell or close. Get the final change and balance in writing.",
               "detail": "STEP 3",
-              "icon": "filecheck"
+              "icon": "filecheck",
+              "image": "/images/credit-mastery/06-elite/credit-20/credit20-image-6.webp"
             },
             {
               "title": "BUREAU VERIFICATION",
               "text": "Review Equifax and TransUnion after changes. Dispute wrong ownership, balances or history, and accounts you do not know.",
               "detail": "STEP 4",
-              "icon": "search"
+              "icon": "search",
+              "image": "/images/credit-mastery/06-elite/credit-20/credit20-image-7.webp"
             },
             {
               "title": "INDEPENDENT REBUILDING",
               "text": "Use your own budget, an emergency reserve and, if you need one, one affordable account that reports. Avoid urgent high-cost replacement debt.",
               "detail": "STEP 5",
-              "icon": "dollar"
+              "icon": "dollar",
+              "image": "/images/credit-mastery/06-elite/credit-20/credit20-image-8.webp"
             }
           ]
         },

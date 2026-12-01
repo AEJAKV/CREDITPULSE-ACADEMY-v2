@@ -131,9 +131,4 @@ Applying the carousel to another lesson is a **JSON-only change**.
 
 ## Pending images
 
-| Lesson | Section | Files needed |
-| --- | --- | --- |
-| credit-12 Rebuilding Credit After Bankruptcy | Five readiness questions | `credit12-image-4.webp` to `credit12-image-8.webp` (5 landscape images: essentials covered, starter buffer, paid from income, clear reported terms, able to wait) |
-| credit-20 Credit Building After Divorce | Stabilize, Separate and Rebuild (5 steps) | `credit20-image-4.webp` to `credit20-image-8.webp` (5 landscape images: safety and access, payment continuity, lender-approved separation, bureau verification, independent rebuilding) |
-| credit-18 Preparing for an Auto Loan | Build the Price Before Discussing the Payment (5 steps) | `credit18-image-4.webp` to `credit18-image-8.webp` (5 landscape images: cash price, separate the trade-in, financed extras, credit terms, ownership costs) |
-| credit-13 Rebuilding Credit After a Consumer Proposal | Zone 3: Re-enter Credit in the Right Order (5 stages) | `credit13-image-4.webp` to `credit13-image-8.webp` (5 landscape images: days 0–30 stabilize, days 31–90 verify, months 4–6 test one tool, months 7–12 repeat, before a major loan compare) |
+None. On 2026-12-01 every image-card carousel without photos was filled by reusing existing 16:9 lesson photos chosen to match each step. They were copied into each lesson folder under that lesson's own numbering: credit-10 (`-image-4` to `-9`), credit-12, credit-13, credit-18 and credit-20 (`-image-4` to `-8`), and money-02 (`-image-13` to `-17`). Swap in purpose-made photos later by overwriting those files, keeping the same names.

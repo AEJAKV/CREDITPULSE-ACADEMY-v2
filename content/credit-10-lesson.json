@@ -280,37 +280,43 @@
               "title": "Review dispute outcomes.",
               "text": "Check whether the corrected facts now show on the bureau file, or whether you still need to follow up.",
               "detail": "STEP 1",
-              "icon": "filecheck"
+              "icon": "filecheck",
+              "image": "/images/credit-mastery/03-gold/credit-10/credit10-image-4.webp"
             },
             {
               "title": "Test the payment system.",
               "text": "Check whether reminders, automatic minimums and funding-account reviews worked for every due date.",
               "detail": "STEP 2",
-              "icon": "calendar"
+              "icon": "calendar",
+              "image": "/images/credit-mastery/03-gold/credit-10/credit10-image-5.webp"
             },
             {
               "title": "Recalculate utilization.",
               "text": "Use the balances and limits reported now. Write down the overall figure, and any account still carrying most of its limit.",
               "detail": "STEP 3",
-              "icon": "dollar"
+              "icon": "dollar",
+              "image": "/images/credit-mastery/03-gold/credit-10/credit10-image-6.webp"
             },
             {
               "title": "Review inquiries and accounts.",
               "text": "Confirm that no unnecessary or unfamiliar credit activity appeared during the mission.",
               "detail": "STEP 4",
-              "icon": "search"
+              "icon": "search",
+              "image": "/images/credit-mastery/03-gold/credit-10/credit10-image-7.webp"
             },
             {
               "title": "Record behaviour wins.",
               "text": "Count the new missed payments, the errors still open, the high-utilization accounts, the new hard inquiries, and the payment systems that passed their test.",
               "detail": "STEP 5",
-              "icon": "check"
+              "icon": "check",
+              "image": "/images/credit-mastery/03-gold/credit-10/credit10-image-8.webp"
             },
             {
               "title": "Choose the next three behaviours.",
               "text": "Continue the habits that produced control. A 90-day finish line should become a routine, not a trap door.",
               "detail": "STEP 6",
-              "icon": "list"
+              "icon": "list",
+              "image": "/images/credit-mastery/03-gold/credit-10/credit10-image-9.webp"
             }
           ]
         },

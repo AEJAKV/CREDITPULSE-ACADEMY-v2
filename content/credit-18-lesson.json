@@ -75,31 +75,36 @@
               "title": "START WITH CASH PRICE",
               "text": "Negotiate the vehicle price and write it down before financing comes up. Ask whether any rebate depends on using a certain loan.",
               "detail": "STEP 1",
-              "icon": "dollar"
+              "icon": "dollar",
+              "image": "/images/credit-mastery/06-elite/credit-18/credit18-image-4.webp"
             },
             {
               "title": "SEPARATE THE TRADE-IN",
               "text": "Write down the trade value and the exact payout on your old loan. A higher payout creates negative equity that may be added to the new loan.",
               "detail": "STEP 2",
-              "icon": "bank"
+              "icon": "bank",
+              "image": "/images/credit-mastery/06-elite/credit-18/credit18-image-5.webp"
             },
             {
               "title": "LIST FINANCED EXTRAS",
               "text": "List the taxes, administration fees, registration, warranty, protection, insurance products and every optional add-on.",
               "detail": "STEP 3",
-              "icon": "list"
+              "icon": "list",
+              "image": "/images/credit-mastery/06-elite/credit-18/credit18-image-6.webp"
             },
             {
               "title": "READ CREDIT TERMS",
               "text": "Compare the amount financed, the APR, the payment frequency, the number of payments, the term and the total cost of borrowing.",
               "detail": "STEP 4",
-              "icon": "search"
+              "icon": "search",
+              "image": "/images/credit-mastery/06-elite/credit-18/credit18-image-7.webp"
             },
             {
               "title": "ADD OWNERSHIP COSTS",
               "text": "Get an insurance quote. Estimate fuel or charging, tires, parking, maintenance and repairs.",
               "detail": "STEP 5",
-              "icon": "calendar"
+              "icon": "calendar",
+              "image": "/images/credit-mastery/06-elite/credit-18/credit18-image-8.webp"
             }
           ]
         },

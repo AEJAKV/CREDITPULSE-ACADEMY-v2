@@ -133,16 +133,16 @@
           "text": "Take out $5,000 in June, and you might think you can put it back in August. You can’t, unless you already have other unused room. That $5,000 doesn’t return as room until next January 1."
         },
         {
+          "type": "spotlight",
+          "text": "Don’t trust the room figure in your CRA account mid-year. The CRA updates it once a year, in the spring, after banks report the year before. It doesn’t show what you put in or took out this year. To find your real room, start from the amount the CRA shows on January 1, then subtract every dollar you’ve put into any TFSA since then. Withdrawals from this year don’t count until next January."
+        },
+        {
           "type": "heading",
           "text": "CREDIT PULSE SPOTLIGHT: THE MISTAKE THAT COSTS PEOPLE REAL MONEY"
         },
         {
           "type": "spotlight",
           "text": "This is the most common TFSA mistake, and it happens to people who are otherwise careful with money. Someone maxes out their TFSA. Mid-year, they take out a chunk for an emergency or a big purchase. A few months later, feeling flush, they put the same amount back, not knowing the room hasn’t returned yet. That’s an over-contribution, and the CRA charges 1% of the excess for every month it stays in. The fix: before you put back anything you took out this year, work out your room yourself."
-        },
-        {
-          "type": "spotlight",
-          "text": "Don’t trust the room figure in your CRA account mid-year. The CRA updates it once a year, in the spring, after banks report the year before. It doesn’t show what you put in or took out this year. To find your real room, start from the amount the CRA shows on January 1, then subtract every dollar you’ve put into any TFSA since then. Withdrawals from this year don’t count until next January."
         }
       ]
     },

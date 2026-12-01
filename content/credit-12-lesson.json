@@ -245,31 +245,36 @@
               "title": "ESSENTIALS COVERED",
               "text": "Are housing, food, utilities, transport, support payments and required debt payments covered?",
               "detail": "QUESTION 1",
-              "icon": "list"
+              "icon": "list",
+              "image": "/images/credit-mastery/04-platinum/credit-12/credit12-image-4.webp"
             },
             {
               "title": "STARTER BUFFER",
               "text": "Do you have a starter emergency buffer, so one small surprise does not go straight back on credit?",
               "detail": "QUESTION 2",
-              "icon": "lock"
+              "icon": "lock",
+              "image": "/images/credit-mastery/04-platinum/credit-12/credit12-image-5.webp"
             },
             {
               "title": "PAID FROM INCOME",
               "text": "Can you pay the account on time from ordinary income, including any annual fee and security deposit?",
               "detail": "QUESTION 3",
-              "icon": "dollar"
+              "icon": "dollar",
+              "image": "/images/credit-mastery/04-platinum/credit-12/credit12-image-6.webp"
             },
             {
               "title": "CLEAR, REPORTED TERMS",
               "text": "Does the lender report to a Canadian credit bureau, and are the fees, rate and cancellation terms clear?",
               "detail": "QUESTION 4",
-              "icon": "search"
+              "icon": "search",
+              "image": "/images/credit-mastery/04-platinum/credit-12/credit12-image-7.webp"
             },
             {
               "title": "ABLE TO WAIT",
               "text": "Can you wait if the product is expensive, confusing or sold with a guaranteed-score claim?",
               "detail": "QUESTION 5",
-              "icon": "clock"
+              "icon": "clock",
+              "image": "/images/credit-mastery/04-platinum/credit-12/credit12-image-8.webp"
             }
           ]
         },

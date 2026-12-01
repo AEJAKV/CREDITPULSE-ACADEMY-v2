@@ -3746,6 +3746,64 @@ body[data-large-text='true'] .reader-glossary dd {
   }
 }
 
+/* Car price ceiling calculator (carceiling block). Reuses the conversion calculator's frame, result and chips. */
+.ceiling-frame .ceiling-fields {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ceiling-frame .ceiling-fields .score-number-label {
+  min-height: 2.4em;
+  display: flex;
+  align-items: flex-end;
+}
+.ceiling-frame .ceiling-term {
+  grid-column: 1/-1;
+  display: grid;
+  gap: 6px;
+}
+.ceiling-frame .ceiling-term .score-number-label {
+  min-height: 0;
+}
+.ceiling-frame .ceiling-term > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ceiling-frame .ceiling-term button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffffd9;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ceiling-frame .ceiling-term button:hover {
+  border-color: #17745d;
+}
+.ceiling-frame .ceiling-term button[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: var(--green);
+}
+.ceiling-frame .ceiling-term button:focus-visible {
+  outline: 2px solid #17745d;
+  outline-offset: 2px;
+}
+.ceiling-frame .conv-split strong {
+  font-size: 0.98rem;
+}
+@media (max-width: 760px) {
+  .ceiling-frame .ceiling-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Baseline plan calculator (baselineplan block). Reuses the conversion calculator's frame, result and chips. */
 .baseline-frame .baseline-fields {
   grid-column: 1/-1;

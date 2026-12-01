@@ -24,8 +24,10 @@ import {
   Clock3,
   LockKeyhole,
   Moon,
+  Car,
 } from 'lucide-react';
 import { post } from '@/lib/client';
+import { carCeiling, stretch } from '@/lib/car-ceiling';
 const bands = [
   {
     range: '300–659',
@@ -1395,6 +1397,178 @@ export function ChallengeReviewCalculator({
                       setPerBlock(item.amount ?? '3');
                       setBlocks(p.slice(0, 4));
                       setEasier(p[4]);
+                    }}
+                  >
+                    {item.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+/** Car price ceiling: monthly cost of owning minus running costs = loan room, counted back to an all-in price ceiling (item.amount = term, item.detail = "budget,insurance,fuel,maintenance,parking,apr,down,trade"). */
+export function CarCeilingCalculator({
+  heading,
+  intro,
+  label,
+  items,
+}: {
+  heading?: string;
+  intro?: string;
+  label?: string;
+  items: { title: string; amount?: string; detail?: string }[];
+}) {
+  const keys = ['budget', 'insurance', 'fuel', 'maintenance', 'parking', 'apr', 'down', 'trade'] as const;
+  const labels = [
+    'MONTHLY CAR BUDGET ($)',
+    'INSURANCE ($/MONTH)',
+    'FUEL OR CHARGING ($/MONTH)',
+    'MAINTENANCE ($/MONTH)',
+    'PARKING ($/MONTH)',
+    'APR (%)',
+    'CASH DOWN ($)',
+    'TRADE EQUITY ($, − IF OWED)',
+  ];
+  const parse = (d?: string) => {
+    const parts = (d ?? '').split(',');
+    return keys.map((_, k) => parts[k] ?? '');
+  };
+  const first = items[0];
+  const [vals, setVals] = useState(parse(first?.detail ?? '850,180,160,60,0,7.49,2000,0'));
+  const [term, setTerm] = useState(first?.amount ?? '60');
+  const id = useId();
+  const filled = vals.every((v) => v.trim() !== '' && Number.isFinite(Number(v)));
+  const input = Object.fromEntries(keys.map((k, j) => [k, Number(vals[j])])) as Record<
+    (typeof keys)[number],
+    number
+  >;
+  const res = carCeiling({ ...input, term: Number(term) });
+  const st = stretch({ ...input, term: Number(term) });
+  const money = (n: number) =>
+    n.toLocaleString('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+  const noRoom = filled && res.room <= 0;
+  const underwater = filled && res.valid && res.ceiling <= 0;
+  return (
+    <div
+      className="score-frame util-frame conv-frame ceiling-frame"
+      role="group"
+      aria-labelledby={`${id}-title`}
+    >
+      <div className="score-explorer util-calculator">
+        <div className="score-explorer-head">
+          <div>
+            <Car aria-hidden="true" />
+            <div className="conv-title">
+              {label && <span>{label}</span>}
+              <h3 id={`${id}-title`}>{heading}</h3>
+            </div>
+          </div>
+          <strong>LIVE</strong>
+        </div>
+        {intro && <p className="util-intro">{intro}</p>}
+        <div className="ceiling-fields">
+          {keys.map((k, j) => (
+            <div className="util-field" key={k}>
+              <label className="score-number-label" htmlFor={`${id}-${k}`}>
+                {labels[j]}
+              </label>
+              <input
+                id={`${id}-${k}`}
+                className="score-number-input"
+                type="number"
+                inputMode="decimal"
+                min={k === 'trade' ? undefined : '0'}
+                step={k === 'apr' ? '0.01' : '1'}
+                value={vals[j]}
+                onChange={(ev) =>
+                  setVals((prev) => prev.map((p, n) => (n === j ? ev.target.value : p)))
+                }
+              />
+            </div>
+          ))}
+          <div className="ceiling-term" role="group" aria-label="Loan term">
+            <span className="score-number-label">TERM</span>
+            <div>
+              {['60', '72', '84'].map((t) => (
+                <button type="button" key={t} aria-pressed={term === t} onClick={() => setTerm(t)}>
+                  {t} months
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="score-live-result conv-result" aria-live="polite">
+          <CheckCircle2 aria-hidden="true" />
+          <div>
+            <strong>
+              {!filled
+                ? 'Enter an amount in every box (use 0 if it does not apply).'
+                : noRoom
+                  ? 'No room left for a loan payment'
+                  : `All-in price ceiling: ${money(Math.max(res.ceiling, 0))}`}
+            </strong>
+            {filled && (
+              <p>
+                {money(input.budget)} − {money(input.insurance)} − {money(input.fuel)} −{' '}
+                {money(input.maintenance)} − {money(input.parking)} = {money(res.room)} a month for
+                the loan.
+              </p>
+            )}
+          </div>
+        </div>
+        {filled && res.valid && (
+          <div className="conv-split">
+            <div>
+              <span>Loan room</span>
+              <strong>{money(res.room)}/month</strong>
+            </div>
+            <div>
+              <span>Can finance over {term} months</span>
+              <strong>{money(res.financed)}</strong>
+            </div>
+            <div className="is-flag">
+              <span>Interest at {term} months</span>
+              <strong>{money(res.interest)}</strong>
+            </div>
+          </div>
+        )}
+        {filled && res.valid && !underwater && (
+          <p className="conv-note" role="note">
+            Stretching from 60 to 84 months raises your ceiling by {money(st.ceilingGain)} but adds{' '}
+            {money(st.extraInterest)} in interest.
+          </p>
+        )}
+        {noRoom && (
+          <p className="conv-note" role="note">
+            Insurance, fuel, maintenance and parking already use the whole budget. Lower a running
+            cost or raise the budget before any loan fits.
+          </p>
+        )}
+        {underwater && (
+          <p className="conv-note" role="note">
+            The amount owed on the old car uses up all of the loan room. Paying the old loan down
+            first is cheaper than carrying it into a new one.
+          </p>
+        )}
+        {items.length > 0 && (
+          <div className="conv-examples">
+            <span>TRY AN EXAMPLE</span>
+            <div>
+              {items.map((item) => {
+                const p = parse(item.detail);
+                const active = term === item.amount && vals.every((v, k) => v === p[k]);
+                return (
+                  <button
+                    type="button"
+                    key={item.title}
+                    aria-pressed={active}
+                    onClick={() => {
+                      setTerm(item.amount ?? '60');
+                      setVals(p);
                     }}
                   >
                     {item.title}

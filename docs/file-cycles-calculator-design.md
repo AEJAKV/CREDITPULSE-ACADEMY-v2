@@ -25,7 +25,7 @@ The panel shows:
 - The number of monthly reports
 - Reported use, flagged amber at 30% or more
 - The months to check both reports
-- The line "Opening a second card adds due dates, not reports"
+- The line "Opening a second card adds due dates, not months of history"
 - An amber note when no report can arrive before the application (bring passport documents instead), and another when use is 30% or more
 
 ## JSON

@@ -1,0 +1,349 @@
+{
+  "title": "Credit Building for Newcomers",
+  "summary": "Identify → Open → Use → Verify → Graduate",
+  "subtitle": "Turn financial experience into a documented Canadian credit path",
+  "minutes": 50,
+  "published": true,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Passport brief",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You can arrive with years of responsible money habits and still get the Canadian credit version of “new phone, who is this?”"
+        },
+        {
+          "type": "paragraph",
+          "text": "A thin Canadian file is a paperwork gap, not a flaw in your character. This course shows you how to keep your records, pick one reporting product, protect your due dates, keep reported balances low and check both bureau files. Do not collect applications like souvenir stamps."
+        },
+        {
+          "type": "spotlight",
+          "text": "Equifax and TransUnion build Canadian reports from activity reported in Canada. Foreign history does not turn into a Canadian file on its own, though some lenders may look at it."
+        },
+        {
+          "type": "artwork",
+          "items": [
+            {
+              "title": "Good credit back home, but a nearly empty Canadian file.",
+              "text": "Good credit back home, but a nearly empty Canadian file.",
+              "image": "/images/credit-mastery/06-elite/credit-19/credit19-image-1.webp"
+            },
+            {
+              "title": "Start one simple account and let it report every month.",
+              "text": "Start one simple account and let it report every month.",
+              "image": "/images/credit-mastery/06-elite/credit-19/credit19-image-2.webp"
+            }
+          ]
+        },
+        {
+          "type": "myths",
+          "items": [
+            {
+              "title": "“No Canadian score means I have bad credit.”",
+              "text": "A thin or unscoreable file may just lack enough Canadian history. That is not the same as missed payments or too much debt."
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "text": "FCAC: Credit-report and score basics",
+          "url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/credit-report-score-basics.html"
+        },
+        {
+          "type": "transition",
+          "text": "You can turn years of money habits into a Canadian file a lender can read.",
+          "detail": "You will collect five steps in order, so a thin file stops being a verdict on you and becomes a gap you can close.",
+          "extra": "Your first five passport stamps come next, then Amina’s story shows them at work."
+        }
+      ]
+    },
+    {
+      "id": "stamps",
+      "title": "Your First Passport Stamps",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A bank account keeps your everyday records, but it does not build a score on its own. A file starts when a reporting company sends in eligible account information."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "STAMP 1 · PRESERVE EVIDENCE",
+              "text": "Keep an international credit report if you can get one. Also keep bank reference letters, proof of income, rental records, savings history and current ID. Each lender decides what it accepts.",
+              "detail": "01"
+            },
+            {
+              "title": "STAMP 2 · CHOOSE ONE PRODUCT",
+              "text": "Ask whether it reports to Equifax, TransUnion or both. Compare the annual fee, interest, deposit, upgrade and cancellation terms before you apply.",
+              "detail": "02"
+            },
+            {
+              "title": "STAMP 3 · PROTECT THE DUE DATE",
+              "text": "Set alerts and an automatic minimum payment. Pay the full statement balance when you can afford it. A secured-card deposit is collateral, not a payment.",
+              "detail": "03"
+            },
+            {
+              "title": "STAMP 4 · KEEP USE MODEST",
+              "text": "FCAC suggests using less than 30% of your total available credit. Lower reported use may help, especially with a small limit.",
+              "detail": "04"
+            },
+            {
+              "title": "STAMP 5 · VERIFY REPORTING",
+              "text": "After a few update cycles, get both reports. Checking your own file is a soft inquiry and does not lower your score.",
+              "detail": "05"
+            }
+          ]
+        },
+        {
+          "type": "spotlight",
+          "text": "A secured card builds history only if the issuer reports it and you manage it well. The deposit does not erase interest, fees or missed payments."
+        },
+        {
+          "type": "myths",
+          "items": [
+            {
+              "title": "“Applying for several cards will build history faster.”",
+              "text": "Several applications can mean several hard inquiries, fees and due dates. One affordable account that reports can build useful history."
+            }
+          ]
+        },
+        {
+          "type": "spotlight",
+          "text": "An authorized user may spend on the card, but FCAC says those purchases do not build the user’s own credit history."
+        },
+        {
+          "type": "source",
+          "text": "FCAC: Choosing a credit card",
+          "url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards/choose-credit-card.html"
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "title": "Amina’s File Was New; Her Habits Were Not",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "story",
+          "text": "Meet Amina",
+          "detail": "DEDICATED STORY",
+          "extra": "",
+          "image": "/images/credit-mastery/06-elite/credit-19/credit19-image-3.webp",
+          "focus": 49,
+          "paragraphs": [
+            "Amina Yusuf moves to Winnipeg for a project-coordinator job. She brings savings, steady work and strong credit from abroad.",
+            "Her Canadian report is almost blank. It is the financial version of a freshly painted apartment: clean, promising and containing absolutely no furniture.",
+            "Then the pressure arrives. An apartment application asks for a score. A card is declined. Ads promise “instant Canadian credit” if she applies again and again.",
+            "Amina could apply everywhere. Instead she builds a Credit Passport: her international report, an employer letter, pay stubs, her lease, a bank reference and her ID.",
+            "She compares a newcomer card with a secured card. She asks which bureaus get the updates. Then she chooses one low-limit product. A small transit charge, payment alerts and an automatic minimum payment make a simple routine.",
+            "She pays in full, keeps reported use low and says no to store cards. After a few cycles, she checks both files.",
+            "The twist: one file shows the account. The other has her surname misspelled. She corrects it through the official process and keeps the confirmation.",
+            "At year-end there is no big score reveal. There is a steady Canadian file, her international papers kept safe and no pile of beginner products.",
+            "Her file was new. Her habits were not."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Amina protected one account long enough for accurate Canadian history to build."
+        },
+        {
+          "type": "heading",
+          "text": "What resolved the conflict?"
+        },
+        {
+          "type": "paragraph",
+          "text": "One reporting path, reliable documents and scheduled bureau checks replaced the rush to apply with a plan she could repeat."
+        },
+        {
+          "type": "transition",
+          "text": "You can catch a wrong spelling before it costs you a loan.",
+          "detail": "You will check both reports on a schedule, so an error is found by you and not by a lender.",
+          "extra": "Next, the roadmap turns Amina’s routine into a 12-month calendar."
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "title": "The First-Year Roadmap",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Move forward on evidence, not on score chasing."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "DAYS 1–30 · SET THE BASE",
+              "text": "Open basic banking, learn the fees, make a payment calendar and keep your records from abroad. Do not buy optional products just because “newcomer” is on the brochure."
+            },
+            {
+              "title": "MONTHS 1–3 · OPEN CAREFULLY",
+              "text": "Pick one reporting product after you compare the cost, limit, deposit, bureau reporting and the cancel or upgrade rules."
+            },
+            {
+              "title": "MONTHS 3–6 · CREATE A CLEAN PATTERN",
+              "text": "Make every required payment on time, keep use modest and do not borrow just to make the account look busy."
+            },
+            {
+              "title": "MONTHS 6–12 · AUDIT AND PREPARE",
+              "text": "Review both reports, fix errors and keep proof. For a major loan, bring income, savings and international-credit evidence."
+            }
+          ]
+        },
+        {
+          "type": "spotlight",
+          "text": "CMHC newcomer guidance allows other evidence of creditworthiness in some cases. That can include an international report or a financial-institution reference. Full underwriting still applies."
+        },
+        {
+          "type": "myths",
+          "items": [
+            {
+              "title": "“A foreign credit score converts directly into the same Canadian score.”",
+              "text": "Canadian bureaus use Canadian activity. Some lenders may review foreign reports or references, but there is no shortcut that converts one score into another."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-check",
+      "title": "Quick Check: Choose the Best Next Move",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "accordions",
+          "items": [
+            {
+              "title": "What is the difference between a thin Canadian file and poor credit?",
+              "detail": "A thin file lacks enough reported Canadian history. A poor file shows negative behaviour, such as missed payments or too much debt.",
+              "text": ""
+            },
+            {
+              "title": "What should you check before you choose a newcomer or secured card?",
+              "detail": "The fees, interest, deposit rules, limit, cancel or upgrade terms and whether it reports to Equifax, TransUnion or both.",
+              "text": ""
+            },
+            {
+              "title": "Does a secured-card deposit replace the monthly payment?",
+              "detail": "No. The deposit protects the issuer. You still owe the card bill.",
+              "text": ""
+            },
+            {
+              "title": "Why is one manageable product often stronger than several applications?",
+              "detail": "It can build useful history with fewer inquiries, fees and due dates.",
+              "text": ""
+            },
+            {
+              "title": "Which records may help a lender assess limited Canadian history?",
+              "detail": "International reports, bank references, income, savings, rental records and current ID, depending on the lender’s policy.",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "text": "CMHC: Newcomers",
+          "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/newcomers"
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "title": "Your Action: Canadian Credit Passport",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Write document names and partial references only. Leave out SINs, passwords, PINs, immigration document numbers and full account numbers."
+        },
+        {
+          "type": "checkin"
+        },
+        {
+          "type": "spotlight",
+          "text": "Your passport shows one useful account, protected due dates, modest use and both reports reviewed."
+        },
+        {
+          "type": "takeaway",
+          "text": "A new Canadian file does not mean new financial habits.",
+          "detail": "Keep your international evidence, choose one affordable Canadian reporting product, protect every due date, keep use modest and check both reports before you go after larger credit."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "title": "Glossary of Terms",
+      "paragraphs": [],
+      "blocks": [
+        {
+          "type": "glossary",
+          "items": [
+            {
+              "title": "Thin file",
+              "text": "A credit file with too little reported information for a solid lending decision or a score."
+            },
+            {
+              "title": "Reporting product",
+              "text": "A credit account whose issuer sends account information to one or both Canadian credit bureaus."
+            },
+            {
+              "title": "Secured credit card",
+              "text": "A card backed by a security deposit. You still owe the monthly balance."
+            },
+            {
+              "title": "Credit utilization",
+              "text": "The reported card balance compared with the available credit limit."
+            },
+            {
+              "title": "Hard inquiry",
+              "text": "A lender’s credit check linked to an application. It may affect your score."
+            },
+            {
+              "title": "Soft inquiry",
+              "text": "A credit check, such as looking at your own report, that does not affect your score."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "question": "True or False: “No Canadian score means I have bad credit.”",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": 1
+  },
+  "checkIn": {
+    "questions": [
+      "What is your first-year goal, and what decision is it for?",
+      "Which ID, income, bank, rental and international records do you have?",
+      "Which one product will you use, and what are its fees, deposit and bureaus?",
+      "What alert, automatic minimum and statement-balance routine will you use?",
+      "What are the limit and your normal reported balance?",
+      "When will you review Equifax and TransUnion, and what needs correcting?",
+      "Which applications or high-fee shortcuts will you say no to?",
+      "What evidence will you check at 3, 6 and 12 months?"
+    ],
+    "rewardLabel": "Complete this activity and get $5 plus 20 Credit Pulse points",
+    "acknowledgment": "I understand this is educational information.",
+    "samples": [
+      "Example: Rent an apartment in 12 months, then a car loan.",
+      "Example: Passport and PR card, pay stubs, lease, a bank reference from home.",
+      "Example: Newcomer card, $0 annual fee, $500 limit, reports to both.",
+      "Example: Phone alert 3 days before. Auto minimum. Pay in full on the 20th.",
+      "Example: $500 limit. Usually $60 reported, about 12%.",
+      "Example: Both reports at month 4. Fix my surname spelling on one file.",
+      "Example: Store cards and any “instant credit” fee.",
+      "Example: Month 3 on-time record, month 6 reports, month 12 balance and file."
+    ]
+  },
+  "sources": []
+}

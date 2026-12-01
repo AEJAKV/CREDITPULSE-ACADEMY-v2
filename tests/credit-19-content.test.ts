@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { execSync } from 'node:child_process';
 import { fileCycles } from '../lib/file-cycles';
 
 const lesson = JSON.parse(fs.readFileSync('content/credit-19-lesson.json', 'utf8'));
@@ -15,11 +14,22 @@ const strings = (o: unknown, out: string[] = []): string[] => {
 };
 
 test('every sentence from before the rebuild is still present', () => {
-  // The last commit before the content rebuild that touched this file.
-  const sha = execSync('git log -1 --format=%H 705b998 -- content/credit-19-lesson.json').toString().trim();
-  const before = JSON.parse(execSync(`git show ${sha}:content/credit-19-lesson.json`).toString());
+  // Snapshot of the lesson before the Elite rebuild, kept as a fixture so this
+  // test does not depend on git history (squash merges, shallow clones).
+  const before = JSON.parse(fs.readFileSync('tests/fixtures/credit-19-before.json', 'utf8'));
   const now = new Set(strings(lesson));
   assert.deepEqual(strings(before).filter((s) => !now.has(s)), []);
+});
+
+test('review fixes: accurate second-card, closing and autopay wording', () => {
+  const all = strings(lesson).join(' ');
+  assert.ok(!all.includes('adds due dates, not reports'));
+  assert.ok(all.includes('adds due dates, not months of history'));
+  assert.ok(!all.includes('stops helping you'));
+  assert.ok(all.includes('a missed payment adds a negative mark'));
+  assert.ok(!all.includes('let the automatic payment clear it'));
+  const component = fs.readFileSync('components/lesson-interactives.tsx', 'utf8');
+  assert.ok(!component.includes('adds due dates, not reports'));
 });
 
 test('at most five spotlights and seven quick-check items', () => {

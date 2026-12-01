@@ -1686,7 +1686,7 @@ export function FileCyclesCalculator({
         )}
         {ok && res.reports > 0 && (
           <p className="conv-note" role="note">
-            Opening a second card adds due dates, not reports.
+            Opening a second card adds due dates, not months of history.
           </p>
         )}
         {ok && res.reports === 0 && (

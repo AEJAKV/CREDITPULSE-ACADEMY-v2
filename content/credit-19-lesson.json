@@ -145,7 +145,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Now add a second card in month 4. You still get about 10 monthly reports before the application, because the calendar did not move. What you add is a second due date, a second set of fees and another hard inquiry."
+          "text": "Now add a second card in month 4. Your oldest account still has only about 10 months of history before the application, because the calendar did not move. What you add is a second due date, possibly a second set of fees, and another hard inquiry."
         },
         {
           "type": "paragraph",
@@ -187,7 +187,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Cycles only count while the account is open and in good standing. Use the card lightly for something you already buy, like a transit pass or a phone bill, and let the automatic payment clear it. If you close the card or let a payment slip, the count you were building stops helping you."
+          "text": "Cycles only count while the account is open and in good standing. Use the card lightly for something you already buy, like a transit pass or a phone bill, and set the automatic payment to the full statement balance if you can. Closing the card stops new reports, and a missed payment adds a negative mark, so protect the due date every month."
         },
         {
           "type": "paragraph",
@@ -411,7 +411,7 @@
             },
             {
               "title": "You charge $150 a month on a $300 limit. What is your reported use, and what helps?",
-              "detail": "It is 50%, over the 30% FCAC suggests. Charge less or pay part of the balance before the statement date. A second card adds due dates, not reports.",
+              "detail": "It is 50%, over the 30% FCAC suggests. Charge less or pay part of the balance before the statement date. A second card adds due dates, not months of history.",
               "text": ""
             }
           ]

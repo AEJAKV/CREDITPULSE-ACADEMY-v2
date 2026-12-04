@@ -12,6 +12,7 @@ export function CreateMember() {
     [success, setSuccess] = useState('');
   return (
     <form
+      id="create"
       className="admin-form"
       onSubmit={(e) => {
         e.preventDefault();

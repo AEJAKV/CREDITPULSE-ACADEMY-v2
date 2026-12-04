@@ -14,6 +14,7 @@ import {
 } from '@/lib/store';
 import { allLessons } from '@/lib/catalog';
 import type { LessonContent, Tier } from '@/lib/types';
+import { adjustPoints, recordPayout, reviewCheckIn, RewardRuleError } from '@/lib/rewards';
 export async function POST(request: Request) {
   try {
     checkOrigin(request);
@@ -55,6 +56,68 @@ export async function POST(request: Request) {
           enrollment.deadline = deadline(settings.segmentDays);
         }
       });
+    } else if (data.action === 'review-checkin') {
+      target = stringField(data.memberId, 'member');
+      const courseId = stringField(data.courseId, 'course'),
+        lessonId = stringField(data.lessonId, 'lesson');
+      const decision = data.decision;
+      if (decision !== 'approved' && decision !== 'changes' && decision !== 'declined')
+        throw new InputError('Choose a review decision.');
+      const note =
+        typeof data.note === 'string' && data.note.trim() ? data.note.trim().slice(0, 600) : '';
+      if (decision !== 'approved' && !note)
+        throw new InputError('Add a short note so the member knows what to fix or why.');
+      const settings = await getSettings();
+      await mutateAccount(target, (account) => {
+        try {
+          reviewCheckIn(account.state, {
+            courseId,
+            lessonId,
+            decision,
+            note,
+            reviewer: actor.id,
+            settings,
+          });
+        } catch (e) {
+          if (e instanceof RewardRuleError) throw new InputError(e.message, 409);
+          throw e;
+        }
+      });
+      target = `${target}:${lessonId}:${decision}`;
+    } else if (data.action === 'record-payout') {
+      target = stringField(data.memberId, 'member');
+      const amount = Number(data.amount);
+      if (!Number.isFinite(amount) || amount <= 0)
+        throw new InputError('Enter a payout amount greater than $0.');
+      const reference = stringField(data.reference, 'payout reference', 200);
+      const note = typeof data.note === 'string' ? data.note.trim().slice(0, 300) : '';
+      await mutateAccount(target, (account) => {
+        try {
+          recordPayout(account.state, {
+            cents: Math.round(amount * 100),
+            reference,
+            note,
+            actor: actor.id,
+          });
+        } catch (e) {
+          if (e instanceof RewardRuleError) throw new InputError(e.message, 409);
+          throw e;
+        }
+      });
+      target = `${target}:${amount.toFixed(2)}`;
+    } else if (data.action === 'adjust-points') {
+      target = stringField(data.memberId, 'member');
+      const points = Number(data.points);
+      const note = stringField(data.note, 'reason for the adjustment', 300);
+      await mutateAccount(target, (account) => {
+        try {
+          adjustPoints(account.state, { points, note, actor: actor.id });
+        } catch (e) {
+          if (e instanceof RewardRuleError) throw new InputError(e.message);
+          throw e;
+        }
+      });
+      target = `${target}:${points}`;
     } else if (data.action === 'reset-password') {
       target = stringField(data.memberId, 'member');
       const password = stringField(data.password, 'password', 200);
@@ -128,7 +191,20 @@ export async function POST(request: Request) {
       const bonusCopy = typeof data.bonusCopy === 'string' ? data.bonusCopy.slice(0, 1000) : '';
       const savingsCopy = stringField(data.savingsCopy, 'Savings Book description', 1000);
       const helpEmail = data.helpEmail ? emailField(data.helpEmail) : '';
-      await setSettings({ segmentDays: days, bonusCopy, savingsCopy, helpEmail });
+      const rewardCash = Number(data.rewardCash),
+        rewardPoints = Number(data.rewardPoints);
+      if (!Number.isFinite(rewardCash) || rewardCash < 0 || rewardCash > 1000)
+        throw new InputError('The cash reward must be between $0 and $1,000.');
+      if (!Number.isInteger(rewardPoints) || rewardPoints < 0 || rewardPoints > 10000)
+        throw new InputError('The points reward must be a whole number from 0 to 10,000.');
+      await setSettings({
+        segmentDays: days,
+        bonusCopy,
+        savingsCopy,
+        helpEmail,
+        rewardCash: Math.round(rewardCash * 100) / 100,
+        rewardPoints,
+      });
       target = 'settings';
     } else throw new InputError('Unknown admin action.');
     await addAudit(actor.id, String(data.action), target);

@@ -14,6 +14,9 @@ import {
   ShieldCheck,
   Inbox,
   PlayCircle,
+  ClipboardCheck,
+  Wallet,
+  Gift,
 } from 'lucide-react';
 import { Logo, TierBadge } from './ui';
 import { TierMedal } from './visuals';
@@ -76,6 +79,8 @@ export function Navigation({
         { href: '/admin/members', text: 'Members', icon: Users },
         { href: '/admin/curriculum', text: 'Curriculum', icon: BookOpen },
         { href: '/admin/approvals', text: 'Approval queue', icon: Inbox },
+        { href: '/admin/submissions', text: 'Submissions', icon: ClipboardCheck },
+        { href: '/admin/payouts', text: 'Rewards & payouts', icon: Wallet },
         { href: '/admin/settings', text: 'Settings', icon: Settings },
       ]
     : [
@@ -83,6 +88,7 @@ export function Navigation({
         { href: '/courses', text: 'Course library', icon: Library },
         { href: '/videos', text: 'Video Library', icon: PlayCircle },
         { href: '/savings', text: 'Savings Book', icon: BookOpen },
+        { href: '/rewards', text: 'My rewards', icon: Gift },
       ];
   const content = (
     <>

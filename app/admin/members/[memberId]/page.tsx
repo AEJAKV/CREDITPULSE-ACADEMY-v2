@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { accountById } from '@/lib/store';
 import { getCourse, tiers } from '@/lib/catalog';
-import { ResetPassword } from '@/components/admin-forms';
+import { AdjustPoints, ResetPassword } from '@/components/admin-forms';
+import { balances, ledger, money, reviewLabels, statusOf } from '@/lib/rewards';
 export default async function Member({ params }: { params: Promise<{ memberId: string }> }) {
   await requireAccount(true);
   const p = await params,
@@ -55,6 +56,93 @@ export default async function Member({ params }: { params: Promise<{ memberId: s
           <ResetPassword memberId={member.id} />
         </section>
       </div>
+      <section className="admin-form">
+        <div className="section-heading">
+          <h2>Rewards</h2>
+          <Link className="text-link" href="/admin/submissions">
+            Review submissions
+          </Link>
+        </div>
+        {(() => {
+          const t = balances(member.state);
+          return (
+            <div className="reward-stats">
+              <div>
+                <strong>{t.points.toLocaleString('en-CA')}</strong>
+                <span>Credit Pulse points</span>
+              </div>
+              <div>
+                <strong>{money(t.owedCents)}</strong>
+                <span>Cash owed</span>
+              </div>
+              <div>
+                <strong>{money(t.paidCents)}</strong>
+                <span>Cash paid</span>
+              </div>
+              <div>
+                <strong>{t.pendingCount}</strong>
+                <span>Check-ins under review</span>
+              </div>
+            </div>
+          );
+        })()}
+        <h3>Check-in submissions</h3>
+        {Object.values(member.state.enrollments).some(
+          (e) => Object.keys(e.checkIns ?? {}).length,
+        ) ? (
+          Object.values(member.state.enrollments).flatMap((e) =>
+            Object.entries(e.checkIns ?? {}).map(([lessonId, record]) => {
+              const status = statusOf(record)!;
+              return (
+                <div className="admin-summary-row" key={lessonId}>
+                  <span>
+                    {getCourse(e.courseId)?.short} · {lessonId}
+                    {record.note ? ` · “${record.note}”` : ''}
+                  </span>
+                  <span className={`status-chip ${status}`}>{reviewLabels[status]}</span>
+                </div>
+              );
+            }),
+          )
+        ) : (
+          <p>No check-ins submitted yet.</p>
+        )}
+        <h3>Ledger</h3>
+        {ledger(member.state).length ? (
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Points</th>
+                  <th>Cash</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ledger(member.state).map((entry) => (
+                  <tr key={entry.id}>
+                    <td>{new Date(entry.createdAt).toLocaleDateString('en-CA')}</td>
+                    <td>{entry.kind}</td>
+                    <td>{entry.points ? (entry.points > 0 ? '+' : '') + entry.points : '—'}</td>
+                    <td>
+                      {entry.cash
+                        ? (entry.cash > 0 ? '+' : '−') + money(Math.abs(entry.cash))
+                        : '—'}
+                    </td>
+                    <td>{entry.lessonId ?? entry.reference ?? entry.note ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>No rewards credited yet.</p>
+        )}
+        <h3>Adjust points</h3>
+        <AdjustPoints memberId={member.id} />
+      </section>
       <section className="admin-form">
         <h2>Approval & nurture history</h2>
         {member.state.offers.length ? (

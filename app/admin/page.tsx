@@ -2,7 +2,8 @@ import { requireAccount } from '@/lib/auth';
 import Link from 'next/link';
 import { accounts, auditEvents, getContents } from '@/lib/store';
 import { allLessons, creditLessons, tiers } from '@/lib/catalog';
-import { Users, BookOpen, Inbox, ShieldCheck } from 'lucide-react';
+import { Users, BookOpen, Inbox, ShieldCheck, ClipboardCheck } from 'lucide-react';
+import { balances } from '@/lib/rewards';
 export const metadata = { title: 'Admin overview' };
 export default async function Admin() {
   await requireAccount(true);
@@ -11,7 +12,8 @@ export default async function Admin() {
     published = Object.values(await getContents(allLessons.map((l) => l.id))).filter(
       (c) => c.published,
     ).length,
-    events = await auditEvents();
+    events = await auditEvents(),
+    toReview = members.reduce((n, m) => n + balances(m.state).pendingCount, 0);
   return (
     <>
       <div className="page-heading">
@@ -24,7 +26,7 @@ export default async function Admin() {
           Manage members
         </Link>
       </div>
-      <div className="admin-stats">
+      <div className="admin-stats four">
         <Link href="/admin/members">
           <Users size={22} />
           <strong>{members.length}</strong>
@@ -41,6 +43,11 @@ export default async function Admin() {
           <Inbox size={22} />
           <strong>{pending.length}</strong>
           <span>Requests awaiting review</span>
+        </Link>
+        <Link href="/admin/submissions">
+          <ClipboardCheck size={22} />
+          <strong>{toReview}</strong>
+          <span>Check-ins to review</span>
         </Link>
       </div>
       <div className="admin-feature-grid">

@@ -4,6 +4,7 @@ import { body, checkOrigin, errorResponse, InputError, stringField } from '@/lib
 import { getCourse, canAccess, courseComplete, segmentComplete } from '@/lib/catalog';
 import { addAudit, deadline, getContent, getSettings, mutateAccount } from '@/lib/store';
 import type { Tier } from '@/lib/types';
+import { saveCheckIn } from '@/lib/rewards';
 export async function POST(request: Request) {
   try {
     checkOrigin(request);
@@ -65,9 +66,10 @@ export async function POST(request: Request) {
               'Answer every question and confirm you have checked your answers.',
             );
           const answers = data.answers.map((value) => stringField(value, 'written answer', 1200));
-          enrollment.checkIns ??= {};
-          enrollment.checkIns[lesson.id] = { answers, submittedAt: new Date().toISOString() };
-          enrollment.reflections[lesson.id] = answers[0];
+          // Answers go to the admin review queue; the reward is credited only on approval.
+          // Approved or declined answers are locked and are not overwritten.
+          if (saveCheckIn(state, course.id, lesson.id, answers))
+            enrollment.reflections[lesson.id] = answers[0];
         } else {
           if (data.answer !== content.quiz.answer)
             throw new InputError('Review the quick check and try once more.');

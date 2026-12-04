@@ -30,6 +30,8 @@ export const defaultSettings: Settings = {
   savingsCopy:
     'Your Master Savings Book grows with each approved level. Benefit details will appear here when confirmed.',
   helpEmail: '',
+  rewardCash: 5,
+  rewardPoints: 20,
 };
 export function emptyState(tier: Tier = 0): MemberState {
   return {
@@ -65,6 +67,47 @@ function memory(): Memory {
       startedAt: new Date().toISOString(),
       deadline: deadline(7),
       saved: [],
+      // Sample submissions so the admin review queue has something to show in demo mode.
+      checkIns: {
+        'credit-01': {
+          answers: [
+            'My score is a summary of how I have handled credit.',
+            'Payment history matters most.',
+            'Check my report once a year.',
+            'Set up autopay for the minimum.',
+            'Keep my card balance under 30%.',
+          ],
+          submittedAt: new Date(Date.now() - 2 * 86400000).toISOString(),
+          status: 'approved',
+          reviewedAt: new Date(Date.now() - 86400000).toISOString(),
+          reviewer: 'demo-admin',
+        },
+        'credit-02': {
+          answers: [
+            'Equifax and TransUnion.',
+            'Free through each bureau online.',
+            'Look for accounts I do not recognise.',
+            'Dispute it with the bureau.',
+            'Once a year.',
+          ],
+          submittedAt: new Date(Date.now() - 86400000).toISOString(),
+          status: 'pending',
+        },
+      },
+    };
+    state.rewards = {
+      ledger: [
+        {
+          id: 'checkin:credit-01',
+          kind: 'checkin',
+          createdAt: new Date(Date.now() - 86400000).toISOString(),
+          points: 20,
+          cash: 500,
+          courseId: 'credit-mastery',
+          lessonId: 'credit-01',
+          actor: 'demo-admin',
+        },
+      ],
     };
     const member: Account = {
       id: 'demo-member',

@@ -307,6 +307,12 @@ export default async function LessonPage({
                         name={user.name}
                         email={user.email}
                         saved={enrollment.checkIns?.[lesson.id]?.answers}
+                        review={
+                          enrollment.checkIns?.[lesson.id] && {
+                            status: enrollment.checkIns[lesson.id].status ?? 'pending',
+                            note: enrollment.checkIns[lesson.id].note,
+                          }
+                        }
                         completed={completed}
                         next={nextPath}
                       />

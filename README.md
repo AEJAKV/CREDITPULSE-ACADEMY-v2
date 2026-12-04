@@ -69,7 +69,7 @@ Do not launch real financial offers until your team confirms tier mapping, deadl
 | components/visuals.tsx             | Six custom tier glyphs, course icons, lightweight decorative illustrations                      |
 | lib/store.ts + scripts/schema.sql  | Demo data and persistent PostgreSQL backend                                                     |
 
-Segment headings are editorial navigation labels; the PDF's lesson titles and assignments are unchanged. The source lesson's reward sentence is preserved. This project does not issue the $5 or points; Credit Pulse must confirm eligibility and connect fulfillment. Written answers are saved for review, without automatic grading or a time-on-page requirement.
+Segment headings are editorial navigation labels; the PDF's lesson titles and assignments are unchanged. Lesson check-ins earn $5 plus 20 Credit Pulse points once an admin approves them in Admin → Submissions; cash owed is paid outside the app and recorded in Admin → Rewards & payouts. See docs/REWARDS.md.
 
 ## Updating an older installation
 

@@ -111,7 +111,32 @@ export type Enrollment = {
   deadline: string | null;
   segmentResults?: Record<string, { completedAt: string; deadline: string | null }>;
   saved: string[];
-  checkIns?: Record<string, { answers: string[]; submittedAt: string }>;
+  checkIns?: Record<string, CheckInRecord>;
+};
+export type ReviewStatus = 'pending' | 'approved' | 'changes' | 'declined';
+/** A lesson-end check-in. Missing status = saved before reviews existed (treated as pending). */
+export type CheckInRecord = {
+  answers: string[];
+  submittedAt: string;
+  status?: ReviewStatus;
+  reviewedAt?: string;
+  reviewer?: string;
+  /** Admin's message to the member (required when requesting changes or declining). */
+  note?: string;
+  resubmissions?: number;
+};
+/** One line in a member's rewards ledger. points: whole points; cash: cents. */
+export type RewardEntry = {
+  id: string;
+  kind: 'checkin' | 'adjustment' | 'payout' | 'redemption';
+  createdAt: string;
+  points: number;
+  cash: number;
+  courseId?: string;
+  lessonId?: string;
+  note?: string;
+  reference?: string;
+  actor?: string;
 };
 export type Offer = {
   id: string;
@@ -131,6 +156,7 @@ export type MemberState = {
   offers: Offer[];
   onboardingComplete: boolean;
   videos?: VideoState;
+  rewards?: { ledger: RewardEntry[] };
 };
 export type VideoState = {
   watched: string[];
@@ -161,6 +187,10 @@ export type Settings = {
   bonusCopy: string;
   savingsCopy: string;
   helpEmail: string;
+  /** Cash credited per approved check-in, in dollars. */
+  rewardCash: number;
+  /** Credit Pulse points credited per approved check-in. */
+  rewardPoints: number;
 };
 export type AuditEvent = {
   id: string;

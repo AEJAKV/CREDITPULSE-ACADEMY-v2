@@ -477,6 +477,7 @@ export function SourceCheckIn({
   saved = [],
   completed,
   next,
+  review,
 }: {
   courseId: string;
   lessonId: string;
@@ -491,12 +492,15 @@ export function SourceCheckIn({
   saved?: string[];
   completed: boolean;
   next: string;
+  /** Admin review state of this lesson's saved check-in, if one was submitted. */
+  review?: { status: 'pending' | 'approved' | 'changes' | 'declined'; note?: string };
 }) {
   const router = useRouter(),
     [error, setError] = useState(''),
     [pending, start] = useTransition();
+  const locked = review?.status === 'approved' || review?.status === 'declined';
   return (
-    <div className="checkin-frame">
+    <div className="checkin-frame" id="check-in">
       <form
         className="check-in source-check-in"
         onSubmit={(e) => {
@@ -530,7 +534,29 @@ export function SourceCheckIn({
             <strong>{rewardLabel}</strong>
           </span>
         </div>
-        <small>Reward eligibility and payment are confirmed by Credit Pulse.</small>
+        {review ? (
+          <div className={`review-status ${review.status}`} role="status">
+            <strong>
+              {review.status === 'pending' && 'Submitted · under review'}
+              {review.status === 'approved' && 'Approved · reward added to My rewards'}
+              {review.status === 'changes' && 'Changes requested'}
+              {review.status === 'declined' && 'Not approved'}
+            </strong>
+            <span>
+              {review.status === 'pending' &&
+                'Our team is checking your answers. You can still edit them until they are reviewed.'}
+              {review.status === 'approved' && 'Nice work. Your answers are locked in.'}
+              {review.status === 'changes' &&
+                (review.note || 'Update your answers below and submit again.')}
+              {review.status === 'declined' && (review.note || 'This check-in did not qualify.')}
+            </span>
+          </div>
+        ) : (
+          <small>
+            Your answers go to the Credit Pulse team for review. Once approved, your reward is added
+            to My rewards.
+          </small>
+        )}
         <p>Answer each one in your own words below. Short answers are fine.</p>
         <div className="form-grid">
           <div>
@@ -555,12 +581,13 @@ export function SourceCheckIn({
               placeholder={samples[i] ? `Example: ${samples[i]}` : undefined}
               rows={3}
               maxLength={1200}
+              readOnly={locked}
               required
             />
           </div>
         ))}
         <label className="checkbox-label">
-          <input type="checkbox" name="acknowledged" required />
+          <input type="checkbox" name="acknowledged" required defaultChecked={locked} />
           {acknowledgment}
         </label>
         {error && (
@@ -571,9 +598,13 @@ export function SourceCheckIn({
         <button className="button primary" disabled={pending}>
           {pending
             ? 'Saving your check-in…'
-            : completed
-              ? 'Save and continue'
-              : `Complete Course ${courseNumber}`}
+            : locked
+              ? 'Continue'
+              : review?.status === 'changes'
+                ? 'Resubmit for review'
+                : completed
+                  ? 'Save and continue'
+                  : `Complete Course ${courseNumber}`}
           <ArrowUpRight size={18} />
         </button>
         <small>

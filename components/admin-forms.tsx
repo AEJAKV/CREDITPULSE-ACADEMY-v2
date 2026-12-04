@@ -1,7 +1,7 @@
 'use client';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, Check, Save } from 'lucide-react';
+import { Plus, Check, Save, X, RotateCcw, Send, Coins } from 'lucide-react';
 import { post } from '@/lib/client';
 import { tiers } from '@/lib/catalog';
 import type { LessonContent, Section, Settings } from '@/lib/types';
@@ -220,6 +220,8 @@ export function SettingsForm({ settings }: { settings: Settings }) {
               bonusCopy: data.get('bonusCopy'),
               savingsCopy: data.get('savingsCopy'),
               helpEmail: data.get('helpEmail'),
+              rewardCash: data.get('rewardCash'),
+              rewardPoints: data.get('rewardPoints'),
             });
             setSaved(true);
             router.refresh();
@@ -266,6 +268,38 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           maxLength={1000}
         />
       </div>
+      <div className="form-grid">
+        <div>
+          <label htmlFor="reward-cash">Cash per approved check-in ($)</label>
+          <input
+            id="reward-cash"
+            name="rewardCash"
+            type="number"
+            min={0}
+            max={1000}
+            step="0.01"
+            defaultValue={settings.rewardCash}
+            required
+          />
+        </div>
+        <div>
+          <label htmlFor="reward-points">Credit Pulse points per approved check-in</label>
+          <input
+            id="reward-points"
+            name="rewardPoints"
+            type="number"
+            min={0}
+            max={10000}
+            step="1"
+            defaultValue={settings.rewardPoints}
+            required
+          />
+        </div>
+      </div>
+      <small>
+        Credited when an admin approves a lesson check-in. Changes apply to future approvals only.
+        Lesson reward banners are written in the lesson content, so update them if you change these.
+      </small>
       <div>
         <label htmlFor="help-email">Member support email</label>
         <input id="help-email" name="helpEmail" type="email" defaultValue={settings.helpEmail} />
@@ -541,6 +575,213 @@ function ParagraphLessonEditor({
       )}
       <button className="button primary" disabled={pending}>
         Save lesson
+      </button>
+    </form>
+  );
+}
+
+function useAdminAction() {
+  const router = useRouter(),
+    [pending, start] = useTransition(),
+    [error, setError] = useState(''),
+    [done, setDone] = useState('');
+  function run(payload: Record<string, unknown>, success: string, after?: () => void) {
+    setError('');
+    setDone('');
+    start(async () => {
+      try {
+        await post('/api/admin', payload);
+        setDone(success);
+        after?.();
+        router.refresh();
+      } catch (e) {
+        setError((e as Error).message);
+      }
+    });
+  }
+  return { pending, error, done, run };
+}
+function Feedback({ error, done }: { error: string; done: string }) {
+  return (
+    <>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      {done && (
+        <p className="success-text" role="status">
+          <Check size={16} />
+          {done}
+        </p>
+      )}
+    </>
+  );
+}
+/** Approve, send back for changes, or decline one lesson check-in. */
+export function ReviewCheckIn({
+  memberId,
+  courseId,
+  lessonId,
+  rewardText,
+}: {
+  memberId: string;
+  courseId: string;
+  lessonId: string;
+  rewardText: string;
+}) {
+  const { pending, error, done, run } = useAdminAction();
+  const key = `${memberId}-${lessonId}`;
+  const [note, setNote] = useState('');
+  const decide = (decision: 'approved' | 'changes' | 'declined') =>
+    run(
+      { action: 'review-checkin', memberId, courseId, lessonId, decision, note },
+      decision === 'approved' ? `Approved. ${rewardText} credited.` : 'Decision saved.',
+    );
+  return (
+    <div className="review-form">
+      <label htmlFor={`note-${key}`}>Note to the member</label>
+      <textarea
+        id={`note-${key}`}
+        rows={2}
+        maxLength={600}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder="Required for “Request changes” or “Decline”. Optional when approving."
+      />
+      <Feedback error={error} done={done} />
+      <div className="review-actions">
+        <button
+          type="button"
+          className="button primary"
+          disabled={pending}
+          onClick={() => decide('approved')}
+        >
+          <Check size={17} />
+          {pending ? 'Saving…' : `Approve · ${rewardText}`}
+        </button>
+        <button
+          type="button"
+          className="button secondary"
+          disabled={pending}
+          onClick={() => decide('changes')}
+        >
+          <RotateCcw size={16} />
+          Request changes
+        </button>
+        <button
+          type="button"
+          className="button secondary danger"
+          disabled={pending}
+          onClick={() => {
+            if (window.confirm('Decline this submission? The member will not earn the reward.'))
+              decide('declined');
+          }}
+        >
+          <X size={16} />
+          Decline
+        </button>
+      </div>
+    </div>
+  );
+}
+/** Record cash already sent to a member outside the app (e.g. Interac e-Transfer). */
+export function RecordPayout({ memberId, owed }: { memberId: string; owed: number }) {
+  const { pending, error, done, run } = useAdminAction();
+  return (
+    <form
+      className="form-stack payout-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const form = e.currentTarget,
+          data = new FormData(form);
+        run(
+          {
+            action: 'record-payout',
+            memberId,
+            amount: data.get('amount'),
+            reference: data.get('reference'),
+            note: data.get('note'),
+          },
+          'Payout recorded.',
+          () => form.reset(),
+        );
+      }}
+    >
+      <div className="form-grid">
+        <div>
+          <label htmlFor={`amount-${memberId}`}>Amount sent ($)</label>
+          <input
+            id={`amount-${memberId}`}
+            name="amount"
+            type="number"
+            min={0.01}
+            max={owed / 100}
+            step="0.01"
+            defaultValue={(owed / 100).toFixed(2)}
+            required
+          />
+        </div>
+        <div>
+          <label htmlFor={`reference-${memberId}`}>e-Transfer / payment reference</label>
+          <input
+            id={`reference-${memberId}`}
+            name="reference"
+            maxLength={200}
+            required
+            placeholder="e.g. Interac ref CA1x2y3z"
+          />
+        </div>
+      </div>
+      <label htmlFor={`pnote-${memberId}`}>Internal note (optional)</label>
+      <input id={`pnote-${memberId}`} name="note" maxLength={300} />
+      <Feedback error={error} done={done} />
+      <button className="button primary" disabled={pending}>
+        <Send size={16} />
+        {pending ? 'Recording…' : 'Record payout sent'}
+      </button>
+      <small>
+        This only records the payment. Send the money through your normal process first.
+      </small>
+    </form>
+  );
+}
+/** Manually add or remove Credit Pulse points, with a reason kept in the ledger. */
+export function AdjustPoints({ memberId }: { memberId: string }) {
+  const { pending, error, done, run } = useAdminAction();
+  return (
+    <form
+      className="form-stack"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const form = e.currentTarget,
+          data = new FormData(form);
+        run(
+          {
+            action: 'adjust-points',
+            memberId,
+            points: Number(data.get('points')),
+            note: data.get('note'),
+          },
+          'Points updated.',
+          () => form.reset(),
+        );
+      }}
+    >
+      <div className="form-grid">
+        <div>
+          <label htmlFor="adjust-points">Points (use a minus sign to remove)</label>
+          <input id="adjust-points" name="points" type="number" step="1" required />
+        </div>
+        <div>
+          <label htmlFor="adjust-note">Reason</label>
+          <input id="adjust-note" name="note" maxLength={300} required />
+        </div>
+      </div>
+      <Feedback error={error} done={done} />
+      <button className="button secondary" disabled={pending}>
+        <Coins size={16} />
+        {pending ? 'Saving…' : 'Adjust points'}
       </button>
     </form>
   );

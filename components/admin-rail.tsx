@@ -61,7 +61,6 @@ export function AdminRail({
       },
       { href: '/admin/payouts', text: 'Rewards & payouts', icon: Wallet },
     ],
-    [{ href: '/admin/settings', text: 'Settings', icon: Settings }],
   ];
   const active = (href: string) =>
     href === '/admin'
@@ -80,7 +79,7 @@ export function AdminRail({
       </Link>
       <nav aria-label="Admin navigation" className="rail-nav">
         {groups.map((group, g) => (
-          <div className="rail-group" key={g}>
+          <div className="rail-group rail-capsule" key={g}>
             {group.map((item) => (
               <Link
                 key={item.href}
@@ -104,36 +103,49 @@ export function AdminRail({
         ))}
       </nav>
       <div className="rail-foot">
-        <Link href="/dashboard" className="rail-item" aria-label="View member experience">
-          <Eye size={21} strokeWidth={1.9} aria-hidden="true" />
-          <span className="rail-tip" aria-hidden="true">
-            View member experience
-          </span>
-        </Link>
-        <Link href="/account/password" className="rail-item" aria-label="Change password">
-          <KeyRound size={21} strokeWidth={1.9} aria-hidden="true" />
-          <span className="rail-tip" aria-hidden="true">
-            Change password
-          </span>
-        </Link>
-        <button
-          type="button"
-          className="rail-item"
-          aria-label="Sign out"
-          disabled={pending}
-          onClick={() =>
-            start(async () => {
-              await post('/api/auth', { action: 'logout' }).catch(() => null);
-              router.push('/login');
-              router.refresh();
-            })
-          }
-        >
-          <LogOut size={21} strokeWidth={1.9} aria-hidden="true" />
-          <span className="rail-tip" aria-hidden="true">
-            Sign out
-          </span>
-        </button>
+        <div className="rail-capsule">
+          <Link
+            href="/admin/settings"
+            className={`rail-item ${active('/admin/settings') ? 'on' : ''}`}
+            aria-current={active('/admin/settings') ? 'page' : undefined}
+            aria-label="Settings"
+          >
+            <Settings size={21} strokeWidth={1.9} aria-hidden="true" />
+            <span className="rail-tip" aria-hidden="true">
+              Settings
+            </span>
+          </Link>
+          <Link href="/dashboard" className="rail-item" aria-label="View member experience">
+            <Eye size={21} strokeWidth={1.9} aria-hidden="true" />
+            <span className="rail-tip" aria-hidden="true">
+              View member experience
+            </span>
+          </Link>
+          <Link href="/account/password" className="rail-item" aria-label="Change password">
+            <KeyRound size={21} strokeWidth={1.9} aria-hidden="true" />
+            <span className="rail-tip" aria-hidden="true">
+              Change password
+            </span>
+          </Link>
+          <button
+            type="button"
+            className="rail-item"
+            aria-label="Sign out"
+            disabled={pending}
+            onClick={() =>
+              start(async () => {
+                await post('/api/auth', { action: 'logout' }).catch(() => null);
+                router.push('/login');
+                router.refresh();
+              })
+            }
+          >
+            <LogOut size={21} strokeWidth={1.9} aria-hidden="true" />
+            <span className="rail-tip" aria-hidden="true">
+              Sign out
+            </span>
+          </button>
+        </div>
         <span className="rail-avatar" title={name} aria-label={`Signed in as ${name}`} role="img">
           {initials}
         </span>

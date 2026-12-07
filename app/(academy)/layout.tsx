@@ -6,14 +6,31 @@ import { getCourse } from '@/lib/catalog';
 import { demoMode } from '@/lib/store';
 import { Navigation } from '@/components/navigation';
 import { AcademyAmbient } from '@/components/experience';
+import { balances } from '@/lib/rewards';
 export default async function AcademyLayout({ children }: { children: React.ReactNode }) {
   const user = await requireAccount();
   const course = await courseView(user.state.activeCourse || '');
   const enrollment = course ? user.state.enrollments[course.id] : undefined;
+  const points = balances(user.state).points;
+  // Where the mobile "Continue" tab goes: the next open lesson, else the course dashboard.
+  const next =
+    course && enrollment
+      ? course.lessons.find(
+          (l) => l.tier <= enrollment.tier && !enrollment.completed.includes(l.id),
+        )
+      : undefined;
+  const continueHref = course && next ? `/course/${course.id}/lesson/${next.id}` : '/dashboard';
   return (
     <div className="app-shell">
       <AcademyAmbient />
-      <Navigation name={user.name} course={course} enrollment={enrollment} />
+      <Navigation
+        name={user.name}
+        course={course}
+        enrollment={enrollment}
+        points={points}
+        continueHref={continueHref}
+        isAdmin={user.role === 'admin'}
+      />
       <div className="workspace">
         <header className="topbar">
           <div className="topbar-context">

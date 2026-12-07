@@ -6,6 +6,7 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import './globals.css';
 import './premium.css';
+import './learner.css';
 import { ExperienceMotion } from '@/components/experience';
 export const metadata: Metadata = {
   title: { default: 'Credit Pulse Academy', template: '%s · Credit Pulse Academy' },

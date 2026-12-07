@@ -3,31 +3,24 @@ import { TierGlyph } from './visuals';
 import { Award, Check, LockKeyhole, BookOpen, ShieldCheck } from 'lucide-react';
 import { tiers, segmentComplete, segmentLessons } from '@/lib/catalog';
 import type { Course, Enrollment } from '@/lib/types';
-// The mark is a learning pulse: a steady line, one strong beat, and a milestone dot.
-// The same drawing ships as app/icon.svg, so the tab icon and the lockup always match.
+// The Credit Pulse Academy badge. The same artwork ships as app/icon.png and app/apple-icon.png,
+// so the tab icon and the lockup always match.
 export function LogoMark({ size = 40 }: { size?: number }) {
   return (
-    <svg className="logo-mark" viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
-      <rect className="logo-mark-tile" width="40" height="40" rx="11" />
-      <rect
-        className="logo-mark-edge"
-        x="0.5"
-        y="0.5"
-        width="39"
-        height="39"
-        rx="10.5"
-        fill="none"
-      />
-      <path
-        className="logo-mark-line"
-        d="M7 22.5h6l2.6-4.6 3.6 8.6 4.6-15.5 3.4 11.5h3.3"
-        fill="none"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle className="logo-mark-dot" cx="32.6" cy="22.5" r="2.6" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="logo-mark logo-badge"
+      src={
+        size > 96
+          ? '/brand/credit-pulse-academy-badge-512.png'
+          : '/brand/credit-pulse-academy-badge.png'
+      }
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+    />
   );
 }
 export function Logo({ light = false, href = '/dashboard' }: { light?: boolean; href?: string }) {
@@ -37,7 +30,7 @@ export function Logo({ light = false, href = '/dashboard' }: { light?: boolean; 
       className={`logo ${light ? 'light' : ''}`}
       aria-label="Credit Pulse Academy home"
     >
-      <LogoMark />
+      <LogoMark size={44} />
       <span className="logo-word">
         <span>Credit Pulse</span>
         <small>Academy</small>

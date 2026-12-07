@@ -9,10 +9,10 @@ test('member curriculum, server tier gate, and verified admin approval', async (
   await page.getByLabel('Password', { exact: true }).fill('LearnWithPulse2026!');
   await page.getByRole('button', { name: 'Continue to my course' }).click();
   await page.waitForURL('**/dashboard');
-  await expect(page.locator('.segment-panel')).toHaveCount(6);
-  await expect(page.locator('.tier-progress-cell')).toHaveCount(6);
-  await expect(page.locator('.tier-progress-cell.is-next')).toContainText('Gold');
-  await expect(page.locator('.tier-progress-cell.is-next')).toContainText('Up next');
+  await expect(page.locator('.ld-level')).toHaveCount(6);
+  await expect(page.locator('.ld-level.is-current')).toContainText('Silver');
+  await expect(page.locator('.ld-level.is-locked').first()).toContainText('Gold');
+  await expect(page.locator('.ld-level.is-locked').first()).toContainText('Unlocks next');
   await page.goto('/course/credit-mastery/lesson/credit-01');
   await expect(page.getByText('Maya and the $3,400 Winter', { exact: true })).toBeVisible();
   await page.getByLabel('Enter a score', { exact: true }).fill('760');

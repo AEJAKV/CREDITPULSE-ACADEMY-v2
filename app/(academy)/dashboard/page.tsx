@@ -6,331 +6,317 @@ import {
   BookOpen,
   CalendarClock,
   Check,
+  Clock3,
+  Coins,
   LockKeyhole,
-  ChevronDown,
-  Sparkles,
+  PencilLine,
+  Wallet,
 } from 'lucide-react';
 import { requireAccount } from '@/lib/auth';
-import {
-  getCourse,
-  tiers,
-  segmentLessons,
-  segmentComplete,
-  segmentNames,
-  segmentDescriptions,
-  courseComplete,
-} from '@/lib/catalog';
+import { tiers, segmentLessons, segmentComplete, courseComplete } from '@/lib/catalog';
 import { getContents, getSettings } from '@/lib/store';
-import { Progress, SavingsPanel, TierBadge } from '@/components/ui';
-import { TierProgress } from '@/components/experience';
-import { CourseArtwork, ProgressOrbit, TierMedal } from '@/components/visuals';
-import { CountUp, Tilt } from '@/components/motion';
-import { AmbientBackground } from '@/components/ambient-background';
+import { balances, money, rewardFor, statusOf } from '@/lib/rewards';
+import { CountUp } from '@/components/motion';
+import type { ReviewStatus } from '@/lib/types';
+
 export const metadata = { title: 'My learning' };
+
+const checkInText: Record<ReviewStatus, string> = {
+  approved: 'Check-in approved',
+  pending: 'Check-in under review',
+  changes: 'Changes requested on your check-in',
+  declined: 'Check-in not approved',
+};
+
 export default async function Dashboard() {
   const user = await requireAccount();
   const course = await courseView(user.state.activeCourse || '');
   if (!course) redirect('/courses');
   const enrollment = user.state.enrollments[course.id];
   const settings = await getSettings();
-  const currentLessons = segmentLessons(course, enrollment.tier);
-  const done = currentLessons.filter((l) => enrollment.completed.includes(l.id)).length;
+  const reward = rewardFor(settings);
+  const totals = balances(user.state);
+  const changesCount = Object.values(user.state.enrollments)
+    .flatMap((e) => Object.values(e.checkIns ?? {}))
+    .filter((r) => statusOf(r) === 'changes').length;
+
+  const levelLessons = segmentLessons(course, enrollment.tier);
+  const levelDone = levelLessons.filter((l) => enrollment.completed.includes(l.id)).length;
   const next =
     course.lessons.find((l) => l.tier <= enrollment.tier && !enrollment.completed.includes(l.id)) ||
-    currentLessons[currentLessons.length - 1];
+    levelLessons[levelLessons.length - 1];
   const percent = Math.round((enrollment.completed.length / course.lessons.length) * 100);
-  const currentDone = segmentComplete(course, enrollment.tier, enrollment.completed);
+  const levelFinished = segmentComplete(course, enrollment.tier, enrollment.completed);
   const finished = courseComplete(course, enrollment.completed);
-  const content = await getContents(course.lessons.map((l) => l.id));
+  const content = await getContents(levelLessons.map((l) => l.id));
   const daysLeft = enrollment.deadline
     ? Math.max(0, Math.ceil((new Date(enrollment.deadline).getTime() - Date.now()) / 86400000))
     : 0;
-  const published = Object.fromEntries(course.lessons.map((l) => [l.id, content[l.id].published]));
+  const level = tiers[enrollment.tier];
+  const ring = 2 * Math.PI * 25;
+  const ringOffset = ring * (1 - levelDone / Math.max(1, levelLessons.length));
+
+  const hero = finished
+    ? {
+        kicker: 'COURSE COMPLETE',
+        title: 'You made it to Elite.',
+        line: 'A new subject. A fresh Starter journey.',
+        cta: 'Explore your next course',
+        href: `/course/${course.id}/finished`,
+      }
+    : levelFinished
+      ? {
+          kicker: `${level.toUpperCase()} COMPLETE`,
+          title: `${level} is in the books.`,
+          line: 'See what your next level has in store.',
+          cta: 'Celebrate this level',
+          href: `/course/${course.id}/complete/${enrollment.tier + 1}`,
+        }
+      : {
+          kicker: `UP NEXT · ${course.title.toUpperCase()} · ${level.toUpperCase()}`,
+          title: next.title,
+          line: `Lesson ${next.number} of ${course.total} · ends with a short check-in`,
+          cta: 'Continue lesson',
+          href: `/course/${course.id}/lesson/${next.id}`,
+        };
+
   return (
-    <>
-      <div className="page-heading dash-heading">
+    <div className="ld">
+      <header className="ld-head ld-in">
         <div>
-          <div className="eyebrow">WELCOME BACK, {user.name.split(' ')[0].toUpperCase()}</div>
+          <span className="ld-eyebrow">WELCOME BACK</span>
           <h1>
-            {course.title}
+            Hi, {user.name.split(' ')[0]}
             <span className="heading-dot">.</span>
           </h1>
-          <p>{course.description}</p>
         </div>
-        <TierBadge tier={enrollment.tier} />
-      </div>
-      <div className="dashboard-feature-grid">
-        <section className="continue-panel" data-reveal>
-          <AmbientBackground effects={['pulse']} placement="contained" />
-          <Tilt className="continue-art" max={10}>
-            <CourseArtwork
-              index={Math.max(
-                0,
-                [
-                  'credit-mastery',
-                  'money-budgeting',
-                  'benefits-support',
-                  'tax-wealth',
-                  'income-business',
-                  'health-fitness',
-                ].indexOf(course.id),
-              )}
-            />
-          </Tilt>
-          <div className="panel-kicker">
-            <span className="status-dot" />
-            <span>
-              {finished
-                ? 'COURSE COMPLETE'
-                : currentDone
-                  ? 'SEGMENT COMPLETE'
-                  : 'CONTINUE WHERE YOU LEFT OFF'}
+        <Link href="/rewards" className="ld-points-pill">
+          <Coins size={17} aria-hidden="true" />
+          {totals.points.toLocaleString('en-CA')} points
+        </Link>
+      </header>
+
+      <div className="ld-top">
+        <section className="ld-hero ld-in" style={{ animationDelay: '.06s' }}>
+          <div className="ld-hero-copy">
+            <span className="ld-kicker">
+              <span className="ld-live" aria-hidden="true" />
+              {hero.kicker}
             </span>
-          </div>
-          <div className="continue-heading">
-            <div>
-              <span className="caption">
-                {tiers[next.tier]} · Lesson {next.number} of {course.total}
-              </span>
-              <h2>
-                {finished
-                  ? 'You made it to Elite.'
-                  : currentDone
-                    ? `${tiers[enrollment.tier]} is in the books.`
-                    : next.title}
-              </h2>
-              <p>
-                {finished
-                  ? 'A new subject. A fresh Starter journey.'
-                  : currentDone
-                    ? 'See what your next level has in store.'
-                    : 'One lesson. One useful action. Take the next step at your pace.'}
-              </p>
+            <h2>{hero.title}</h2>
+            <p>{hero.line}</p>
+            <div className="ld-hero-actions">
+              <Link className="ld-cta" href={hero.href}>
+                {hero.cta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link
+                className="ld-hero-link"
+                href={`/course/${course.id}/segment/${enrollment.tier + 1}`}
+              >
+                See all {level} lessons
+              </Link>
             </div>
           </div>
-          <Link
-            className="button primary continue-cta"
-            href={
-              finished
-                ? `/course/${course.id}/finished`
-                : currentDone
-                  ? `/course/${course.id}/complete/${enrollment.tier + 1}`
-                  : `/course/${course.id}/lesson/${next.id}`
-            }
-          >
-            {finished
-              ? 'Explore your next course'
-              : currentDone
-                ? 'Celebrate this level'
-                : 'Continue lesson'}
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <div className="continue-progress">
-            <div>
-              <strong>Course progress</strong>
-              <span>
-                {enrollment.completed.length} of {course.total} lessons · {percent}%
-              </span>
-            </div>
-            <Progress value={percent} label="Course completion" />
+          <div className="ld-ring">
+            <svg
+              viewBox="0 0 60 60"
+              role="img"
+              aria-label={`${levelDone} of ${levelLessons.length} ${level} lessons done`}
+            >
+              <circle cx="30" cy="30" r="25" className="ld-ring-track" />
+              <circle
+                cx="30"
+                cy="30"
+                r="25"
+                className="ld-ring-fill"
+                strokeDasharray={ring}
+                style={{ '--ring': ring, '--to': ringOffset } as React.CSSProperties}
+              />
+              <text x="30" y="30" textAnchor="middle" className="ld-ring-num">
+                {levelDone}/{levelLessons.length}
+              </text>
+              <text x="30" y="39" textAnchor="middle" className="ld-ring-label">
+                {level.toUpperCase()}
+              </text>
+            </svg>
+            <span>
+              {levelFinished
+                ? `${level} complete`
+                : `${levelLessons.length - levelDone} ${levelLessons.length - levelDone === 1 ? 'lesson' : 'lessons'} to finish ${level}`}
+            </span>
           </div>
         </section>
-        <SavingsPanel tier={enrollment.tier} copy={settings.savingsCopy} />
+
+        <section className="ld-card ld-rewards ld-in" style={{ animationDelay: '.12s' }}>
+          <div className="ld-card-head">
+            <h2>My rewards</h2>
+            <Link href="/rewards">Details</Link>
+          </div>
+          <div className="ld-reward-stats">
+            <Link href="/rewards" className="ld-stat ld-stat-points">
+              <strong>
+                <CountUp value={totals.points} />
+              </strong>
+              <span>Credit Pulse points</span>
+            </Link>
+            <Link href="/rewards" className="ld-stat ld-stat-cash">
+              <Wallet size={19} aria-hidden="true" />
+              <strong>{money(totals.owedCents)}</strong>
+              <span>approved, on its way</span>
+            </Link>
+            <Link href="/rewards" className="ld-stat ld-stat-review">
+              <Clock3 size={19} aria-hidden="true" />
+              <strong>{totals.pendingCount}</strong>
+              <span>{totals.pendingCount === 1 ? 'check-in' : 'check-ins'} in review</span>
+            </Link>
+          </div>
+          {changesCount > 0 && (
+            <Link href="/rewards" className="ld-changes">
+              <PencilLine size={16} aria-hidden="true" />
+              {changesCount} {changesCount === 1 ? 'check-in needs' : 'check-ins need'} a quick fix
+            </Link>
+          )}
+          <p className="ld-earn">
+            Finish a lesson and submit its check-in. Once approved, you get{' '}
+            <strong>
+              {money(reward.cents)} + {reward.points} points
+            </strong>
+            .
+          </p>
+        </section>
       </div>
-      <div className="dash-stats">
-        <article className="dash-stat glow-card" data-spotlight data-reveal>
-          <ProgressOrbit completed={enrollment.completed.length} total={course.total} />
-          <div>
-            <span className="dash-stat-label">Course progress</span>
-            <strong>
-              <CountUp value={enrollment.completed.length} /> of {course.total} lessons
-            </strong>
-            <small>Small steps add up. Your next chapter is in sight.</small>
-          </div>
-        </article>
-        <article className="dash-stat glow-card" data-spotlight data-reveal>
-          <TierMedal tier={enrollment.tier} state="current" size={64} />
-          <div>
-            <span className="dash-stat-label">{tiers[enrollment.tier]} level</span>
-            <strong>
-              <CountUp value={done} /> of {currentLessons.length} done
-            </strong>
-            <span
-              className="dash-stat-bar"
-              role="progressbar"
-              aria-label={`${tiers[enrollment.tier]} lessons complete`}
-              aria-valuenow={done}
-              aria-valuemin={0}
-              aria-valuemax={currentLessons.length}
-            >
-              <span style={{ width: `${(done / currentLessons.length) * 100}%` }} />
-            </span>
-            <small>
-              {currentDone
-                ? 'Level complete. Nicely done.'
-                : `${currentLessons.length - done} ${currentLessons.length - done === 1 ? 'lesson' : 'lessons'} to finish ${tiers[enrollment.tier]}`}
-            </small>
-          </div>
-        </article>
-        <article className="dash-stat glow-card" data-spotlight data-reveal>
-          <span className="dash-stat-icon">
-            <CalendarClock size={26} />
+
+      <section className="ld-card ld-journey ld-in" style={{ animationDelay: '.18s' }}>
+        <div className="ld-card-head">
+          <h2>Your level journey</h2>
+          <span>
+            {enrollment.completed.length} of {course.total} lessons · {percent}%
           </span>
-          <div>
-            <span className="dash-stat-label">
-              {enrollment.deadline ? 'Your target' : 'Your pace'}
-            </span>
-            <strong>
-              {enrollment.deadline
-                ? new Date(enrollment.deadline).toLocaleDateString('en-CA', {
-                    month: 'short',
-                    day: 'numeric',
-                    timeZone: 'UTC',
-                  })
-                : 'Learn at your pace'}
-            </strong>
-            <small>
-              {enrollment.deadline
-                ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} in this window · Your access stays open`
-                : 'Your course administrator has not set a target window.'}
-            </small>
-          </div>
-        </article>
-      </div>
-      <TierProgress course={course} enrollment={enrollment} />
-      <section id="curriculum" className="curriculum">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">THE COMPLETE COURSE</div>
-            <h2>Six levels. A clearer picture at every step.</h2>
-          </div>
-          <span>{course.total} lessons</span>
         </div>
-        <div className="segment-panels">
+        <ol className="ld-levels">
           {tiers.map((tier, i) => {
-            const locked = i > enrollment.tier,
-              completed = segmentComplete(course, i, enrollment.completed),
-              lessons = segmentLessons(course, i);
+            const lessons = segmentLessons(course, i);
+            const done = lessons.filter((l) => enrollment.completed.includes(l.id)).length;
+            const complete = done === lessons.length;
+            const current = i === enrollment.tier;
+            const locked = i > enrollment.tier;
+            const state = complete ? 'done' : current ? 'current' : locked ? 'locked' : 'open';
             return (
-              <details
-                data-reveal
-                className={`segment-panel ${i === enrollment.tier ? 'current' : ''} ${locked ? 'locked' : ''}`}
-                key={tier}
-                open={i === enrollment.tier}
-              >
-                <summary>
-                  <span className={`segment-number tier-${i}`}>
-                    {completed ? (
-                      <Check size={22} />
+              <li key={tier} className={`ld-level is-${state}`}>
+                <Link
+                  href={`/course/${course.id}/segment/${i + 1}`}
+                  aria-current={current ? 'step' : undefined}
+                >
+                  <span className="ld-level-bar" aria-hidden="true">
+                    <span style={{ width: `${(done / lessons.length) * 100}%` }} />
+                  </span>
+                  <strong>
+                    {complete ? (
+                      <Check size={15} strokeWidth={3} aria-hidden="true" />
                     ) : locked ? (
-                      <LockKeyhole size={20} />
-                    ) : (
-                      String(i + 1).padStart(2, '0')
-                    )}
-                  </span>
-                  <span className="segment-summary">
-                    <span>
-                      <strong>{tier}</strong>
-                      <small>
-                        {completed
-                          ? 'Completed'
-                          : i === enrollment.tier
-                            ? 'Current segment'
-                            : locked
-                              ? i === enrollment.tier + 1
-                                ? 'Your next level'
-                                : 'Locked'
-                              : 'Unlocked'}
-                      </small>
-                    </span>
-                    <span>{course.segmentNames[i]}</span>
-                  </span>
-                  <span className="segment-meta">
-                    {locked ? (
-                      `${lessons.length} lessons`
-                    ) : (
-                      <span className="segment-mini">
-                        <span>
-                          {lessons.filter((l) => enrollment.completed.includes(l.id)).length}/
-                          {lessons.length}
-                        </span>
-                        <span className="segment-mini-bar" aria-hidden="true">
-                          <span
-                            style={{
-                              width: `${(lessons.filter((l) => enrollment.completed.includes(l.id)).length / lessons.length) * 100}%`,
-                            }}
-                          />
-                        </span>
-                      </span>
-                    )}
-                    <ChevronDown size={17} />
-                  </span>
-                </summary>
-                <div className="segment-body">
-                  <p>{course.segmentDescriptions[i]}</p>
-                  {lessons.map((l) => (
-                    <Link
-                      href={
-                        locked
-                          ? `/course/${course.id}/segment/${i + 1}`
-                          : `/course/${course.id}/lesson/${l.id}`
-                      }
-                      className={`lesson-row ${!finished && !currentDone && l.id === next.id ? 'is-next' : ''}`}
-                      key={l.id}
-                    >
-                      <span
-                        className={`lesson-state ${enrollment.completed.includes(l.id) ? 'done' : ''}`}
-                      >
-                        {enrollment.completed.includes(l.id) ? (
-                          <Check size={16} />
-                        ) : locked ? (
-                          <LockKeyhole size={15} />
-                        ) : (
-                          <BookOpen size={16} />
-                        )}
-                      </span>
-                      <span>
-                        <strong>{l.title}</strong>
-                        <small>
-                          Lesson {l.number}
-                          {!published[l.id] && !locked ? ' · In preparation' : ''}
-                        </small>
-                      </span>
-                      <span className="row-status">
-                        {locked
-                          ? 'Preview'
-                          : enrollment.completed.includes(l.id)
-                            ? 'Review'
-                            : !finished && !currentDone && l.id === next.id
-                              ? 'Up next'
-                              : 'Open'}
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </span>
-                    </Link>
-                  ))}
-                  {locked && (
-                    <Link className="text-link" href={`/course/${course.id}/segment/${i + 1}`}>
-                      Discover what {tier} reveals
-                    </Link>
-                  )}
-                  {completed && (
-                    <Link className="text-link" href={`/course/${course.id}/complete/${i + 1}`}>
-                      View segment completion
-                    </Link>
-                  )}
-                </div>
-              </details>
+                      <LockKeyhole size={13} aria-hidden="true" />
+                    ) : current ? (
+                      <span className="ld-here" aria-hidden="true" />
+                    ) : null}
+                    {tier}
+                  </strong>
+                  <small>
+                    {complete
+                      ? 'Complete'
+                      : current
+                        ? `You are here · ${done}/${lessons.length}`
+                        : locked
+                          ? i === enrollment.tier + 1
+                            ? 'Unlocks next'
+                            : 'Locked'
+                          : `${done}/${lessons.length} done`}
+                  </small>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
-      <div className="quiet-note">
-        <Sparkles size={18} />
-        <p>
-          Each approved level adds to your course access. Your completed lessons and saved actions
-          stay with you.
-        </p>
+
+      <div className="ld-bottom">
+        <section className="ld-card ld-lessons ld-in" style={{ animationDelay: '.24s' }}>
+          <div className="ld-card-head">
+            <h2>{level} lessons</h2>
+            <span>
+              {levelDone} of {levelLessons.length} done
+            </span>
+          </div>
+          <div className="ld-rows">
+            {levelLessons.map((l) => {
+              const isDone = enrollment.completed.includes(l.id);
+              const isNext = !finished && !levelFinished && l.id === next.id;
+              const status = statusOf(enrollment.checkIns?.[l.id]);
+              const note = isDone
+                ? status
+                  ? `${checkInText[status]}${status === 'approved' ? ` · +${reward.points} pts` : ''}`
+                  : 'Completed'
+                : isNext
+                  ? 'Up next'
+                  : content[l.id]?.published === false
+                    ? 'In preparation'
+                    : `Lesson ${l.number}`;
+              return (
+                <Link
+                  key={l.id}
+                  href={`/course/${course.id}/lesson/${l.id}`}
+                  className={`ld-row ${isNext ? 'is-next' : ''}`}
+                >
+                  <span className={`ld-row-icon ${isDone ? 'done' : isNext ? 'next' : ''}`}>
+                    {isDone ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : l.number}
+                  </span>
+                  <span className="ld-row-text">
+                    <strong>{l.title}</strong>
+                    <small className={status === 'pending' || status === 'changes' ? 'warn' : ''}>
+                      {isDone || isNext ? `Lesson ${l.number} · ${note}` : note}
+                    </small>
+                  </span>
+                  <span className="ld-row-go">
+                    {isDone ? 'Review' : isNext ? 'Start' : 'Open'}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <div className="ld-side ld-in" style={{ animationDelay: '.3s' }}>
+          <Link href="/savings" className="ld-card ld-savings">
+            <span className="ld-icon">
+              <BookOpen size={20} aria-hidden="true" />
+            </span>
+            <strong>Master Savings Book</strong>
+            <span>{settings.savingsCopy}</span>
+          </Link>
+          <div className="ld-card ld-target">
+            <span className="ld-icon muted">
+              <CalendarClock size={20} aria-hidden="true" />
+            </span>
+            <span>
+              <strong>
+                {enrollment.deadline
+                  ? `Target: ${new Date(enrollment.deadline).toLocaleDateString('en-CA', {
+                      month: 'short',
+                      day: 'numeric',
+                      timeZone: 'UTC',
+                    })}`
+                  : 'Learn at your pace'}
+              </strong>
+              <small>
+                {enrollment.deadline
+                  ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left · access stays open`
+                  : 'No target window set'}
+              </small>
+            </span>
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 }

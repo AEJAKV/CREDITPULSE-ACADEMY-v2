@@ -978,7 +978,15 @@ export function HabitReviewCalculator({
     em = Number(easyMin || 0);
   const whole = (n: number) => Number.isInteger(n) && n >= 0;
   const valid =
-    planned !== '' && whole(p) && p >= 1 && p <= 14 && whole(f) && whole(e) && f + e <= p && fm >= 0 && em >= 0;
+    planned !== '' &&
+    whole(p) &&
+    p >= 1 &&
+    p <= 14 &&
+    whole(f) &&
+    whole(e) &&
+    f + e <= p &&
+    fm >= 0 &&
+    em >= 0;
   const done = f + e,
     missed = p - done,
     rate = valid ? Math.round((done / p) * 100) : 0,
@@ -1230,8 +1238,8 @@ export function LoadCheckCalculator({
         )}
         {valid && next.flag && (
           <p className="conv-note" role="note">
-            The work is bigger than the time. A pause can steady you, but it can’t create{' '}
-            {hm(gap)}. Ask which task comes first and who can take the rest, or move a deadline.
+            The work is bigger than the time. A pause can steady you, but it can’t create {hm(gap)}.
+            Ask which task comes first and who can take the rest, or move a deadline.
           </p>
         )}
         {items.length > 0 && (
@@ -1309,8 +1317,7 @@ export function ChallengeReviewCalculator({
   const rate = valid ? Math.round((total / planned) * 100) : 0;
   const firstHalf = done[0] + done[1],
     secondHalf = done[2] + done[3];
-  const trend =
-    secondHalf > firstHalf ? 'Rising' : secondHalf < firstHalf ? 'Falling' : 'Steady';
+  const trend = secondHalf > firstHalf ? 'Rising' : secondHalf < firstHalf ? 'Falling' : 'Steady';
   const passed = rate >= mark;
   const call = passed
     ? trend === 'Falling'
@@ -1319,7 +1326,13 @@ export function ChallengeReviewCalculator({
     : rate >= 50
       ? { label: 'Change one thing', flag: true }
       : { label: 'Change the cue or stop', flag: true };
-  const input = (key: string, text: string, value: string, set: (v: string) => void, max: number) => (
+  const input = (
+    key: string,
+    text: string,
+    value: string,
+    set: (v: string) => void,
+    max: number,
+  ) => (
     <div className="util-field" key={key}>
       <label className="score-number-label" htmlFor={`${id}-${key}`}>
         {text}
@@ -1418,9 +1431,7 @@ export function ChallengeReviewCalculator({
               {items.map((item) => {
                 const p = parse(item.detail);
                 const active =
-                  perBlock === item.amount &&
-                  blocks.every((b, k) => b === p[k]) &&
-                  easier === p[4];
+                  perBlock === item.amount && blocks.every((b, k) => b === p[k]) && easier === p[4];
                 return (
                   <button
                     type="button"
@@ -1455,7 +1466,16 @@ export function CarCeilingCalculator({
   label?: string;
   items: { title: string; amount?: string; detail?: string }[];
 }) {
-  const keys = ['budget', 'insurance', 'fuel', 'maintenance', 'parking', 'apr', 'down', 'trade'] as const;
+  const keys = [
+    'budget',
+    'insurance',
+    'fuel',
+    'maintenance',
+    'parking',
+    'apr',
+    'down',
+    'trade',
+  ] as const;
   const labels = [
     'MONTHLY CAR BUDGET ($)',
     'INSURANCE ($/MONTH)',
@@ -1937,7 +1957,13 @@ export function BaselinePlanCalculator({
     share = Math.round((weekly / 150) * 100),
     active = weekly * 11;
   const tooMany = whole(f) && whole(p) && p > f && f >= 1;
-  const field = (key: string, text: string, value: string, set: (v: string) => void, max: number) => (
+  const field = (
+    key: string,
+    text: string,
+    value: string,
+    set: (v: string) => void,
+    max: number,
+  ) => (
     <div className="util-field">
       <label className="score-number-label" htmlFor={`${id}-${key}`}>
         {text}
@@ -2242,19 +2268,24 @@ export function TileSlider({ children, count }: { children: React.ReactNode; cou
       <div className="card-carousel-controls">
         <div>
           {Array.from({ length: count }, (_, i) => (
-            <span
-              key={i}
-              className="carousel-dot"
-              aria-hidden="true"
-              data-on={i === at}
-            />
+            <span key={i} className="carousel-dot" aria-hidden="true" data-on={i === at} />
           ))}
         </div>
         <div>
-          <button type="button" className="icon-button" aria-label="Previous tile" onClick={() => step(-1)}>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Previous tile"
+            onClick={() => step(-1)}
+          >
             <ChevronLeft size={18} />
           </button>
-          <button type="button" className="icon-button" aria-label="Next tile" onClick={() => step(1)}>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Next tile"
+            onClick={() => step(1)}
+          >
             <ChevronRight size={18} />
           </button>
         </div>
@@ -2471,17 +2502,24 @@ export function InterestScanCalculator({
       const [name = '', balance = '', rate = ''] = (detail?.split(',')[i] ?? '').split(':');
       return { name, balance, rate };
     });
-  const [debts, setDebts] = useState(parse(items[0]?.detail ?? 'Store card:1050:29.99,Credit card:2800:22.99,Line of credit:3600:11.5'));
+  const [debts, setDebts] = useState(
+    parse(
+      items[0]?.detail ?? 'Store card:1050:29.99,Credit card:2800:22.99,Line of credit:3600:11.5',
+    ),
+  );
   const id = useId();
   const rows = debts.map((d, i) => {
     const balance = Number(d.balance),
       rate = Number(d.rate);
-    const ok = d.balance !== '' && d.rate !== '' && balance > 0 && rate >= 0 && Number.isFinite(rate);
+    const ok =
+      d.balance !== '' && d.rate !== '' && balance > 0 && rate >= 0 && Number.isFinite(rate);
     return { i, ok, balance, rate, interest: ok ? (balance * rate) / 100 / 12 : 0 };
   });
   const live = rows.filter((r) => r.ok);
   const name = (i: number) => debts[i].name || `Debt ${i + 1}`;
-  const topInterest = live.length ? live.reduce((a, b) => (b.interest > a.interest ? b : a)) : undefined;
+  const topInterest = live.length
+    ? live.reduce((a, b) => (b.interest > a.interest ? b : a))
+    : undefined;
   const topRate = live.length ? live.reduce((a, b) => (b.rate > a.rate ? b : a)) : undefined;
   const total = live.reduce((sum, r) => sum + r.interest, 0);
   const update = (i: number, key: 'balance' | 'rate', value: string) =>

@@ -21,6 +21,7 @@ import {
   Play,
   CircleHelp,
   ArrowRight,
+  ListChecks,
 } from 'lucide-react';
 import { Logo, TierBadge } from './ui';
 import { TierMedal } from './visuals';
@@ -97,7 +98,7 @@ export function Navigation({
         { href: '/dashboard', text: 'My learning', icon: LayoutDashboard },
         { href: '/courses', text: 'Course library', icon: Library },
         { href: '/videos', text: 'Video Library', icon: PlayCircle },
-        { href: '/savings', text: 'Savings Book', icon: BookOpen },
+        { href: '/savings', text: 'My Action Plan', icon: ListChecks },
         { href: '/rewards', text: 'My rewards', icon: Gift },
       ];
   const isActive = (href: string) =>
@@ -360,8 +361,8 @@ export function Navigation({
             className={isActive('/savings') ? 'on' : ''}
             aria-current={isActive('/savings') ? 'page' : undefined}
           >
-            <BookOpen size={22} aria-hidden="true" />
-            <span>Savings</span>
+            <ListChecks size={22} aria-hidden="true" />
+            <span>My Plan</span>
           </Link>
         </nav>
       )}

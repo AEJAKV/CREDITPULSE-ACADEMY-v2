@@ -119,7 +119,7 @@ export function SavingsPanel({ tier, copy }: { tier: number; copy: string }) {
     <section className="savings-panel">
       <div className="panel-kicker">
         <BookOpen size={18} />
-        <span>MASTER SAVINGS BOOK</span>
+        <span>MY ACTION PLAN</span>
       </div>
       <h2>
         More knowledge. <br />
@@ -138,7 +138,7 @@ export function SavingsPanel({ tier, copy }: { tier: number; copy: string }) {
       </div>
       <p>{copy}</p>
       <Link href="/savings" className="text-link light-link">
-        Open my Savings Book
+        Open my action plan
       </Link>
       <div className="savings-footer">
         <ShieldCheck size={15} />

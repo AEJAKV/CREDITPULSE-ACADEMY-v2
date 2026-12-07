@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import {
   ArrowRight,
-  BookOpen,
+  ListChecks,
   CalendarClock,
   Check,
   Clock3,
@@ -289,10 +289,13 @@ export default async function Dashboard() {
         <div className="ld-side ld-in" style={{ animationDelay: '.3s' }}>
           <Link href="/savings" className="ld-card ld-savings">
             <span className="ld-icon">
-              <BookOpen size={20} aria-hidden="true" />
+              <ListChecks size={20} aria-hidden="true" />
             </span>
-            <strong>Master Savings Book</strong>
-            <span>{settings.savingsCopy}</span>
+            <strong>My Action Plan</strong>
+            <span>
+              Every action you save in a check-in lands here, level by level. Print it or come back
+              any time.
+            </span>
           </Link>
           <div className="ld-card ld-target">
             <span className="ld-icon muted">

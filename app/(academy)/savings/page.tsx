@@ -3,25 +3,24 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { BookOpen, Check, LockKeyhole } from 'lucide-react';
 import { requireAccount } from '@/lib/auth';
-import { getSettings } from '@/lib/store';
 import { getCourse, tiers, segmentNames, segmentComplete } from '@/lib/catalog';
 import { PrintButton } from '@/components/forms';
 import { getVideo, videoState } from '@/lib/videos';
-export const metadata = { title: 'Master Savings Book' };
+export const metadata = { title: 'My Action Plan' };
 export default async function Savings() {
   const user = await requireAccount(),
     course = await courseView(user.state.activeCourse || '');
   if (!course) redirect('/courses');
-  const enrollment = user.state.enrollments[course.id],
-    settings = await getSettings();
+  const enrollment = user.state.enrollments[course.id];
   return (
     <>
       <div className="page-heading">
         <div>
-          <div className="eyebrow">YOUR MEMBERSHIP COMPANION</div>
-          <h1>Master Savings Book</h1>
+          <div className="eyebrow">YOUR ACTION PLAN</div>
+          <h1>My Action Plan</h1>
           <p>
-            Keep your useful actions in one place. Add another chapter with every approved level.
+            Every action you save in a lesson check-in lands here. Each approved level adds a new
+            chapter.
           </p>
         </div>
         <PrintButton />
@@ -30,7 +29,7 @@ export default async function Savings() {
         <BookOpen size={37} />
         <div>
           <h2>{enrollment.tier + 1} levels available. Room to grow.</h2>
-          <p>{settings.savingsCopy}</p>
+          <p>Print it or come back to it any time. It grows with every check-in you save.</p>
         </div>
       </section>
       <div className="savings-chapters">
@@ -54,10 +53,7 @@ export default async function Savings() {
               <p>This chapter becomes available with {tier} approval.</p>
             ) : (
               <>
-                <p>
-                  Your approved membership includes this level. Cash-back amounts and additional
-                  benefits will appear when confirmed by the course team.
-                </p>
+                <p>Your actions from {tier} lessons.</p>
                 {course.lessons
                   .filter((l) => l.tier === i && enrollment.reflections[l.id])
                   .map((l) => (

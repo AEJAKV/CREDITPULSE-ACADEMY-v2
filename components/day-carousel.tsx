@@ -33,7 +33,9 @@ export function DayCarousel({
   const number = (i: number) => labels[i].replace(/^(DAYS?|WEEKS?|NUMBER)\s*/i, '');
   // "Day 5 of 7" when the label matches its position; otherwise "Day 8 · 1 of 7".
   const position = (i: number) =>
-    /^(day|week|number) \d+$/i.test(label(i)) && number(i) === String(i + 1) ? `${label(i)} of ${n}` : `${label(i)} · ${i + 1} of ${n}`;
+    /^(day|week|number) \d+$/i.test(label(i)) && number(i) === String(i + 1)
+      ? `${label(i)} of ${n}`
+      : `${label(i)} · ${i + 1} of ${n}`;
 
   const go = (i: number) => {
     const next = Math.max(0, Math.min(n - 1, i));

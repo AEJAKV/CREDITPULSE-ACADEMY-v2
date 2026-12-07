@@ -147,9 +147,7 @@ export default async function Completion({
           </small>
         </div>
       )}
-      <p className="caption">
-        Your Master Savings Book adds another level when your new tier is approved.
-      </p>
+      <p className="caption">Your action plan gets a new chapter when your new tier is approved.</p>
     </section>
   );
 }

@@ -72,7 +72,9 @@ export function PayoffCalculator({
 }) {
   const parse = (detail?: string) =>
     [0, 1, 2, 3].map((i) => {
-      const [name = '', balance = '', rate = '', pay = ''] = (detail?.split(',')[i] ?? '').split(':');
+      const [name = '', balance = '', rate = '', pay = ''] = (detail?.split(',')[i] ?? '').split(
+        ':',
+      );
       return { name, balance, rate, pay };
     });
   const first = items[0];
@@ -278,15 +280,19 @@ export function PayoffCalculator({
               <span>Interest difference</span>
               <strong>{cad(Math.round(Math.abs(saving)))}</strong>
               <small>
-                {saving < -0.5 ? 'Snowball is cheaper' : saving > 0.5 ? 'Avalanche is cheaper' : 'About equal'}
+                {saving < -0.5
+                  ? 'Snowball is cheaper'
+                  : saving > 0.5
+                    ? 'Avalanche is cheaper'
+                    : 'About equal'}
               </small>
             </div>
           </div>
         )}
         <p className="conv-note">
-          A training model: interest is added monthly at the yearly rate ÷ 12, payments land at month-end, rates
-          and payments stay fixed, and there are no new charges, fees or missed payments. Real statements will
-          differ.
+          A training model: interest is added monthly at the yearly rate ÷ 12, payments land at
+          month-end, rates and payments stay fixed, and there are no new charges, fees or missed
+          payments. Real statements will differ.
         </p>
         {items.length > 0 && (
           <div className="conv-examples">

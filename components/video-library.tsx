@@ -403,7 +403,7 @@ export function VideoPlayer({
 
           <div className="video-takeaway">
             <label htmlFor="takeaway">Your one takeaway</label>
-            <p>Write one thing you will try this week. It saves to your Savings Book.</p>
+            <p>Write one thing you will try this week. It saves to your action plan.</p>
             <textarea
               id="takeaway"
               rows={3}
@@ -424,7 +424,7 @@ export function VideoPlayer({
               >
                 {saved ? (
                   <>
-                    <Check size={16} /> Saved to Savings Book
+                    <Check size={16} /> Saved to your action plan
                   </>
                 ) : (
                   'Save takeaway'

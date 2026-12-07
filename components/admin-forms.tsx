@@ -259,7 +259,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         <small>Leave blank until the amount, eligibility, and deadline rules are confirmed.</small>
       </div>
       <div>
-        <label htmlFor="savings-copy">Master Savings Book description</label>
+        <label htmlFor="savings-copy">Member Perks description (for the upcoming perks page)</label>
         <textarea
           id="savings-copy"
           name="savingsCopy"

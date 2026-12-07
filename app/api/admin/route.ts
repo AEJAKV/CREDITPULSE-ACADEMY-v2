@@ -189,7 +189,7 @@ export async function POST(request: Request) {
       if (days !== null && (!Number.isInteger(days) || days < 1 || days > 365))
         throw new InputError('The segment window must be 1–365 days, or empty.');
       const bonusCopy = typeof data.bonusCopy === 'string' ? data.bonusCopy.slice(0, 1000) : '';
-      const savingsCopy = stringField(data.savingsCopy, 'Savings Book description', 1000);
+      const savingsCopy = stringField(data.savingsCopy, 'Member Perks description', 1000);
       const helpEmail = data.helpEmail ? emailField(data.helpEmail) : '';
       const rewardCash = Number(data.rewardCash),
         rewardPoints = Number(data.rewardPoints);

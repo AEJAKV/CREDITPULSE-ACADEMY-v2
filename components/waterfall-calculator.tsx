@@ -30,7 +30,9 @@ export function WaterfallCalculator({
   label?: string;
   items: { title: string; text?: string; amount?: string; detail?: string }[];
 }) {
-  const [incomeLabel, baselineLabel, note] = (items[0]?.text ?? '').split('|').map((part) => part.trim());
+  const [incomeLabel, baselineLabel, note] = (items[0]?.text ?? '')
+    .split('|')
+    .map((part) => part.trim());
   const parse = (detail?: string) => {
     const [baseline = '', rest = ''] = (detail ?? '').split(';');
     const jobs = rest
@@ -54,7 +56,10 @@ export function WaterfallCalculator({
   const incomeValue = money(income);
   const baselineValue = money(baseline);
   const ready =
-    Number.isFinite(incomeValue) && Number.isFinite(baselineValue) && incomeValue >= 0 && baselineValue >= 0;
+    Number.isFinite(incomeValue) &&
+    Number.isFinite(baselineValue) &&
+    incomeValue >= 0 &&
+    baselineValue >= 0;
   const gap = ready ? incomeValue - baselineValue : 0;
   const sunny = ready && gap > 0;
   const storm = ready && gap < 0;
@@ -215,7 +220,10 @@ export function WaterfallCalculator({
                   income === (item.amount ?? '') &&
                   baseline === target.baseline &&
                   jobs.length === target.jobs.length &&
-                  jobs.every((job, i) => job.name === target.jobs[i].name && job.amount === target.jobs[i].amount);
+                  jobs.every(
+                    (job, i) =>
+                      job.name === target.jobs[i].name && job.amount === target.jobs[i].amount,
+                  );
                 return (
                   <button
                     type="button"

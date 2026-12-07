@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import {
   LayoutGrid,
   Users,
@@ -13,10 +13,11 @@ import {
   LogOut,
   Eye,
   KeyRound,
-  MoreHorizontal,
+  Menu,
+  ShieldCheck,
   X,
 } from 'lucide-react';
-import { LogoMark } from './ui';
+import { Logo, LogoMark } from './ui';
 import { post } from '@/lib/client';
 
 type Item = {
@@ -40,14 +41,42 @@ export function AdminRail({
   const pathname = usePathname(),
     router = useRouter(),
     [pending, start] = useTransition(),
-    [more, setMore] = useState(false);
-  // Close the phone "More" menu on navigation and with Escape.
+    [more, setMore] = useState(false),
+    drawer = useRef<HTMLDivElement>(null),
+    toggle = useRef<HTMLButtonElement>(null);
+  // Phone menu drawer: closes on navigation and Escape, keeps keyboard focus inside while open.
   useEffect(() => setMore(false), [pathname]);
   useEffect(() => {
     if (!more) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMore(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const old = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    drawer.current?.querySelector<HTMLElement>('button,a')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMore(false);
+        toggle.current?.focus();
+      }
+      if (e.key === 'Tab') {
+        const nodes = drawer.current?.querySelectorAll<HTMLElement>(
+          'a[href],button:not([disabled])',
+        );
+        if (!nodes?.length) return;
+        const first = nodes[0],
+          last = nodes[nodes.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = old;
+      document.removeEventListener('keydown', onKey);
+    };
   }, [more]);
   const signOut = () =>
     start(async () => {
@@ -112,9 +141,7 @@ export function AdminRail({
     },
     { href: '/admin/settings', text: 'Settings', icon: Settings },
     { href: '/dashboard', text: 'View member experience', icon: Eye },
-    { href: '/account/password', text: 'Change password', icon: KeyRound },
   ];
-  const moreActive = extra.some((i) => i.href !== '/dashboard' && active(i.href));
   return (
     <>
       <aside className="admin-rail" aria-label="Administration">
@@ -189,7 +216,27 @@ export function AdminRail({
           </span>
         </div>
       </aside>
-      {/* Phones: one floating bar at the bottom with the essentials; the rest under More. */}
+      {/* Phones: header with a hamburger (same drawer as members) and a floating bottom bar. */}
+      <div className="mobile-top admin-mobile-top">
+        <Logo />
+        <button
+          ref={toggle}
+          type="button"
+          className="icon-button mobile-menu-button"
+          aria-label={
+            tierRequests ? `Open menu, ${tierRequests} tier requests waiting` : 'Open menu'
+          }
+          aria-expanded={more}
+          onClick={() => setMore(true)}
+        >
+          <Menu aria-hidden="true" />
+          {tierRequests ? (
+            <span className="rail-badge gold" aria-hidden="true">
+              {tierRequests > 99 ? '99+' : tierRequests}
+            </span>
+          ) : null}
+        </button>
+      </div>
       <nav className="admin-dock" aria-label="Admin navigation">
         {dock.map((item) => (
           <Link
@@ -210,53 +257,76 @@ export function AdminRail({
             ) : null}
           </Link>
         ))}
-        <button
-          type="button"
-          className={`dock-item ${more || moreActive ? 'on' : ''}`}
-          aria-expanded={more}
-          aria-controls="admin-more"
-          aria-label={tierRequests ? `More, ${tierRequests} tier requests waiting` : 'More'}
-          onClick={() => setMore(!more)}
-        >
-          {more ? (
-            <X size={21} strokeWidth={1.9} aria-hidden="true" />
-          ) : (
-            <MoreHorizontal size={21} strokeWidth={1.9} aria-hidden="true" />
-          )}
-          <span className="dock-label" aria-hidden="true">
-            More
-          </span>
-          {tierRequests && !more ? (
-            <span className="rail-badge gold" aria-hidden="true">
-              {tierRequests > 99 ? '99+' : tierRequests}
-            </span>
-          ) : null}
-        </button>
       </nav>
       {more && (
-        <>
-          <div className="dock-backdrop" onClick={() => setMore(false)} aria-hidden="true" />
-          <div className="dock-sheet" id="admin-more">
-            {extra.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={item.href !== '/dashboard' && active(item.href) ? 'on' : ''}
-                aria-current={item.href !== '/dashboard' && active(item.href) ? 'page' : undefined}
-              >
-                <item.icon size={19} strokeWidth={1.9} aria-hidden="true" />
-                <span>{item.text}</span>
-                {item.badge ? (
-                  <span className={`sheet-badge ${item.tone}`}>{item.badge}</span>
-                ) : null}
-              </Link>
-            ))}
-            <button type="button" onClick={signOut} disabled={pending}>
-              <LogOut size={19} strokeWidth={1.9} aria-hidden="true" />
-              <span>Sign out</span>
+        <div className="drawer-backdrop" onClick={() => setMore(false)}>
+          <div
+            className="sidebar mobile-drawer"
+            ref={drawer}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Admin menu"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="drawer-close icon-button"
+              aria-label="Close menu"
+              onClick={() => {
+                setMore(false);
+                toggle.current?.focus();
+              }}
+            >
+              <X />
             </button>
+            <div className="drawer-menu">
+              <div className="drawer-account">
+                <span className="avatar">{initials}</span>
+                <span>
+                  <strong>{name}</strong>
+                  <small>Administrator</small>
+                </span>
+              </div>
+              <nav aria-label="More" className="drawer-more">
+                <span className="drawer-label">MORE</span>
+                {extra.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={item.href !== '/dashboard' && active(item.href) ? 'active' : ''}
+                    aria-current={
+                      item.href !== '/dashboard' && active(item.href) ? 'page' : undefined
+                    }
+                  >
+                    <item.icon size={18} aria-hidden="true" />
+                    {item.text}
+                    {item.badge ? (
+                      <span className={`sheet-badge ${item.tone}`}>{item.badge}</span>
+                    ) : null}
+                  </Link>
+                ))}
+              </nav>
+              <div className="drawer-foot">
+                <div className="sidebar-assurance">
+                  <ShieldCheck size={16} />
+                  <span>Admin changes are saved and logged</span>
+                </div>
+                <Link href="/account/password" className="account-link">
+                  <KeyRound size={16} aria-hidden="true" />
+                  <span>Change password</span>
+                </Link>
+                <button
+                  type="button"
+                  className="account-link drawer-signout"
+                  onClick={signOut}
+                  disabled={pending}
+                >
+                  <LogOut size={16} aria-hidden="true" />
+                  <span>Sign out</span>
+                </button>
+              </div>
+            </div>
           </div>
-        </>
+        </div>
       )}
     </>
   );

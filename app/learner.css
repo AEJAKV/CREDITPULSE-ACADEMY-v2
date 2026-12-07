@@ -1299,3 +1299,10 @@ a:hover > .ld-tile,
   background: #e1f4cc;
   color: #2f6a24;
 }
+
+/* Hide Microsoft Edge's built-in reveal and clear buttons; our own eye button does this job. */
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear,
+input::-ms-clear {
+  display: none;
+}

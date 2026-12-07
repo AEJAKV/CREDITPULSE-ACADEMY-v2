@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { post } from '@/lib/client';
+import { PasswordInput } from './password-input';
 const demoAccounts = [
   {
     label: 'Member',
@@ -365,7 +366,6 @@ export function ChangePasswordForm({ first = false }: { first?: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState('');
-  const [show, setShow] = useState(false);
   return (
     <form
       className="account-form"
@@ -394,38 +394,11 @@ export function ChangePasswordForm({ first = false }: { first?: boolean }) {
       }}
     >
       <label htmlFor="current-password">{first ? 'Temporary password' : 'Current password'}</label>
-      <input
-        id="current-password"
-        name="current"
-        type={show ? 'text' : 'password'}
-        autoComplete="current-password"
-        maxLength={200}
-        required
-      />
+      <PasswordInput id="current-password" name="current" autoComplete="current-password" />
       <label htmlFor="new-password">New password</label>
-      <input
-        id="new-password"
-        name="password"
-        type={show ? 'text' : 'password'}
-        autoComplete="new-password"
-        minLength={12}
-        maxLength={200}
-        required
-      />
+      <PasswordInput id="new-password" name="password" minLength={12} showCount />
       <label htmlFor="confirm-password">Type it again</label>
-      <input
-        id="confirm-password"
-        name="confirm"
-        type={show ? 'text' : 'password'}
-        autoComplete="new-password"
-        minLength={12}
-        maxLength={200}
-        required
-      />
-      <label className="account-show">
-        <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
-        Show passwords
-      </label>
+      <PasswordInput id="confirm-password" name="confirm" />
       {error && (
         <p className="error" role="alert">
           {error}

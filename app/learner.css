@@ -1217,3 +1217,47 @@ a:hover > .ld-tile,
     animation: none;
   }
 }
+
+/* Password box with show/hide eye */
+.pw-wrap {
+  position: relative;
+  display: block;
+}
+.pw-wrap input {
+  width: 100%;
+  padding-right: 52px !important;
+}
+.pw-eye {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #566b68;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.pw-eye:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.pw-eye[aria-pressed='true'] {
+  color: #2f7a1f;
+}
+.pw-count {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8a4f00;
+}
+.pw-count.ok {
+  color: #2f6a24;
+}

@@ -3,6 +3,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Check, Save, X, RotateCcw, Send, Coins } from 'lucide-react';
 import { post } from '@/lib/client';
+import { PasswordInput } from './password-input';
 import { tiers } from '@/lib/catalog';
 import type { LessonContent, Section, Settings } from '@/lib/types';
 export function CreateMember() {
@@ -72,16 +73,7 @@ export function CreateMember() {
         </div>
         <div>
           <label htmlFor="member-password">Temporary password</label>
-          <input
-            id="member-password"
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            minLength={12}
-            maxLength={200}
-            required
-          />
-          <small>Use at least 12 characters.</small>
+          <PasswordInput id="member-password" name="password" minLength={12} showCount />
         </div>
         <div>
           <label htmlFor="member-role">Account type</label>
@@ -200,15 +192,7 @@ export function ResetPassword({ memberId }: { memberId: string }) {
       }}
     >
       <label htmlFor="reset-password">New temporary password</label>
-      <input
-        id="reset-password"
-        type="password"
-        name="password"
-        minLength={12}
-        maxLength={200}
-        required
-        autoComplete="new-password"
-      />
+      <PasswordInput id="reset-password" name="password" minLength={12} showCount />
       {error && (
         <p className="error" role="alert">
           {error}

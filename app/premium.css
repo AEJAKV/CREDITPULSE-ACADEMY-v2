@@ -4229,9 +4229,16 @@ body[data-focus='true'] .ambient-bg {
     display: none;
   }
 }
-/* Course check-in: the same travelling outline as the score explorer, sized from the
-   card's height because the form is much taller than it is wide. */
+/* Course check-in: a travelling colour outline. The colours sit on the frame itself and
+   only their angle turns, so the 2px edge is always fully covered whatever the card's
+   height (the long question form or the short result card), with no oversized layer. */
+@property --checkin-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
 .checkin-frame {
+  --checkin-angle: 0deg;
   position: relative;
   isolation: isolate;
   margin: 40px 0;
@@ -4239,19 +4246,8 @@ body[data-focus='true'] .ambient-bg {
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(19, 63, 57, 0.12);
-}
-.checkin-frame:before {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: 50%;
-  height: 120%;
-  min-width: 150%;
-  aspect-ratio: 1;
-  pointer-events: none;
   background: conic-gradient(
-    from 0deg,
+    from var(--checkin-angle),
     #16745d 0deg,
     #6bdaa2 72deg,
     rgba(255, 255, 255, 0.86) 128deg,
@@ -4260,8 +4256,18 @@ body[data-focus='true'] .ambient-bg {
     rgba(255, 255, 255, 0.86) 320deg,
     #16745d 360deg
   );
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: score-frame-perimeter 12s linear infinite;
+  animation: checkin-outline 12s linear infinite;
+}
+@keyframes checkin-outline {
+  to {
+    --checkin-angle: 360deg;
+  }
+}
+@media (max-width: 760px) {
+  /* Matches the card's 18px corners on phones so the outline stays an even 2px. */
+  .checkin-frame {
+    border-radius: 20px;
+  }
 }
 .checkin-frame > .check-in {
   position: relative;
@@ -4288,7 +4294,7 @@ body[data-focus='true'] .ambient-bg {
   box-shadow: 0 10px 24px #0887173d;
 }
 @media (prefers-reduced-motion: reduce) {
-  .checkin-frame:before {
+  .checkin-frame {
     animation: none;
   }
 }

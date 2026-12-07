@@ -4,7 +4,7 @@ import { body, checkOrigin, errorResponse, InputError, stringField } from '@/lib
 import { getCourse, canAccess, courseComplete, segmentComplete } from '@/lib/catalog';
 import { addAudit, deadline, getContent, getSettings, mutateAccount } from '@/lib/store';
 import type { Tier } from '@/lib/types';
-import { saveCheckIn } from '@/lib/rewards';
+import { saveCheckIn, statusOf } from '@/lib/rewards';
 export async function POST(request: Request) {
   try {
     checkOrigin(request);
@@ -68,8 +68,15 @@ export async function POST(request: Request) {
           const answers = data.answers.map((value) => stringField(value, 'written answer', 1200));
           // Answers go to the admin review queue; the reward is credited only on approval.
           // Approved or declined answers are locked and are not overwritten.
-          if (saveCheckIn(state, course.id, lesson.id, answers))
-            enrollment.reflections[lesson.id] = answers[0];
+          const before = statusOf(enrollment.checkIns?.[lesson.id]);
+          if (!saveCheckIn(state, course.id, lesson.id, answers))
+            throw new InputError(
+              before === 'pending'
+                ? 'Your answers are under review. You can edit them only if the team asks for changes.'
+                : 'This check-in has already been reviewed, so the answers are locked.',
+              409,
+            );
+          enrollment.reflections[lesson.id] = answers[0];
         } else {
           if (data.answer !== content.quiz.answer)
             throw new InputError('Review the quick check and try once more.');

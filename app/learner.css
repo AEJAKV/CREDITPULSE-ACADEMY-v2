@@ -1306,3 +1306,50 @@ input[type='password']::-ms-clear,
 input::-ms-clear {
   display: none;
 }
+
+/* Lesson check-in: result card once submitted (under review, approved or declined) */
+.checkin-result .review-status strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.checkin-answers {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfcfa;
+}
+.checkin-answers summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  list-style-position: inside;
+}
+.checkin-answers ol {
+  margin: 0;
+  padding: 0 16px 14px 34px;
+  display: grid;
+  gap: 12px;
+}
+.checkin-answers li strong {
+  display: block;
+  font-size: 14px;
+}
+.checkin-answers li p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #35504c;
+  white-space: pre-wrap;
+}
+.checkin-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.checkin-result-actions .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

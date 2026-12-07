@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useRef, useState, useTransition, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   ChevronLeft,
   ChevronRight,
@@ -499,6 +500,71 @@ export function SourceCheckIn({
     [error, setError] = useState(''),
     [pending, start] = useTransition();
   const locked = review?.status === 'approved' || review?.status === 'declined';
+  // Once submitted, the answers stay locked until an admin decides. Only "changes
+  // requested" reopens the form, so an under-review or decided check-in shows a result card.
+  if (review && review.status !== 'changes')
+    return (
+      <div className="checkin-frame" id="check-in">
+        <div className={`check-in source-check-in checkin-result is-${review.status}`}>
+          <div className="reward-banner">
+            <span className="reward-sheen" aria-hidden="true" />
+            <span className="reward-icon" aria-hidden="true">
+              <Gift size={22} />
+            </span>
+            <span className="reward-copy">
+              <span className="reward-kicker">YOUR REWARD</span>
+              <strong>{rewardLabel}</strong>
+            </span>
+          </div>
+          <div className={`review-status ${review.status}`} role="status">
+            <strong>
+              {review.status === 'pending' && (
+                <>
+                  <Clock3 size={17} aria-hidden="true" /> Submitted · under review
+                </>
+              )}
+              {review.status === 'approved' && (
+                <>
+                  <CheckCircle2 size={17} aria-hidden="true" /> Approved · reward added to My
+                  rewards
+                </>
+              )}
+              {review.status === 'declined' && (
+                <>
+                  <LockKeyhole size={17} aria-hidden="true" /> Not approved
+                </>
+              )}
+            </strong>
+            <span>
+              {review.status === 'pending' &&
+                'Our team is checking your answers. They are locked while under review. If anything needs a fix, we will reopen them for you here.'}
+              {review.status === 'approved' && 'Nice work. Your answers are locked in.'}
+              {review.status === 'declined' && (review.note || 'This check-in did not qualify.')}
+            </span>
+          </div>
+          <details className="checkin-answers">
+            <summary>View my answers</summary>
+            <ol>
+              {questions.map((q, i) => (
+                <li key={q}>
+                  <strong>{q}</strong>
+                  <p>{saved[i] || 'No answer saved.'}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
+          <div className="checkin-result-actions">
+            <Link className="button primary" href={next}>
+              Continue to the next lesson
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <Link className="text-link" href="/rewards">
+              See My rewards
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
   return (
     <div className="checkin-frame" id="check-in">
       <form

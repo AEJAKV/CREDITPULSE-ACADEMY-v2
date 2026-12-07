@@ -56,6 +56,12 @@ test('approval credits $5 and 20 points exactly once', () => {
   assert.equal(t.owedCents, 500);
   assert.deepEqual(state.enrollments['credit-mastery'].checkIns!['credit-01'].answers, ['a']);
 });
+test('answers under review are locked until an admin decides', () => {
+  const state = member();
+  saveCheckIn(state, 'credit-mastery', 'credit-05', ['a']);
+  assert.equal(saveCheckIn(state, 'credit-mastery', 'credit-05', ['edited']), false);
+  assert.deepEqual(state.enrollments['credit-mastery'].checkIns!['credit-05'].answers, ['a']);
+});
 test('requested changes go back to review after resubmission', () => {
   const state = member();
   saveCheckIn(state, 'credit-mastery', 'credit-02', ['a']);

@@ -80,8 +80,9 @@ export function balances(state: MemberState): Balances {
 export class RewardRuleError extends Error {}
 
 /**
- * Save a member's check-in answers. Returns false when the answers are locked
- * (already approved or declined), so the saved record is left unchanged.
+ * Save a member's check-in answers. Returns false when the answers are locked, so the
+ * saved record is left unchanged. Answers are locked once submitted (under review) and
+ * after a decision; they open again only when an admin requests changes.
  */
 export function saveCheckIn(
   state: MemberState,
@@ -94,7 +95,7 @@ export function saveCheckIn(
   enrollment.checkIns ??= {};
   const existing = enrollment.checkIns[lessonId];
   const status = statusOf(existing);
-  if (status === 'approved' || status === 'declined') return false;
+  if (status !== null && status !== 'changes') return false;
   enrollment.checkIns[lessonId] = {
     answers,
     submittedAt: new Date().toISOString(),

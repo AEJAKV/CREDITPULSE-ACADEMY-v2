@@ -12,6 +12,7 @@ import {
   Settings,
   LogOut,
   Eye,
+  KeyRound,
 } from 'lucide-react';
 import { LogoMark } from './ui';
 import { post } from '@/lib/client';
@@ -107,6 +108,12 @@ export function AdminRail({
           <Eye size={21} strokeWidth={1.9} aria-hidden="true" />
           <span className="rail-tip" aria-hidden="true">
             View member experience
+          </span>
+        </Link>
+        <Link href="/account/password" className="rail-item" aria-label="Change password">
+          <KeyRound size={21} strokeWidth={1.9} aria-hidden="true" />
+          <span className="rail-tip" aria-hidden="true">
+            Change password
           </span>
         </Link>
         <button

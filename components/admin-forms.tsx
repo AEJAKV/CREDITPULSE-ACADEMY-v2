@@ -28,9 +28,10 @@ export function CreateMember() {
               email: data.get('email'),
               password: data.get('password'),
               tier: Number(data.get('tier')),
+              role: data.get('role'),
             });
             setSuccess(
-              `Member created: ${data.get('email')}. Share the password through your approved account-access process.`,
+              `${data.get('role') === 'admin' ? 'Administrator' : 'Member'} account created for ${data.get('email')}. Send them the temporary password privately. They will be asked to set their own password the first time they sign in.`,
             );
             form.reset();
             router.refresh();
@@ -41,7 +42,7 @@ export function CreateMember() {
       }}
     >
       <div className="section-heading">
-        <h2>Create a member</h2>
+        <h2>Create an account</h2>
         <Plus size={20} />
       </div>
       <div className="form-grid">
@@ -67,7 +68,15 @@ export function CreateMember() {
           <small>Use at least 12 characters.</small>
         </div>
         <div>
-          <label htmlFor="member-tier">Verified initial tier</label>
+          <label htmlFor="member-role">Account type</label>
+          <select id="member-role" name="role" defaultValue="member">
+            <option value="member">Member (learner)</option>
+            <option value="admin">Administrator (full admin panel access)</option>
+          </select>
+          <small>Administrators can manage members, reviews, payouts and settings.</small>
+        </div>
+        <div>
+          <label htmlFor="member-tier">Verified initial tier (members only)</label>
           <select id="member-tier" name="tier">
             {tiers.map((t, i) => (
               <option key={t} value={i}>
@@ -88,7 +97,7 @@ export function CreateMember() {
         </p>
       )}
       <button className="button primary" disabled={pending}>
-        {pending ? 'Creating…' : 'Create member account'}
+        {pending ? 'Creating…' : 'Create account'}
       </button>
     </form>
   );

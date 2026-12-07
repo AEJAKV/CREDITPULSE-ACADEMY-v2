@@ -10,13 +10,18 @@ import {
   Coins,
   LockKeyhole,
   PencilLine,
+  Play,
+  BookOpen,
   Wallet,
 } from 'lucide-react';
 import { requireAccount } from '@/lib/auth';
 import { tiers, segmentLessons, segmentComplete, courseComplete } from '@/lib/catalog';
 import { getContents, getSettings } from '@/lib/store';
 import { balances, money, rewardFor, statusOf } from '@/lib/rewards';
-import { CountUp } from '@/components/motion';
+import { CountUp, Tilt } from '@/components/motion';
+import { CourseArtwork, TierMedal } from '@/components/visuals';
+import { AmbientBackground } from '@/components/ambient-background';
+import { courses } from '@/lib/catalog';
 import type { ReviewStatus } from '@/lib/types';
 
 export const metadata = { title: 'My learning' };
@@ -53,8 +58,6 @@ export default async function Dashboard() {
     ? Math.max(0, Math.ceil((new Date(enrollment.deadline).getTime() - Date.now()) / 86400000))
     : 0;
   const level = tiers[enrollment.tier];
-  const ring = 2 * Math.PI * 25;
-  const ringOffset = ring * (1 - levelDone / Math.max(1, levelLessons.length));
 
   const hero = finished
     ? {
@@ -82,7 +85,7 @@ export default async function Dashboard() {
 
   return (
     <div className="ld">
-      <header className="ld-head ld-in">
+      <header className="ld-head" data-reveal>
         <div>
           <span className="ld-eyebrow">WELCOME BACK</span>
           <h1>
@@ -97,7 +100,16 @@ export default async function Dashboard() {
       </header>
 
       <div className="ld-top">
-        <section className="ld-hero ld-in" style={{ animationDelay: '.06s' }}>
+        <section className="ld-hero glow-card" data-spotlight data-reveal>
+          <AmbientBackground effects={['pulse']} placement="contained" />
+          <Tilt className="ld-hero-art" max={10}>
+            <CourseArtwork
+              index={Math.max(
+                0,
+                courses.findIndex((c) => c.id === course.id),
+              )}
+            />
+          </Tilt>
           <div className="ld-hero-copy">
             <span className="ld-kicker">
               <span className="ld-live" aria-hidden="true" />
@@ -117,56 +129,61 @@ export default async function Dashboard() {
                 See all {level} lessons
               </Link>
             </div>
-          </div>
-          <div className="ld-ring">
-            <svg
-              viewBox="0 0 60 60"
-              role="img"
-              aria-label={`${levelDone} of ${levelLessons.length} ${level} lessons done`}
-            >
-              <circle cx="30" cy="30" r="25" className="ld-ring-track" />
-              <circle
-                cx="30"
-                cy="30"
-                r="25"
-                className="ld-ring-fill"
-                strokeDasharray={ring}
-                style={{ '--ring': ring, '--to': ringOffset } as React.CSSProperties}
+            <div className="ld-hero-level">
+              <TierMedal
+                tier={enrollment.tier}
+                state={levelFinished ? 'earned' : 'current'}
+                size={40}
+                dark
               />
-              <text x="30" y="30" textAnchor="middle" className="ld-ring-num">
-                {levelDone}/{levelLessons.length}
-              </text>
-              <text x="30" y="39" textAnchor="middle" className="ld-ring-label">
-                {level.toUpperCase()}
-              </text>
-            </svg>
-            <span>
-              {levelFinished
-                ? `${level} complete`
-                : `${levelLessons.length - levelDone} ${levelLessons.length - levelDone === 1 ? 'lesson' : 'lessons'} to finish ${level}`}
-            </span>
+              <div>
+                <span>
+                  <strong>{level}</strong> · {levelDone} of {levelLessons.length} lessons
+                  {levelFinished ? ' · complete' : ''}
+                </span>
+                <span
+                  className="ld-hero-bar"
+                  role="progressbar"
+                  aria-label={`${level} lessons complete`}
+                  aria-valuenow={levelDone}
+                  aria-valuemin={0}
+                  aria-valuemax={levelLessons.length}
+                >
+                  <span
+                    style={{ width: `${(levelDone / Math.max(1, levelLessons.length)) * 100}%` }}
+                  />
+                </span>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="ld-card ld-rewards ld-in" style={{ animationDelay: '.12s' }}>
+        <section className="ld-card ld-rewards glow-card" data-spotlight data-reveal>
           <div className="ld-card-head">
             <h2>My rewards</h2>
             <Link href="/rewards">Details</Link>
           </div>
           <div className="ld-reward-stats">
             <Link href="/rewards" className="ld-stat ld-stat-points">
+              <span className="ld-tile lime">
+                <Coins size={22} aria-hidden="true" />
+              </span>
               <strong>
                 <CountUp value={totals.points} />
               </strong>
               <span>Credit Pulse points</span>
             </Link>
             <Link href="/rewards" className="ld-stat ld-stat-cash">
-              <Wallet size={19} aria-hidden="true" />
+              <span className="ld-tile green">
+                <Wallet size={18} aria-hidden="true" />
+              </span>
               <strong>{money(totals.owedCents)}</strong>
               <span>approved, on its way</span>
             </Link>
             <Link href="/rewards" className="ld-stat ld-stat-review">
-              <Clock3 size={19} aria-hidden="true" />
+              <span className="ld-tile amber">
+                <Clock3 size={18} aria-hidden="true" />
+              </span>
               <strong>{totals.pendingCount}</strong>
               <span>{totals.pendingCount === 1 ? 'check-in' : 'check-ins'} in review</span>
             </Link>
@@ -187,7 +204,7 @@ export default async function Dashboard() {
         </section>
       </div>
 
-      <section className="ld-card ld-journey ld-in" style={{ animationDelay: '.18s' }}>
+      <section className="ld-card ld-journey glow-card" data-spotlight data-reveal>
         <div className="ld-card-head">
           <h2>Your level journey</h2>
           <span>
@@ -203,24 +220,33 @@ export default async function Dashboard() {
             const locked = i > enrollment.tier;
             const state = complete ? 'done' : current ? 'current' : locked ? 'locked' : 'open';
             return (
-              <li key={tier} className={`ld-level is-${state}`}>
+              <li
+                key={tier}
+                className={`ld-level is-${state}`}
+                style={{ '--line-fill': done / lessons.length } as React.CSSProperties}
+              >
                 <Link
                   href={`/course/${course.id}/segment/${i + 1}`}
                   aria-current={current ? 'step' : undefined}
                 >
-                  <span className="ld-level-bar" aria-hidden="true">
-                    <span style={{ width: `${(done / lessons.length) * 100}%` }} />
+                  <span className="ld-medal">
+                    <TierMedal
+                      tier={i}
+                      size={56}
+                      state={
+                        complete
+                          ? 'earned'
+                          : current
+                            ? 'current'
+                            : i === enrollment.tier + 1
+                              ? 'next'
+                              : locked
+                                ? 'locked'
+                                : 'plain'
+                      }
+                    />
                   </span>
-                  <strong>
-                    {complete ? (
-                      <Check size={15} strokeWidth={3} aria-hidden="true" />
-                    ) : locked ? (
-                      <LockKeyhole size={13} aria-hidden="true" />
-                    ) : current ? (
-                      <span className="ld-here" aria-hidden="true" />
-                    ) : null}
-                    {tier}
-                  </strong>
+                  <strong>{tier}</strong>
                   <small>
                     {complete
                       ? 'Complete'
@@ -240,7 +266,7 @@ export default async function Dashboard() {
       </section>
 
       <div className="ld-bottom">
-        <section className="ld-card ld-lessons ld-in" style={{ animationDelay: '.24s' }}>
+        <section className="ld-card ld-lessons" data-reveal>
           <div className="ld-card-head">
             <h2>{level} lessons</h2>
             <span>
@@ -268,12 +294,23 @@ export default async function Dashboard() {
                   className={`ld-row ${isNext ? 'is-next' : ''}`}
                 >
                   <span className={`ld-row-icon ${isDone ? 'done' : isNext ? 'next' : ''}`}>
-                    {isDone ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : l.number}
+                    {isDone ? (
+                      <Check size={17} strokeWidth={3} aria-hidden="true" />
+                    ) : isNext ? (
+                      <Play size={15} fill="currentColor" aria-hidden="true" />
+                    ) : (
+                      <BookOpen size={16} aria-hidden="true" />
+                    )}
                   </span>
                   <span className="ld-row-text">
                     <strong>{l.title}</strong>
-                    <small className={status === 'pending' || status === 'changes' ? 'warn' : ''}>
-                      {isDone || isNext ? `Lesson ${l.number} · ${note}` : note}
+                    <small>
+                      Lesson {l.number}
+                      {isDone || isNext || note !== `Lesson ${l.number}` ? (
+                        <span className={`ld-chip ${status ?? (isNext ? 'next' : 'plain')}`}>
+                          {note}
+                        </span>
+                      ) : null}
                     </small>
                   </span>
                   <span className="ld-row-go">
@@ -286,9 +323,9 @@ export default async function Dashboard() {
           </div>
         </section>
 
-        <div className="ld-side ld-in" style={{ animationDelay: '.3s' }}>
-          <Link href="/savings" className="ld-card ld-savings">
-            <span className="ld-icon">
+        <div className="ld-side" data-reveal>
+          <Link href="/savings" className="ld-card ld-savings glow-card" data-spotlight>
+            <span className="ld-tile lime">
               <ListChecks size={20} aria-hidden="true" />
             </span>
             <strong>My Action Plan</strong>
@@ -298,7 +335,7 @@ export default async function Dashboard() {
             </span>
           </Link>
           <div className="ld-card ld-target">
-            <span className="ld-icon muted">
+            <span className="ld-tile soft">
               <CalendarClock size={20} aria-hidden="true" />
             </span>
             <span>

@@ -8,16 +8,17 @@ export default async function Members({ searchParams }: { searchParams: Promise<
   await requireAccount(true);
   const params = await searchParams,
     q = (params.q || '').toLowerCase(),
-    members = (await accounts()).filter(
-      (a) => a.role === 'member' && `${a.name} ${a.email}`.toLowerCase().includes(q),
-    );
+    all = (await accounts()).filter((a) => `${a.name} ${a.email}`.toLowerCase().includes(q)),
+    members = all.filter((a) => a.role === 'member'),
+    admins = all.filter((a) => a.role === 'admin');
+  const waiting = <span className="status-chip waiting">Waiting to set password</span>;
   return (
     <>
       <div className="page-heading">
         <div>
           <div className="eyebrow">MEMBER MANAGEMENT</div>
           <h1>People and their progress.</h1>
-          <p>Create private accounts with a verified initial tier.</p>
+          <p>Create member and administrator accounts, and follow each member&apos;s progress.</p>
         </div>
       </div>
       <CreateMember />
@@ -58,6 +59,7 @@ export default async function Members({ searchParams }: { searchParams: Promise<
                     <td>
                       <strong>{member.name}</strong>
                       <small>{member.email}</small>
+                      {member.state.mustChangePassword && waiting}
                     </td>
                     <td>{course?.title || 'Awaiting course choice'}</td>
                     <td>{tiers[enrollment?.tier ?? member.state.approvedTier]}</td>
@@ -77,6 +79,55 @@ export default async function Members({ searchParams }: { searchParams: Promise<
             </tbody>
           </table>
           {members.length === 0 && <p>No members match this search.</p>}
+        </div>
+      </section>
+      <section className="admin-form" id="administrators">
+        <div className="section-heading">
+          <h2>Administrators</h2>
+          <span className="caption">
+            {admins.length} {admins.length === 1 ? 'account' : 'accounts'}
+          </span>
+        </div>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Administrator</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Account</th>
+              </tr>
+            </thead>
+            <tbody>
+              {admins.map((admin) => (
+                <tr key={admin.id}>
+                  <td>
+                    <strong>{admin.name}</strong>
+                    <small>{admin.email}</small>
+                  </td>
+                  <td>
+                    {admin.state.mustChangePassword ? (
+                      waiting
+                    ) : (
+                      <span className="status-chip active">Active</span>
+                    )}
+                  </td>
+                  <td>
+                    {new Date(admin.createdAt).toLocaleDateString('en-CA', {
+                      month: 'short',
+                      day: 'numeric',
+                    })}
+                  </td>
+                  <td>
+                    <Link className="text-link" href={`/admin/members/${admin.id}`}>
+                      View account
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {admins.length === 0 && <p>No administrators match this search.</p>}
         </div>
       </section>
     </>

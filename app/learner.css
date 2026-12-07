@@ -1261,3 +1261,41 @@ a:hover > .ld-tile,
 .pw-count.ok {
   color: #2f6a24;
 }
+
+/* Admin: clear form feedback and account status chips */
+#create .success-text,
+#create .error {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: ld-up-soft 0.3s ease both;
+}
+#create .success-text {
+  background: #e5f5d3;
+  border: 1px solid #b4ed76;
+  color: #1f5418;
+}
+#create .error {
+  background: #fde3d6;
+  border: 1px solid #f2b8a0;
+  color: #8a3b12;
+}
+.status-chip {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-chip.waiting {
+  background: #fcebc9;
+  color: #7a4800;
+}
+.status-chip.active {
+  background: #e1f4cc;
+  color: #2f6a24;
+}

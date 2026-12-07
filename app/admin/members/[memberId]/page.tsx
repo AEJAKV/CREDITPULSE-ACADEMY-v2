@@ -9,7 +9,50 @@ export default async function Member({ params }: { params: Promise<{ memberId: s
   await requireAccount(true);
   const p = await params,
     member = await accountById(p.memberId);
-  if (!member || member.role !== 'member') notFound();
+  if (!member) notFound();
+  if (member.role === 'admin')
+    return (
+      <>
+        <div className="breadcrumb">
+          <Link href="/admin/members">Members</Link>
+          <span>/</span>
+          <span>{member.name}</span>
+        </div>
+        <div className="page-heading">
+          <div>
+            <div className="eyebrow">ADMINISTRATOR ACCOUNT</div>
+            <h1>{member.name}</h1>
+            <p>{member.email}</p>
+          </div>
+        </div>
+        <div className="admin-feature-grid">
+          <section className="admin-form">
+            <h2>Status</h2>
+            <p>
+              {member.state.mustChangePassword
+                ? 'Waiting to sign in and set their own password.'
+                : 'Active. Has set their own password.'}
+            </p>
+            <small>
+              Created{' '}
+              {new Date(member.createdAt).toLocaleDateString('en-CA', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              })}
+            </small>
+          </section>
+          <section className="admin-form">
+            <h2>Reset account access</h2>
+            <p>
+              Set a new temporary password. They will be asked to choose their own the next time
+              they sign in.
+            </p>
+            <ResetPassword memberId={member.id} />
+          </section>
+        </div>
+      </>
+    );
   return (
     <>
       <div className="breadcrumb">

@@ -9022,11 +9022,34 @@ a.is-current .video-mini-thumb {
     0 0 0 3px #fff,
     0 0 0 4px #dde7e1;
 }
+@keyframes dock-label-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+@keyframes dock-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dock-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .rail-item,
   .rail-logo,
-  .rail-tip {
+  .rail-tip,
+  .dock-item {
     transition: none;
+  }
+  .dock-item.on .dock-label,
+  .dock-sheet,
+  .dock-backdrop {
+    animation: none;
   }
 }
 .ov {
@@ -9449,62 +9472,155 @@ a.is-current .video-mini-thumb {
     grid-row: auto;
   }
 }
+.admin-dock,
+.dock-sheet,
+.dock-backdrop {
+  display: none;
+}
 @media (max-width: 760px) {
-  /* Phones: the floating card becomes a bar across the top that scrolls sideways. */
+  /* Phones: the side rail is replaced by one floating bar at the bottom. */
   .admin-rail {
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    bottom: auto;
-    width: auto;
-    height: 64px;
-    border-radius: 22px;
-    flex-direction: row;
-    padding: 0 10px;
-    gap: 10px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    /* Faded right edge hints that the bar scrolls to more icons. */
-    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-  }
-  .admin-rail::-webkit-scrollbar {
-    display: none;
-  }
-  .rail-logo {
-    margin: 0;
-    flex-shrink: 0;
-  }
-  .rail-logo img {
-    width: 38px;
-    height: 38px;
-  }
-  .rail-nav,
-  .rail-capsule,
-  .rail-foot {
-    flex-direction: row;
-    flex-shrink: 0;
-  }
-  .rail-capsule {
-    padding: 4px;
-    gap: 4px;
-  }
-  .rail-item {
-    width: 40px;
-    height: 40px;
-  }
-  .rail-foot {
-    margin: 0 0 0 auto;
-  }
-  .rail-avatar {
-    display: none;
-  }
-  .rail-tip {
     display: none;
   }
   .admin-v2 .workspace {
     margin-left: 0;
-    padding-top: 84px;
+    padding-top: 0;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .admin-dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: #fffffff2;
+    backdrop-filter: blur(14px);
+    border: 1px solid #dde7e1;
+    box-shadow: 0 14px 34px #103a3726;
+  }
+  .dock-item {
+    position: relative;
+    height: 48px;
+    min-width: 48px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #4f6a66;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      transform 0.15s ease;
+  }
+  .dock-item:active {
+    transform: scale(0.94);
+  }
+  .dock-item:focus-visible {
+    outline: 3px solid #48a976;
+    outline-offset: 2px;
+  }
+  .dock-label {
+    display: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .dock-item.on {
+    background: #103a37;
+    color: #b4ed76;
+    box-shadow: 0 6px 16px #103a3740;
+  }
+  .dock-item.on .dock-label {
+    display: inline;
+    color: #fff;
+    animation: dock-label-in 0.25s ease both;
+  }
+  .dock-item .rail-badge {
+    top: 2px;
+    right: 2px;
+    border-color: #fff;
+  }
+  .dock-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: #103a3733;
+    animation: dock-fade 0.2s ease both;
+  }
+  .dock-sheet {
+    display: grid;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    z-index: 61;
+    padding: 8px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid #dde7e1;
+    box-shadow: 0 18px 40px #103a3730;
+    animation: dock-sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .dock-sheet a,
+  .dock-sheet button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: #123c3a;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+  }
+  .dock-sheet a svg,
+  .dock-sheet button svg {
+    color: #4f6a66;
+  }
+  .dock-sheet a:active,
+  .dock-sheet button:active,
+  .dock-sheet a.on {
+    background: #eef3ef;
+  }
+  .dock-sheet button {
+    margin-top: 4px;
+    border-top: 1px solid #eef3ef;
+    border-radius: 0 0 14px 14px;
+  }
+  .sheet-badge {
+    margin-left: auto;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #b4ed76;
+    color: #103a37;
+  }
+  .sheet-badge.gold {
+    background: #e0b54a;
   }
   .ov-kpis,
   .ov-grid {

@@ -70,3 +70,13 @@ export function Tilt({
     </div>
   );
 }
+/** Scrolls a horizontal row so its aria-current item sits in the middle (phones), without moving the page. */
+export function CenterCurrent({ selector }: { selector: string }) {
+  useEffect(() => {
+    const row = document.querySelector<HTMLElement>(selector);
+    const item = row?.querySelector<HTMLElement>('[aria-current]')?.closest('li');
+    if (!row || !item || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft = item.offsetLeft - (row.clientWidth - item.offsetWidth) / 2;
+  }, [selector]);
+  return null;
+}

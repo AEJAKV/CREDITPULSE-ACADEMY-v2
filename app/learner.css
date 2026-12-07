@@ -457,20 +457,93 @@ a:hover > .ld-tile,
   gap: 6px;
   padding: 6px 4px 10px;
   border-radius: 16px;
-  transition: background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.ld-level a:hover {
-  background: var(--soft);
+.ld-level a:focus-visible {
+  outline: 3px solid #48a976;
+  outline-offset: 2px;
 }
 .ld-medal {
+  position: relative;
   display: flex;
   height: 64px;
   align-items: center;
   margin-bottom: 4px;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.35s ease;
 }
-.ld-level a:hover .ld-medal {
-  transform: translateY(-3px) scale(1.05);
+/* Soft lime glow behind a medal: always on for the current level, on hover for the rest. */
+.ld-medal::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #b4ed76a6 0, #b4ed7600 68%);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ld-level.is-current .ld-medal::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: ld-breathe 3.2s ease-in-out infinite;
+}
+@keyframes ld-breathe {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+.ld-level strong {
+  transition: color 0.25s ease;
+}
+.ld-level-sub {
+  display: grid;
+  justify-items: center;
+}
+.ld-level-sub > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.ld-level-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2f6a24;
+  opacity: 0;
+  transform: translateY(4px);
+}
+@media (hover: hover) {
+  .ld-level a:hover .ld-medal {
+    transform: translateY(-4px) scale(1.06);
+    filter: drop-shadow(0 10px 12px #0a29271f);
+  }
+  .ld-level a:hover .ld-medal::before {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  .ld-level a:hover strong {
+    color: #2f6a24;
+  }
+  .ld-level a:hover .ld-level-sub small {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .ld-level a:hover .ld-level-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ld-level a:active .ld-medal {
+  transform: scale(0.95);
 }
 .ld-level.is-locked .ld-medal {
   opacity: 0.75;
@@ -952,7 +1025,15 @@ a:hover > .ld-tile,
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     margin: 0 -18px;
-    padding: 6px 18px 2px;
+    padding: 14px 18px 4px;
+    /* Faded edges show the row scrolls sideways. */
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 22px,
+      #000 calc(100% - 34px),
+      transparent
+    );
   }
   .ld-levels::-webkit-scrollbar {
     display: none;
@@ -1001,6 +1082,7 @@ a:hover > .ld-tile,
   .ld-hero-bar > span,
   .ld-hero-bar > span::after,
   .ld-level::after,
+  .ld-level.is-current .ld-medal::before,
   .ld-live,
   .mobile-tabbar a.on::after {
     animation: none;
@@ -1008,6 +1090,8 @@ a:hover > .ld-tile,
   .ld-hero,
   .ld-tile,
   .ld-medal,
+  .ld-medal::before,
+  .ld-level-sub > *,
   .ld-row-icon,
   .ld-cta,
   .ld-stat,

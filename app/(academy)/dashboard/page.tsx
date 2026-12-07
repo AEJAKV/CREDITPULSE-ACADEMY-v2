@@ -18,7 +18,7 @@ import { requireAccount } from '@/lib/auth';
 import { tiers, segmentLessons, segmentComplete, courseComplete } from '@/lib/catalog';
 import { getContents, getSettings } from '@/lib/store';
 import { balances, money, rewardFor, statusOf } from '@/lib/rewards';
-import { CountUp, Tilt } from '@/components/motion';
+import { CountUp, Tilt, CenterCurrent } from '@/components/motion';
 import { CourseArtwork, TierMedal } from '@/components/visuals';
 import { AmbientBackground } from '@/components/ambient-background';
 import { courses } from '@/lib/catalog';
@@ -211,6 +211,7 @@ export default async function Dashboard() {
             {enrollment.completed.length} of {course.total} lessons · {percent}%
           </span>
         </div>
+        <CenterCurrent selector=".ld-levels" />
         <ol className="ld-levels">
           {tiers.map((tier, i) => {
             const lessons = segmentLessons(course, i);
@@ -247,17 +248,23 @@ export default async function Dashboard() {
                     />
                   </span>
                   <strong>{tier}</strong>
-                  <small>
-                    {complete
-                      ? 'Complete'
-                      : current
-                        ? `You are here · ${done}/${lessons.length}`
-                        : locked
-                          ? i === enrollment.tier + 1
-                            ? 'Unlocks next'
-                            : 'Locked'
-                          : `${done}/${lessons.length} done`}
-                  </small>
+                  <span className="ld-level-sub">
+                    <small>
+                      {complete
+                        ? 'Complete'
+                        : current
+                          ? `You are here · ${done}/${lessons.length}`
+                          : locked
+                            ? i === enrollment.tier + 1
+                              ? 'Unlocks next'
+                              : 'Locked'
+                            : `${done}/${lessons.length} done`}
+                    </small>
+                    <span className="ld-level-hint" aria-hidden="true">
+                      {locked ? 'Preview' : complete ? 'Review' : 'View lessons'}
+                      <ArrowRight size={12} />
+                    </span>
+                  </span>
                 </Link>
               </li>
             );

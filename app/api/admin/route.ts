@@ -24,6 +24,7 @@ export async function POST(request: Request) {
     const data = await body(request);
     let target = '';
     if (data.action === 'create-member') {
+      const role = data.role === 'admin' ? 'admin' : 'member';
       const email = emailField(data.email),
         name = stringField(data.name, 'name', 100),
         password = stringField(data.password, 'password', 200);
@@ -31,8 +32,12 @@ export async function POST(request: Request) {
       if (password.length < 12) throw new InputError('Use a password of at least 12 characters.');
       if (!Number.isInteger(tier) || tier < 0 || tier > 5)
         throw new InputError('Choose a valid tier.');
-      const created = await createAccount(name, email, password, tier as Tier);
-      target = created.id;
+      const created = await createAccount(name, email, password, tier as Tier, role);
+      // The temporary password is only for the first sign-in; the owner then sets their own.
+      await mutateAccount(created.id, (account) => {
+        account.state.mustChangePassword = true;
+      });
+      target = role === 'admin' ? `${created.id}:admin` : created.id;
     } else if (data.action === 'review') {
       target = stringField(data.memberId, 'member');
       const reference = stringField(data.reference, 'approval or review reference', 200);
@@ -124,6 +129,7 @@ export async function POST(request: Request) {
       if (password.length < 12) throw new InputError('Use at least 12 characters.');
       await mutateAccount(target, (account) => {
         account.passwordHash = hashPassword(password);
+        account.state.mustChangePassword = true;
       });
       await invalidateSessions(target);
     } else if (data.action === 'content') {

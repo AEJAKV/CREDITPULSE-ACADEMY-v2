@@ -69,8 +69,9 @@ export async function POST(request: Request) {
     });
     return Response.json({
       ok: true,
-      redirect:
-        account.role === 'admin'
+      redirect: account.state.mustChangePassword
+        ? '/account/password'
+        : account.role === 'admin'
           ? '/admin'
           : account.state.activeCourse
             ? '/dashboard'

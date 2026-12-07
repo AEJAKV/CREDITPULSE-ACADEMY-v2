@@ -22,6 +22,7 @@ import {
   CircleHelp,
   ArrowRight,
   ListChecks,
+  KeyRound,
 } from 'lucide-react';
 import { Logo, TierBadge } from './ui';
 import { TierMedal } from './visuals';
@@ -223,6 +224,10 @@ export function Navigation({
           <ShieldCheck size={16} />
           <span>Progress saved to your account</span>
         </div>
+        <Link href="/account/password" className="account-link">
+          <KeyRound size={16} aria-hidden="true" />
+          <span>Change password</span>
+        </Link>
         <Logout />
       </div>
     </>
@@ -269,6 +274,10 @@ export function Navigation({
           <ShieldCheck size={16} />
           <span>Progress saved to your account</span>
         </div>
+        <Link href="/account/password" className="account-link">
+          <KeyRound size={16} aria-hidden="true" />
+          <span>Change password</span>
+        </Link>
         <Logout />
       </div>
     </div>

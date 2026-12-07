@@ -155,6 +155,8 @@ export type MemberState = {
   enrollments: Record<string, Enrollment>;
   offers: Offer[];
   onboardingComplete: boolean;
+  /** Set when an admin creates the account or resets its password; cleared when the owner picks their own. */
+  mustChangePassword?: boolean;
   videos?: VideoState;
   rewards?: { ledger: RewardEntry[] };
 };

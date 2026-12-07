@@ -14,19 +14,35 @@ export function CreateMember() {
     <form
       id="create"
       className="admin-form"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
         const form = e.currentTarget,
           data = new FormData(form);
         setError('');
         setSuccess('');
+        // Check the fields here so every problem shows as a clear message, not a browser tooltip.
+        const name = String(data.get('name') || '').trim(),
+          email = String(data.get('email') || '').trim(),
+          password = String(data.get('password') || '');
+        const problem = !name
+          ? 'Enter a full name.'
+          : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            ? 'Enter a valid email address, for example name@goloans.ca.'
+            : password.length < 12
+              ? `The temporary password is ${password.length} characters. Use at least 12.`
+              : '';
+        if (problem) {
+          setError(problem);
+          return;
+        }
         start(async () => {
           try {
             await post('/api/admin', {
               action: 'create-member',
-              name: data.get('name'),
-              email: data.get('email'),
-              password: data.get('password'),
+              name,
+              email,
+              password,
               tier: Number(data.get('tier')),
               role: data.get('role'),
             });

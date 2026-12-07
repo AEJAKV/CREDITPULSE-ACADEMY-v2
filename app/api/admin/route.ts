@@ -2,6 +2,7 @@ import { validateRichContent } from '@/lib/content-validation';
 import { currentAccount } from '@/lib/auth';
 import { body, checkOrigin, emailField, errorResponse, InputError, stringField } from '@/lib/http';
 import {
+  accountByEmail,
   addAudit,
   createAccount,
   deadline,
@@ -32,6 +33,10 @@ export async function POST(request: Request) {
       if (password.length < 12) throw new InputError('Use a password of at least 12 characters.');
       if (!Number.isInteger(tier) || tier < 0 || tier > 5)
         throw new InputError('Choose a valid tier.');
+      if (await accountByEmail(email))
+        throw new InputError(
+          'An account with this email already exists. Find it in the member directory to reset its password.',
+        );
       const created = await createAccount(name, email, password, tier as Tier, role);
       // The temporary password is only for the first sign-in; the owner then sets their own.
       await mutateAccount(created.id, (account) => {
